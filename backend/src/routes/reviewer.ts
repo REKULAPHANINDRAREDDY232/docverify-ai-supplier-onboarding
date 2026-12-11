@@ -10,6 +10,7 @@ import {
 } from '../services/extractionService';
 import { generateSupplierVerificationReportForReviewer } from '../verification/verificationEngine';
 import { getEvidenceLinkedReviewReportForReviewer } from '../verification/reviewReportService';
+import { answerSupplierQuestionFromDb } from '../rag/supplierQaService';
 import {
   correctSupplierDetails,
   createDocumentRequest,
@@ -27,6 +28,7 @@ import {
   reviewDecisionSchema,
   reviewerSupplierQuerySchema,
   supplierCorrectionSchema,
+  supplierQaSchema,
 } from '../validators/reviewer';
 
 export const reviewerRouter = Router();
@@ -162,6 +164,21 @@ reviewerRouter.get('/suppliers/:id/review-report', async (req, res, next) => {
       paramId(req.params.id),
     );
     res.status(200).json({ success: true, data: { report } });
+  } catch (error) {
+    next(error);
+  }
+});
+
+reviewerRouter.post('/suppliers/:id/qa', async (req, res, next) => {
+  try {
+    const input = supplierQaSchema.parse(req.body ?? {});
+    const result = await answerSupplierQuestionFromDb(
+      req.user!,
+      paramId(req.params.id),
+      input.question,
+      input.conversationHistory,
+    );
+    res.status(200).json({ success: true, data: result });
   } catch (error) {
     next(error);
   }

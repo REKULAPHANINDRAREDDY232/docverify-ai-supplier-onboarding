@@ -50,6 +50,20 @@ export const extractionTriggerSchema = z.object({
   force: z.boolean().optional().default(false),
 });
 
+export const supplierQaSchema = z.object({
+  question: z.string().trim().min(3, 'Question must be at least 3 characters').max(1000),
+  conversationHistory: z
+    .array(
+      z.object({
+        role: z.enum(['user', 'assistant']),
+        content: z.string().trim().min(1).max(1000),
+      }),
+    )
+    .max(10)
+    .optional()
+    .default([]),
+});
+
 export type ChecklistCheckInput = z.infer<typeof checklistCheckSchema>;
 export type ReviewDecisionInput = z.infer<typeof reviewDecisionSchema>;
 export type DocumentRequestInput = z.infer<typeof documentRequestSchema>;
