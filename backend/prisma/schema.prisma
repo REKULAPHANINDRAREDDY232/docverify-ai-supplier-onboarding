@@ -45,6 +45,43 @@ enum DocumentRequestStatus {
   RESOLVED
 }
 
+enum ExtractionStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum ExtractionMethod {
+  PDF_TEXT
+  OCR
+  HYBRID
+}
+
+enum DetectedDocumentType {
+  BUSINESS_REGISTRATION
+  BANK_CONFIRMATION
+  INSURANCE_CERTIFICATE
+  UNKNOWN
+}
+
+enum ExtractedFieldKey {
+  LEGAL_COMPANY_NAME
+  TRADING_NAME
+  REGISTRATION_NUMBER
+  ISSUE_DATE
+  EXPIRY_DATE
+  BANK_ACCOUNT_HOLDER
+  INSURANCE_COVERAGE_AMOUNT
+}
+
+enum ExtractedFieldStatus {
+  EXTRACTED
+  MISSING
+  UNREADABLE
+  AMBIGUOUS
+}
+
 model User {
   id           String   @id @default(cuid())
   name         String
@@ -61,6 +98,7 @@ model User {
   reviewActions     ReviewAction[]     @relation("ReviewerActions")
   documentRequests  DocumentRequest[]  @relation("DocumentRequester")
   auditLogs         AuditLog[]         @relation("AuditActor")
+  triggeredExtractions DocumentExtraction[] @relation("ExtractionTrigger")
 
   @@index([role])
   @@index([isActive])
@@ -86,6 +124,8 @@ model Supplier {
   checklistChecks   ChecklistCheck[]
   reviewActions     ReviewAction[]
   documentRequests  DocumentRequest[]
+  documentExtractions DocumentExtraction[]
+  extractedFields   ExtractedField[]
 
   @@index([status])
   @@index([companyName])
@@ -130,6 +170,8 @@ model SupplierDocument {
   uploadedBy         User             @relation("DocumentUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
   supersededDocument SupplierDocument?  @relation("DocumentSupersession", fields: [supersededDocumentId], references: [id], onDelete: SetNull)
   supersedingDocuments SupplierDocument[] @relation("DocumentSupersession")
+  extraction         DocumentExtraction?
+  extractedFields    ExtractedField[]
 
   @@index([supplierId, documentTypeId])
   @@index([status])
@@ -244,4 +286,78 @@ model AuditLog {
   @@index([action])
   @@index([createdAt])
   @@map("audit_logs")
+}
+
+model DocumentExtraction {
+  id                   String               @id @default(cuid())
+  supplierId           String
+  documentId           String               @unique
+  contentHash          String
+  status               ExtractionStatus     @default(PENDING)
+  extractionMethod     ExtractionMethod?
+  detectedDocumentType DetectedDocumentType @default(UNKNOWN)
+  pageCount            Int                  @default(0)
+  rawText              String               @default("")
+  normalizedText       String               @default("")
+  metadata             Json?
+  warnings             Json?
+  errorMessage         String?
+  triggeredById        String?
+  extractedAt          DateTime?
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+
+  supplier    Supplier         @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  document    SupplierDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  triggeredBy User?            @relation("ExtractionTrigger", fields: [triggeredById], references: [id], onDelete: SetNull)
+  pages       DocumentPage[]
+  fields      ExtractedField[]
+
+  @@index([supplierId, status])
+  @@index([contentHash])
+  @@index([detectedDocumentType])
+  @@map("document_extractions")
+}
+
+model DocumentPage {
+  id               String           @id @default(cuid())
+  extractionId     String
+  pageNumber       Int
+  rawText          String
+  normalizedText   String
+  extractionMethod ExtractionMethod
+  ocrConfidence    Float?
+  isUnreadable     Boolean          @default(false)
+  createdAt        DateTime         @default(now())
+
+  extraction DocumentExtraction @relation(fields: [extractionId], references: [id], onDelete: Cascade)
+
+  @@unique([extractionId, pageNumber])
+  @@map("document_pages")
+}
+
+model ExtractedField {
+  id              String               @id @default(cuid())
+  extractionId    String
+  supplierId      String
+  documentId      String
+  fieldKey        ExtractedFieldKey
+  status          ExtractedFieldStatus
+  value           String?
+  normalizedValue String?
+  pageNumber      Int?
+  evidenceExcerpt String?
+  ambiguityReason String?
+  candidates      Json?
+  createdAt       DateTime             @default(now())
+
+  extraction DocumentExtraction @relation(fields: [extractionId], references: [id], onDelete: Cascade)
+  supplier   Supplier           @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  document   SupplierDocument   @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([extractionId, fieldKey])
+  @@index([supplierId, fieldKey])
+  @@index([documentId])
+  @@index([status])
+  @@map("extracted_fields")
 }

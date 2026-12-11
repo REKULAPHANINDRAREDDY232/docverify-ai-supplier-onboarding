@@ -17,6 +17,7 @@ process.env.CORS_ORIGIN = process.env.CORS_ORIGIN ?? 'http://localhost:5173';
 process.env.COOKIE_SECURE = process.env.COOKIE_SECURE ?? 'false';
 process.env.UPLOAD_DIR = process.env.UPLOAD_DIR ?? 'uploads-test';
 process.env.MAX_UPLOAD_BYTES = process.env.MAX_UPLOAD_BYTES ?? '10485760';
+process.env.OCR_ENABLED = process.env.OCR_ENABLED ?? 'true';
 process.env.QDRANT_URL = process.env.QDRANT_URL ?? 'http://localhost:6333';
 
 // Ensure seed accounts from development .env are never required by tests.
