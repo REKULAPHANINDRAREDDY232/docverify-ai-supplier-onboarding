@@ -70,14 +70,24 @@ export function ReviewerSupplierDetailPage() {
 
   const activeDocs = detail?.supplier.documents.filter((doc) => doc.status === 'ACTIVE') ?? [];
 
-  async function openPreview(documentId: string, name: string, mimeType: string) {
+  async function openPreview(
+    documentId: string,
+    name: string,
+    mimeType: string,
+    pageNumber?: number | null,
+  ) {
     try {
       const blob = await fetchDocumentBlob(documentId);
+      const baseUrl = URL.createObjectURL(blob);
+      const urlWithPage =
+        mimeType === 'application/pdf' && pageNumber && pageNumber > 0
+          ? `${baseUrl}#page=${pageNumber}`
+          : baseUrl;
       setPreviewUrl((current) => {
-        if (current) URL.revokeObjectURL(current);
-        return URL.createObjectURL(blob);
+        if (current) URL.revokeObjectURL(current.split('#')[0]);
+        return urlWithPage;
       });
-      setPreviewName(name);
+      setPreviewName(pageNumber ? `${name} (Page ${pageNumber})` : name);
       setPreviewMime(mimeType);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Unable to preview document.');
@@ -524,6 +534,7 @@ export function ReviewerSupplierDetailPage() {
                                         src.sourceId,
                                         src.title,
                                         doc?.mimeType ?? 'application/pdf',
+                                        src.pageNumber,
                                       )
                                     }
                                   >
@@ -551,6 +562,92 @@ export function ReviewerSupplierDetailPage() {
               </tbody>
             </table>
           </div>
+
+          {reviewReport.checklistEvaluations.length > 0 ? (
+            <div style={{ marginTop: '1.25rem' }}>
+              <h4>Checklist verification results</h4>
+              <div className="table-wrap">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Checklist item</th>
+                      <th>Origin</th>
+                      <th>Status</th>
+                      <th>Explanation &amp; guidance</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {reviewReport.checklistEvaluations.map((ev) => (
+                      <tr key={ev.checklistItemId}>
+                        <td>{ev.title}</td>
+                        <td>
+                          <code>{ev.origin}</code>
+                        </td>
+                        <td>
+                          <span
+                            className={`status-badge ${
+                              ev.status === 'PASS'
+                                ? 'status-badge--success'
+                                : ev.status === 'FAIL'
+                                  ? 'status-badge--danger'
+                                  : ev.status === 'NEEDS_REVIEW'
+                                    ? 'status-badge--warning'
+                                    : 'status-badge--neutral'
+                            }`}
+                          >
+                            {ev.status}
+                          </span>
+                        </td>
+                        <td>
+                          <div>{ev.explanation}</div>
+                          {ev.documentSources.length + ev.guidanceSources.length > 0 ? (
+                            <ul className="checklist">
+                              {[...ev.documentSources, ...ev.guidanceSources].map((src, idx) => {
+                                const doc = detail.supplier.documents.find(
+                                  (d) => d.id === src.sourceId,
+                                );
+                                return (
+                                  <li key={`${src.sourceId}-${idx}`}>
+                                    {src.sourceKind === 'SUPPLIER_DOCUMENT' ? (
+                                      <button
+                                        type="button"
+                                        className="button button--secondary"
+                                        style={{ padding: '0.15rem 0.5rem', fontSize: '0.8rem' }}
+                                        onClick={() =>
+                                          void openPreview(
+                                            src.sourceId,
+                                            src.title,
+                                            doc?.mimeType ?? 'application/pdf',
+                                            src.pageNumber,
+                                          )
+                                        }
+                                      >
+                                        {src.title}
+                                        {src.pageNumber ? ` · Page ${src.pageNumber}` : ''}
+                                      </button>
+                                    ) : (
+                                      <strong>
+                                        {src.title}
+                                        {src.version ? ` v${src.version}` : ''}
+                                        {src.pageNumber ? ` · Page ${src.pageNumber}` : ''}
+                                      </strong>
+                                    )}
+                                    {src.excerpt ? (
+                                      <div className="muted">“{src.excerpt}”</div>
+                                    ) : null}
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          ) : null}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ) : null}
         </div>
       ) : null}
 
