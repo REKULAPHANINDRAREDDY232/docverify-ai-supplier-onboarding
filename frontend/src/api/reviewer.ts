@@ -330,3 +330,69 @@ export async function triggerSupplierExtraction(supplierId: string, force = fals
     failedCount: number;
   }>(response);
 }
+
+export interface VerificationSourceRefDto {
+  sourceKind: 'SUPPLIER_DOCUMENT' | 'CHECKLIST_GUIDANCE';
+  sourceId: string;
+  title: string;
+  version?: string | null;
+  pageNumber: number | null;
+  excerpt: string | null;
+}
+
+export interface EvidenceLinkedReviewReportDto {
+  supplierId: string;
+  generatedAt: string;
+  advisoryOnly: true;
+  humanDecisionRequired: true;
+  aiExplanation: {
+    origin: 'AI_INTERPRETATION' | 'DETERMINISTIC_SUMMARY';
+    summary: string;
+    citations: VerificationSourceRefDto[];
+    insufficientEvidence: boolean;
+  };
+  modelInfo: {
+    provider: string;
+    model: string;
+    promptId: string;
+    promptVersion: string;
+    executedAt: string;
+  } | null;
+  summary: {
+    pass: number;
+    fail: number;
+    needsReview: number;
+    missing: number;
+    notApplicable: number;
+    deterministicFindings: number;
+    aiInterpretations: number;
+  };
+  deterministicFindings: Array<{
+    findingId: string;
+    code: string;
+    title: string;
+    status: 'PASS' | 'FAIL' | 'NEEDS_REVIEW' | 'MISSING' | 'NOT_APPLICABLE';
+    origin: 'DETERMINISTIC_RULE' | 'AI_INTERPRETATION';
+    explanation: string;
+    sources: VerificationSourceRefDto[];
+  }>;
+  checklistEvaluations: Array<{
+    checklistItemId: string;
+    title: string;
+    criteria: string;
+    status: 'PASS' | 'FAIL' | 'NEEDS_REVIEW' | 'MISSING' | 'NOT_APPLICABLE';
+    origin: 'DETERMINISTIC_RULE' | 'AI_INTERPRETATION';
+    explanation: string;
+    guidanceSources: VerificationSourceRefDto[];
+    documentSources: VerificationSourceRefDto[];
+  }>;
+  humanDecisionsCount: number;
+}
+
+export async function fetchSupplierReviewReport(supplierId: string) {
+  const response = await fetch(
+    `${env.apiBaseUrl}/api/reviewer/suppliers/${supplierId}/review-report`,
+    { credentials: 'include' },
+  );
+  return parseJson<{ report: EvidenceLinkedReviewReportDto }>(response);
+}

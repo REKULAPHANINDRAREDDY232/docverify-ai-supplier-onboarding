@@ -27,6 +27,7 @@ export function ReviewerSupplierDetailPage() {
   const {
     detail,
     extractions,
+    reviewReport,
     documentTypes,
     checkDrafts,
     setCheckDrafts,
@@ -417,6 +418,115 @@ export function ReviewerSupplierDetailPage() {
           </div>
         )}
       </div>
+
+      {reviewReport ? (
+        <div className="panel">
+          <div className="page-header">
+            <div>
+              <h3>Evidence-linked AI review report</h3>
+              <p className="muted">
+                Advisory findings combining deterministic rules, checklist guidance, and AI
+                interpretation. The human reviewer remains responsible for the final decision.
+              </p>
+            </div>
+            {reviewReport.modelInfo ? (
+              <span className="status-badge status-badge--neutral">
+                {reviewReport.modelInfo.promptId}@{reviewReport.modelInfo.promptVersion} ·{' '}
+                {reviewReport.modelInfo.model}
+              </span>
+            ) : (
+              <span className="status-badge status-badge--neutral">Deterministic mode</span>
+            )}
+          </div>
+
+          <p>{reviewReport.aiExplanation.summary}</p>
+          <p className="muted">
+            Summary: {reviewReport.summary.pass} PASS · {reviewReport.summary.fail} FAIL ·{' '}
+            {reviewReport.summary.needsReview} NEEDS REVIEW · {reviewReport.summary.missing}{' '}
+            MISSING
+          </p>
+
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Check</th>
+                  <th>Origin</th>
+                  <th>Status</th>
+                  <th>Explanation &amp; supporting sources</th>
+                </tr>
+              </thead>
+              <tbody>
+                {reviewReport.deterministicFindings.map((finding) => (
+                  <tr key={finding.findingId}>
+                    <td>{finding.title}</td>
+                    <td>
+                      <code>{finding.origin}</code>
+                    </td>
+                    <td>
+                      <span
+                        className={`status-badge ${
+                          finding.status === 'PASS'
+                            ? 'status-badge--success'
+                            : finding.status === 'FAIL'
+                              ? 'status-badge--danger'
+                              : finding.status === 'NEEDS_REVIEW'
+                                ? 'status-badge--warning'
+                                : 'status-badge--neutral'
+                        }`}
+                      >
+                        {finding.status}
+                      </span>
+                    </td>
+                    <td>
+                      <div>{finding.explanation}</div>
+                      {finding.sources.length > 0 ? (
+                        <ul className="checklist">
+                          {finding.sources.map((src, idx) => {
+                            const doc = detail.supplier.documents.find(
+                              (d) => d.id === src.sourceId,
+                            );
+                            return (
+                              <li key={`${src.sourceId}-${idx}`}>
+                                {src.sourceKind === 'SUPPLIER_DOCUMENT' ? (
+                                  <button
+                                    type="button"
+                                    className="button button--secondary"
+                                    style={{ padding: '0.15rem 0.5rem', fontSize: '0.8rem' }}
+                                    onClick={() =>
+                                      void openPreview(
+                                        src.sourceId,
+                                        src.title,
+                                        doc?.mimeType ?? 'application/pdf',
+                                      )
+                                    }
+                                  >
+                                    {src.title}
+                                    {src.pageNumber ? ` · Page ${src.pageNumber}` : ''}
+                                  </button>
+                                ) : (
+                                  <strong>
+                                    {src.title}
+                                    {src.version ? ` v${src.version}` : ''}
+                                    {src.pageNumber ? ` · Page ${src.pageNumber}` : ''}
+                                  </strong>
+                                )}
+                                {src.excerpt ? (
+                                  <div className="muted">“{src.excerpt}”</div>
+                                ) : null}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      ) : null}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : null}
 
       <div className="panel">
         <h3>Manual checklist</h3>
