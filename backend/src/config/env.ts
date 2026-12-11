@@ -20,6 +20,12 @@ const envSchema = z.object({
     .enum(['true', 'false'])
     .default('true')
     .transform((value) => value === 'true'),
+  LLM_PROVIDER: z.enum(['disabled', 'openai_compatible']).default('disabled'),
+  LLM_API_KEY: z.string().optional(),
+  LLM_BASE_URL: z.string().url().default('https://api.openai.com/v1'),
+  LLM_MODEL: z.string().min(1).default('gpt-4o-mini'),
+  LLM_TIMEOUT_MS: z.coerce.number().int().positive().default(20_000),
+  LLM_MAX_RETRIES: z.coerce.number().int().min(0).max(5).default(2),
   QDRANT_URL: z.string().url().default('http://localhost:6333'),
 });
 

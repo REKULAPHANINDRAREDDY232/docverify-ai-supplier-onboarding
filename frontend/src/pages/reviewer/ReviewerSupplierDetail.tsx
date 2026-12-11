@@ -281,8 +281,8 @@ export function ReviewerSupplierDetailPage() {
           <div>
             <h3>Extracted supplier details</h3>
             <p className="muted">
-              Extracted from uploaded PDF/image documents with source document and page
-              traceability. Missing or unreadable values are never invented.
+              Unverified suggestions extracted from uploaded PDF/image documents with source
+              document and page traceability. Reviewers must verify values before approval.
             </p>
           </div>
           <button
@@ -345,7 +345,7 @@ export function ReviewerSupplierDetailPage() {
                                   : 'status-badge--neutral'
                           }`}
                         >
-                          {row.status}
+                          {row.status === 'AMBIGUOUS' ? 'UNCERTAIN' : row.status}
                         </span>
                       </td>
                       <td>
