@@ -7,6 +7,7 @@ import {
   fetchDocumentBlob,
   saveChecklistCheck,
   submitReviewDecision,
+  triggerSupplierExtraction,
   type ChecklistCheckDto,
 } from '../../api/reviewer';
 import { SelectField, TextAreaField, TextField } from '../../components/ui/FormField';
@@ -25,6 +26,7 @@ export function ReviewerSupplierDetailPage() {
   const { id = '' } = useParams();
   const {
     detail,
+    extractions,
     documentTypes,
     checkDrafts,
     setCheckDrafts,
@@ -72,6 +74,25 @@ export function ReviewerSupplierDetailPage() {
       setPreviewMime(mimeType);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Unable to preview document.');
+    }
+  }
+
+  async function onExtract() {
+    setBusy(true);
+    setMessage(null);
+    setError(null);
+    try {
+      const summary = await triggerSupplierExtraction(id);
+      setMessage(
+        `Extraction complete: ${summary.processedCount} processed, ${summary.skippedCount} already up to date` +
+          (summary.failedCount > 0 ? `, ${summary.failedCount} failed` : '') +
+          '.',
+      );
+      await refresh();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Unable to extract supplier documents.');
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -254,6 +275,148 @@ export function ReviewerSupplierDetailPage() {
           </div>
         </div>
       ) : null}
+
+      <div className="panel">
+        <div className="page-header">
+          <div>
+            <h3>Extracted supplier details</h3>
+            <p className="muted">
+              Extracted from uploaded PDF/image documents with source document and page
+              traceability. Missing or unreadable values are never invented.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="button button--primary"
+            disabled={busy || activeDocs.length === 0}
+            onClick={() => void onExtract()}
+          >
+            {busy ? 'Processing…' : 'Extract supplier details'}
+          </button>
+        </div>
+
+        {!extractions || extractions.extractions.length === 0 ? (
+          <p className="muted">
+            No documents extracted yet. Click “Extract supplier details” to preprocess active
+            documents.
+          </p>
+        ) : (
+          <div className="stack">
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Supplier profile</th>
+                    <th>Extracted value</th>
+                    <th>Status</th>
+                    <th>Source traceability</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {extractions.comparison.map((row) => (
+                    <tr key={row.fieldKey}>
+                      <td>{row.label}</td>
+                      <td>{row.profileValue || '—'}</td>
+                      <td>
+                        {row.extractedValue ? (
+                          <div>
+                            <strong>{row.extractedValue}</strong>
+                            {row.normalizedValue && row.normalizedValue !== row.extractedValue ? (
+                              <div className="muted">Normalized: {row.normalizedValue}</div>
+                            ) : null}
+                            {row.matchesProfile === false ? (
+                              <div className="muted">Differs from profile</div>
+                            ) : null}
+                          </div>
+                        ) : (
+                          '—'
+                        )}
+                      </td>
+                      <td>
+                        <span
+                          className={`status-badge ${
+                            row.status === 'EXTRACTED'
+                              ? 'status-badge--success'
+                              : row.status === 'AMBIGUOUS'
+                                ? 'status-badge--warning'
+                                : row.status === 'UNREADABLE'
+                                  ? 'status-badge--danger'
+                                  : 'status-badge--neutral'
+                          }`}
+                        >
+                          {row.status}
+                        </span>
+                      </td>
+                      <td>
+                        {row.sources.length === 0 ? (
+                          <span className="muted">Not found in active documents</span>
+                        ) : (
+                          <ul className="checklist">
+                            {row.sources.map((src, idx) => {
+                              const doc = detail.supplier.documents.find(
+                                (d) => d.id === src.documentId,
+                              );
+                              return (
+                                <li key={`${src.documentId}-${idx}`}>
+                                  <span>
+                                    <button
+                                      type="button"
+                                      className="button button--secondary"
+                                      style={{ padding: '0.15rem 0.5rem', fontSize: '0.8rem' }}
+                                      onClick={() =>
+                                        void openPreview(
+                                          src.documentId,
+                                          src.originalFilename,
+                                          doc?.mimeType ?? 'application/pdf',
+                                        )
+                                      }
+                                    >
+                                      {src.originalFilename}
+                                      {src.pageNumber ? ` · Page ${src.pageNumber}` : ''}
+                                    </button>
+                                    {src.evidenceExcerpt ? (
+                                      <div className="muted">“{src.evidenceExcerpt}”</div>
+                                    ) : null}
+                                    {src.ambiguityReason ? (
+                                      <div className="muted">{src.ambiguityReason}</div>
+                                    ) : null}
+                                  </span>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {extractions.extractions.map((ex) => (
+              <details key={ex.id} className="checklist-card">
+                <summary>
+                  <strong>{ex.document.originalFilename}</strong> · Detected:{' '}
+                  <code>{ex.detectedDocumentType}</code> · Method:{' '}
+                  <code>{ex.extractionMethod ?? '—'}</code> · {ex.pageCount} page(s) ·{' '}
+                  <code>{ex.document.status}</code>
+                </summary>
+                {ex.warnings && ex.warnings.length > 0 ? (
+                  <p className="muted">Warnings: {ex.warnings.join(' ')}</p>
+                ) : null}
+                <p className="muted">
+                  Extracted at:{' '}
+                  {ex.extractedAt ? new Date(ex.extractedAt).toLocaleString() : '—'}
+                </p>
+                <pre style={{ whiteSpace: 'pre-wrap', fontSize: '0.82rem', overflowX: 'auto' }}>
+                  {ex.normalizedText || '(No readable text extracted)'}
+                </pre>
+              </details>
+            ))}
+          </div>
+        )}
+      </div>
 
       <div className="panel">
         <h3>Manual checklist</h3>

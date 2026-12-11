@@ -4,6 +4,11 @@ import { authenticate } from '../middleware/authenticate';
 import { validateBody } from '../middleware/validate';
 import { AppError } from '../middleware/errorHandler';
 import {
+  extractDocumentById,
+  extractSupplierDocuments,
+  getSupplierExtractions,
+} from '../services/extractionService';
+import {
   correctSupplierDetails,
   createDocumentRequest,
   getReviewerDashboard,
@@ -16,6 +21,7 @@ import {
 import {
   checklistCheckSchema,
   documentRequestSchema,
+  extractionTriggerSchema,
   reviewDecisionSchema,
   reviewerSupplierQuerySchema,
   supplierCorrectionSchema,
@@ -125,3 +131,52 @@ reviewerRouter.patch(
     }
   },
 );
+
+reviewerRouter.get('/suppliers/:id/extractions', async (req, res, next) => {
+  try {
+    const data = await getSupplierExtractions(req.user!, paramId(req.params.id));
+    res.status(200).json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+});
+
+reviewerRouter.post('/suppliers/:id/extract', async (req, res, next) => {
+  try {
+    const parsed = extractionTriggerSchema.safeParse(req.body ?? {});
+    if (!parsed.success) {
+      throw new AppError(
+        400,
+        parsed.error.issues.map((issue) => issue.message).join('; '),
+      );
+    }
+
+    const data = await extractSupplierDocuments(req.user!, paramId(req.params.id), {
+      force: parsed.data.force,
+    });
+    res.status(200).json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+});
+
+reviewerRouter.post('/documents/:documentId/extract', async (req, res, next) => {
+  try {
+    const parsed = extractionTriggerSchema.safeParse(req.body ?? {});
+    if (!parsed.success) {
+      throw new AppError(
+        400,
+        parsed.error.issues.map((issue) => issue.message).join('; '),
+      );
+    }
+
+    const data = await extractDocumentById(
+      req.user!,
+      paramId(req.params.documentId, 'documentId'),
+      { force: parsed.data.force },
+    );
+    res.status(200).json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+});

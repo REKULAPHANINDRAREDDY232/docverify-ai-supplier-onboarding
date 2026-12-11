@@ -3,7 +3,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { ApiError } from '../api/client';
 import {
   fetchReviewerSupplier,
+  fetchSupplierExtractions,
   type ReviewerSupplierDetail,
+  type SupplierExtractionsResponse,
 } from '../api/reviewer';
 import { listDocumentTypes, type DocumentTypeDto } from '../api/suppliers';
 import type { ChecklistStatus } from '../types/domain';
@@ -12,6 +14,7 @@ type CheckDraft = { status: ChecklistStatus; comment: string };
 
 export function useReviewerSupplierDetail(id: string) {
   const [detail, setDetail] = useState<ReviewerSupplierDetail | null>(null);
+  const [extractions, setExtractions] = useState<SupplierExtractionsResponse | null>(null);
   const [documentTypes, setDocumentTypes] = useState<DocumentTypeDto[]>([]);
   const [checkDrafts, setCheckDrafts] = useState<Record<string, CheckDraft>>({});
   const [correction, setCorrection] = useState({
@@ -31,12 +34,14 @@ export function useReviewerSupplierDetail(id: string) {
     setLoading(true);
     setError(null);
     try {
-      const [supplierDetail, types] = await Promise.all([
+      const [supplierDetail, types, extractionData] = await Promise.all([
         fetchReviewerSupplier(id),
         listDocumentTypes(),
+        fetchSupplierExtractions(id),
       ]);
       setDetail(supplierDetail);
       setDocumentTypes(types.documentTypes);
+      setExtractions(extractionData);
       setCorrection({
         companyName: supplierDetail.supplier.companyName,
         legalName: supplierDetail.supplier.legalName,
@@ -74,6 +79,7 @@ export function useReviewerSupplierDetail(id: string) {
 
   return {
     detail,
+    extractions,
     documentTypes,
     checkDrafts,
     setCheckDrafts,

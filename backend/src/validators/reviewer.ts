@@ -46,7 +46,12 @@ export const supplierCorrectionSchema = z
     { message: 'At least one supplier field must be corrected' },
   );
 
+export const extractionTriggerSchema = z.object({
+  force: z.boolean().optional().default(false),
+});
+
 export type ChecklistCheckInput = z.infer<typeof checklistCheckSchema>;
 export type ReviewDecisionInput = z.infer<typeof reviewDecisionSchema>;
 export type DocumentRequestInput = z.infer<typeof documentRequestSchema>;
 export type SupplierCorrectionInput = z.infer<typeof supplierCorrectionSchema>;
+export type ExtractionTriggerInput = z.infer<typeof extractionTriggerSchema>;

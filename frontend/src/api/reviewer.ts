@@ -219,3 +219,114 @@ export async function fetchDocumentBlob(documentId: string): Promise<Blob> {
   }
   return response.blob();
 }
+
+export type ExtractedFieldStatus = 'EXTRACTED' | 'MISSING' | 'UNREADABLE' | 'AMBIGUOUS';
+
+export type ExtractedFieldKey =
+  | 'LEGAL_COMPANY_NAME'
+  | 'TRADING_NAME'
+  | 'REGISTRATION_NUMBER'
+  | 'ISSUE_DATE'
+  | 'EXPIRY_DATE'
+  | 'BANK_ACCOUNT_HOLDER'
+  | 'INSURANCE_COVERAGE_AMOUNT';
+
+export interface DocumentPageDto {
+  id: string;
+  pageNumber: number;
+  rawText: string;
+  normalizedText: string;
+  extractionMethod: 'PDF_TEXT' | 'OCR' | 'HYBRID';
+  ocrConfidence: number | null;
+  isUnreadable: boolean;
+}
+
+export interface ExtractedFieldDto {
+  id: string;
+  fieldKey: ExtractedFieldKey;
+  status: ExtractedFieldStatus;
+  value: string | null;
+  normalizedValue: string | null;
+  pageNumber: number | null;
+  evidenceExcerpt: string | null;
+  ambiguityReason: string | null;
+  candidates: Array<{
+    value: string;
+    normalizedValue: string | null;
+    pageNumber: number;
+    excerpt: string;
+  }> | null;
+}
+
+export interface DocumentExtractionDto {
+  id: string;
+  supplierId: string;
+  documentId: string;
+  contentHash: string;
+  status: 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED';
+  extractionMethod: 'PDF_TEXT' | 'OCR' | 'HYBRID' | null;
+  detectedDocumentType:
+    | 'BUSINESS_REGISTRATION'
+    | 'BANK_CONFIRMATION'
+    | 'INSURANCE_CERTIFICATE'
+    | 'UNKNOWN';
+  pageCount: number;
+  rawText: string;
+  normalizedText: string;
+  warnings: string[] | null;
+  errorMessage: string | null;
+  extractedAt: string | null;
+  document: SupplierDocumentDto;
+  pages: DocumentPageDto[];
+  fields: ExtractedFieldDto[];
+}
+
+export interface ProfileComparisonRowDto {
+  fieldKey: ExtractedFieldKey;
+  label: string;
+  profileValue: string | null;
+  status: ExtractedFieldStatus;
+  extractedValue: string | null;
+  normalizedValue: string | null;
+  matchesProfile: boolean | null;
+  sources: Array<{
+    documentId: string;
+    originalFilename: string;
+    documentTypeCode: string;
+    pageNumber: number | null;
+    status: ExtractedFieldStatus;
+    value: string | null;
+    normalizedValue: string | null;
+    evidenceExcerpt: string | null;
+    ambiguityReason: string | null;
+  }>;
+}
+
+export interface SupplierExtractionsResponse {
+  supplierId: string;
+  extractions: DocumentExtractionDto[];
+  comparison: ProfileComparisonRowDto[];
+}
+
+export async function fetchSupplierExtractions(supplierId: string) {
+  const response = await fetch(`${env.apiBaseUrl}/api/reviewer/suppliers/${supplierId}/extractions`, {
+    credentials: 'include',
+  });
+  return parseJson<SupplierExtractionsResponse>(response);
+}
+
+export async function triggerSupplierExtraction(supplierId: string, force = false) {
+  const response = await fetch(`${env.apiBaseUrl}/api/reviewer/suppliers/${supplierId}/extract`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ force }),
+  });
+  return parseJson<{
+    supplierId: string;
+    totalActiveDocuments: number;
+    processedCount: number;
+    skippedCount: number;
+    failedCount: number;
+  }>(response);
+}

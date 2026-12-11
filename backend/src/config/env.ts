@@ -16,6 +16,10 @@ const envSchema = z.object({
     .transform((value) => value === 'true'),
   UPLOAD_DIR: z.string().default('uploads'),
   MAX_UPLOAD_BYTES: z.coerce.number().int().positive().default(10_485_760),
+  OCR_ENABLED: z
+    .enum(['true', 'false'])
+    .default('true')
+    .transform((value) => value === 'true'),
   QDRANT_URL: z.string().url().default('http://localhost:6333'),
 });
 
