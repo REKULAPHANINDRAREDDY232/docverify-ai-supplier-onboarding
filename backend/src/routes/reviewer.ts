@@ -8,6 +8,7 @@ import {
   extractSupplierDocuments,
   getSupplierExtractions,
 } from '../services/extractionService';
+import { generateSupplierVerificationReportForReviewer } from '../verification/verificationEngine';
 import {
   correctSupplierDetails,
   createDocumentRequest,
@@ -136,6 +137,18 @@ reviewerRouter.get('/suppliers/:id/extractions', async (req, res, next) => {
   try {
     const data = await getSupplierExtractions(req.user!, paramId(req.params.id));
     res.status(200).json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+});
+
+reviewerRouter.get('/suppliers/:id/verification-report', async (req, res, next) => {
+  try {
+    const report = await generateSupplierVerificationReportForReviewer(
+      req.user!,
+      paramId(req.params.id),
+    );
+    res.status(200).json({ success: true, data: { report } });
   } catch (error) {
     next(error);
   }
