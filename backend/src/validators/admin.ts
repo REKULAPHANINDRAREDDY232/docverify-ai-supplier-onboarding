@@ -96,6 +96,15 @@ export const auditLogQuerySchema = z.object({
   entityType: z.string().trim().max(80).optional(),
 });
 
+export const aiExecutionQuerySchema = z.object({
+  supplierId: z.string().trim().min(1).max(80).optional(),
+  documentId: z.string().trim().min(1).max(80).optional(),
+  operationType: z.string().trim().min(1).max(80).optional(),
+  status: z.enum(['COMPLETED', 'FAILED', 'FALLBACK']).optional(),
+  promptId: z.string().trim().min(1).max(120).optional(),
+  limit: z.coerce.number().int().min(1).max(200).optional(),
+});
+
 export type AdminCreateUserInput = z.infer<typeof adminCreateUserSchema>;
 export type AdminUpdateUserInput = z.infer<typeof adminUpdateUserSchema>;
 export type DocumentTypeCreateInput = z.infer<typeof documentTypeCreateSchema>;

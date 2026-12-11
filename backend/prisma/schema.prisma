@@ -82,6 +82,12 @@ enum ExtractedFieldStatus {
   AMBIGUOUS
 }
 
+enum AiExecutionStatus {
+  COMPLETED
+  FAILED
+  FALLBACK
+}
+
 model User {
   id           String   @id @default(cuid())
   name         String
@@ -401,4 +407,32 @@ model ExtractedField {
   @@index([documentId])
   @@index([status])
   @@map("extracted_fields")
+}
+
+model AiExecutionLog {
+  id                  String            @id @default(cuid())
+  supplierId          String?
+  documentId          String?
+  reviewActionId      String?
+  actorId             String?
+  operationType       String
+  modelProvider       String?
+  modelName           String?
+  modelConfig         Json?
+  promptId            String?
+  promptVersion       String?
+  embeddingModel      String?
+  retrievedSources    Json?
+  status              AiExecutionStatus
+  durationMs          Int
+  errorCode           String?
+  errorMessage        String?
+  reviewerCorrections Json?
+  executedAt          DateTime          @default(now())
+
+  @@index([supplierId, executedAt])
+  @@index([documentId])
+  @@index([operationType, executedAt])
+  @@index([status])
+  @@map("ai_execution_logs")
 }

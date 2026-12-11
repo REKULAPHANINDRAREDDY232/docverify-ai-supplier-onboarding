@@ -25,6 +25,7 @@ import {
   adminCreateUserSchema,
   adminUpdateUserSchema,
   adminUserQuerySchema,
+  aiExecutionQuerySchema,
   auditLogQuerySchema,
   checklistItemCreateSchema,
   checklistItemUpdateSchema,
@@ -36,6 +37,10 @@ import {
   knowledgeBaseQuerySchema,
 } from '../validators/admin';
 import { ingestReferenceSource, retrieveKnowledge } from '../rag/knowledgeBaseService';
+import {
+  getAiExecutionLogByIdAdmin,
+  listAiExecutionLogsAdmin,
+} from '../services/aiAuditService';
 
 export const adminRouter = Router();
 
@@ -215,6 +220,26 @@ adminRouter.get('/audit-logs', async (req, res, next) => {
     const query = auditLogQuerySchema.parse(req.query);
     const auditLogs = await listAdminAuditLogs(query);
     res.status(200).json({ success: true, data: { auditLogs } });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Read-only AI execution audit history (append-only; no update/delete endpoints)
+adminRouter.get('/ai-executions', async (req, res, next) => {
+  try {
+    const query = aiExecutionQuerySchema.parse(req.query);
+    const executions = await listAiExecutionLogsAdmin(query);
+    res.status(200).json({ success: true, data: { executions } });
+  } catch (error) {
+    next(error);
+  }
+});
+
+adminRouter.get('/ai-executions/:id', async (req, res, next) => {
+  try {
+    const execution = await getAiExecutionLogByIdAdmin(paramId(req.params.id));
+    res.status(200).json({ success: true, data: { execution } });
   } catch (error) {
     next(error);
   }
