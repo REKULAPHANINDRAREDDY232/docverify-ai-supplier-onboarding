@@ -2,6 +2,7 @@ import { env } from '../config/env';
 
 export interface KnowledgeChunkPayload {
   workspaceId: string;
+  supplierId?: string | null;
   sourceId: string;
   sourceTitle: string;
   sourceVersion: string;
@@ -23,11 +24,13 @@ export interface VectorPoint {
 
 export interface VectorSearchFilter {
   workspaceId: string;
+  supplierId?: string;
   onlyApproved: true;
   onlyActive: true;
   documentType?: string;
   checklistItemId?: string;
   sourceId?: string;
+  sourceVersion?: string;
 }
 
 export interface VectorSearchResult {
@@ -117,11 +120,19 @@ export class InMemoryVectorStore implements VectorStore {
     for (const point of this.points.values()) {
       const p = point.payload;
       if (p.workspaceId !== filter.workspaceId) continue;
+      if (filter.supplierId !== undefined) {
+        // Allow shared workspace-wide guidance (supplierId == null) OR chunks belonging to this exact supplier
+        if (p.supplierId && p.supplierId !== filter.supplierId) continue;
+      } else if (p.supplierId) {
+        // Never leak supplier-specific chunks into global/unscoped queries
+        continue;
+      }
       if (filter.onlyApproved && !p.isApproved) continue;
       if (filter.onlyActive && !p.isActive) continue;
       if (filter.documentType && p.documentType !== filter.documentType) continue;
       if (filter.checklistItemId && p.checklistItemId !== filter.checklistItemId) continue;
       if (filter.sourceId && p.sourceId !== filter.sourceId) continue;
+      if (filter.sourceVersion && p.sourceVersion !== filter.sourceVersion) continue;
 
       results.push({
         id: point.id,
@@ -248,6 +259,12 @@ export class QdrantVectorStore implements VectorStore {
     }
     if (filter.sourceId) {
       must.push({ key: 'sourceId', match: { value: filter.sourceId } });
+    }
+    if (filter.sourceVersion) {
+      must.push({ key: 'sourceVersion', match: { value: filter.sourceVersion } });
+    }
+    if (filter.supplierId) {
+      must.push({ key: 'supplierId', match: { value: filter.supplierId } });
     }
 
     const response = await this.fetchFn(
