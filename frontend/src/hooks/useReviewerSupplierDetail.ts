@@ -4,6 +4,8 @@ import { ApiError } from '../api/client';
 import {
   fetchReviewerSupplier,
   fetchSupplierExtractions,
+  fetchSupplierReviewReport,
+  type EvidenceLinkedReviewReportDto,
   type ReviewerSupplierDetail,
   type SupplierExtractionsResponse,
 } from '../api/reviewer';
@@ -15,6 +17,7 @@ type CheckDraft = { status: ChecklistStatus; comment: string };
 export function useReviewerSupplierDetail(id: string) {
   const [detail, setDetail] = useState<ReviewerSupplierDetail | null>(null);
   const [extractions, setExtractions] = useState<SupplierExtractionsResponse | null>(null);
+  const [reviewReport, setReviewReport] = useState<EvidenceLinkedReviewReportDto | null>(null);
   const [documentTypes, setDocumentTypes] = useState<DocumentTypeDto[]>([]);
   const [checkDrafts, setCheckDrafts] = useState<Record<string, CheckDraft>>({});
   const [correction, setCorrection] = useState({
@@ -34,14 +37,16 @@ export function useReviewerSupplierDetail(id: string) {
     setLoading(true);
     setError(null);
     try {
-      const [supplierDetail, types, extractionData] = await Promise.all([
+      const [supplierDetail, types, extractionData, reportData] = await Promise.all([
         fetchReviewerSupplier(id),
         listDocumentTypes(),
         fetchSupplierExtractions(id),
+        fetchSupplierReviewReport(id),
       ]);
       setDetail(supplierDetail);
       setDocumentTypes(types.documentTypes);
       setExtractions(extractionData);
+      setReviewReport(reportData.report);
       setCorrection({
         companyName: supplierDetail.supplier.companyName,
         legalName: supplierDetail.supplier.legalName,
@@ -80,6 +85,7 @@ export function useReviewerSupplierDetail(id: string) {
   return {
     detail,
     extractions,
+    reviewReport,
     documentTypes,
     checkDrafts,
     setCheckDrafts,
