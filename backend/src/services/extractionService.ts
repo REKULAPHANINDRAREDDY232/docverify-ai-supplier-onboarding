@@ -11,6 +11,9 @@ import { identifyDocumentType } from '../extraction/classifier';
 import { parseDocumentBuffer } from '../extraction/documentParser';
 import { extractFieldsFromPages } from '../extraction/fieldExtractor';
 import type { OcrProvider } from '../extraction/ocrProvider';
+import { extractDocumentWithLlm } from '../llm/documentExtractionLlmService';
+import { createDefaultLlmService, type LlmService } from '../llm/llmClient';
+import { LlmError } from '../llm/types';
 import { writeAuditLog } from '../lib/audit';
 import { prisma } from '../lib/prisma';
 import { resolveStoredFile } from '../lib/storage';
@@ -21,6 +24,7 @@ import { assertCanReview, getSupplierForAccess } from './accessControl';
 export interface ExtractOptions {
   ocrProvider?: OcrProvider;
   ocrEnabled?: boolean;
+  llmService?: LlmService | null;
   force?: boolean;
 }
 
@@ -127,17 +131,56 @@ export async function extractDocumentById(
     });
 
     const classification = identifyDocumentType(parsed.normalizedText);
-    const extractedFields = extractFieldsFromPages(parsed.pages, classification.detectedType);
-
+    let detectedDocumentType = classification.detectedType;
+    let extractedFields = extractFieldsFromPages(parsed.pages, classification.detectedType);
     const warnings = [...parsed.warnings];
-    if (classification.isAmbiguous) {
+
+    const llmService =
+      options.llmService !== undefined ? options.llmService : createDefaultLlmService();
+    let llmMetadata: Prisma.InputJsonValue | null = null;
+
+    const hasReadablePage = parsed.pages.some((p) => !p.isUnreadable && p.normalizedText.length > 0);
+    if (llmService && hasReadablePage) {
+      try {
+        const llmResult = await extractDocumentWithLlm(llmService, {
+          documentId: document.id,
+          originalFilename: document.originalFilename,
+          pages: parsed.pages,
+        });
+        detectedDocumentType = llmResult.detectedDocumentType;
+        extractedFields = llmResult.fieldDrafts;
+        llmMetadata = {
+          used: true,
+          provider: llmResult.provider,
+          model: llmResult.model,
+          attempts: llmResult.attempts,
+          isVerified: false,
+          usage: (llmResult.usage ?? null) as Prisma.InputJsonValue,
+        };
+      } catch (llmErr) {
+        const safeReason =
+          llmErr instanceof LlmError
+            ? `${llmErr.code}: ${llmErr.message}`
+            : 'LLM extraction unavailable';
+        warnings.push(
+          `LLM structured extraction failed (${safeReason}); fell back to deterministic rule-based extraction.`,
+        );
+        llmMetadata = {
+          used: false,
+          fallback: true,
+          errorCode: llmErr instanceof LlmError ? llmErr.code : 'PROVIDER_ERROR',
+        };
+      }
+    }
+
+    if (classification.isAmbiguous && !llmMetadata) {
       warnings.push('Document type classification was ambiguous between multiple onboarding types.');
     } else if (
-      classification.detectedType !== 'UNKNOWN' &&
-      classification.detectedType !== document.documentType.code
+      detectedDocumentType !== 'UNKNOWN' &&
+      detectedDocumentType !== document.documentType.code
     ) {
       warnings.push(
-        `Detected document type (${classification.detectedType}) differs from uploaded type (${document.documentType.code}).`,
+        `Detected document type (${detectedDocumentType}) differs from uploaded type (${document.documentType.code}).`,
       );
     }
 
@@ -150,6 +193,8 @@ export async function extractDocumentById(
       typeClassificationAmbiguous: classification.isAmbiguous,
       ocrUsed: parsed.ocrUsed,
       pdfInfo: (parsed.pdfInfo ?? null) as Prisma.InputJsonValue,
+      llm: llmMetadata,
+      isVerified: false,
     };
 
     const completed = await prisma.$transaction(async (tx) => {
@@ -195,7 +240,7 @@ export async function extractDocumentById(
         data: {
           status: ExtractionStatus.COMPLETED,
           extractionMethod: parsed.extractionMethod,
-          detectedDocumentType: classification.detectedType,
+          detectedDocumentType,
           pageCount: parsed.pageCount,
           rawText: parsed.rawText,
           normalizedText: parsed.normalizedText,
