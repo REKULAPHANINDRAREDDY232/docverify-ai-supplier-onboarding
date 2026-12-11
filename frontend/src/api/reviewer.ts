@@ -396,3 +396,36 @@ export async function fetchSupplierReviewReport(supplierId: string) {
   );
   return parseJson<{ report: EvidenceLinkedReviewReportDto }>(response);
 }
+
+export interface SupplierQaResponseDto {
+  answer: string;
+  grounded: boolean;
+  citations: Array<{
+    documentId: string;
+    page: number | null;
+    source: string;
+    excerpt?: string;
+  }>;
+  insufficientEvidence: boolean;
+  modelInfo: {
+    provider: string;
+    model: string;
+    promptId: string;
+    promptVersion: string;
+    executedAt: string;
+  } | null;
+}
+
+export async function askSupplierQuestion(
+  supplierId: string,
+  question: string,
+  conversationHistory: Array<{ role: 'user' | 'assistant'; content: string }> = [],
+) {
+  const response = await fetch(`${env.apiBaseUrl}/api/reviewer/suppliers/${supplierId}/qa`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question, conversationHistory }),
+  });
+  return parseJson<SupplierQaResponseDto>(response);
+}

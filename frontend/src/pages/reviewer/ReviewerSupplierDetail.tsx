@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ApiError } from '../../api/client';
 import {
+  askSupplierQuestion,
   correctSupplierDetails,
   createReviewerDocumentRequest,
   fetchDocumentBlob,
@@ -9,6 +10,7 @@ import {
   submitReviewDecision,
   triggerSupplierExtraction,
   type ChecklistCheckDto,
+  type SupplierQaResponseDto,
 } from '../../api/reviewer';
 import { SelectField, TextAreaField, TextField } from '../../components/ui/FormField';
 import { StatusBadge } from '../../components/ui/StatusBadge';
@@ -43,6 +45,10 @@ export function ReviewerSupplierDetailPage() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewName, setPreviewName] = useState('');
   const [previewMime, setPreviewMime] = useState('');
+  const [qaQuestion, setQaQuestion] = useState('');
+  const [qaHistory, setQaHistory] = useState<
+    Array<{ question: string; response: SupplierQaResponseDto }>
+  >([]);
   const [decision, setDecision] = useState<ReviewDecision>('NEEDS_INFORMATION');
   const [decisionComment, setDecisionComment] = useState('');
   const [requestTypeId, setRequestTypeId] = useState('');
@@ -92,6 +98,26 @@ export function ReviewerSupplierDetailPage() {
       await refresh();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Unable to extract supplier documents.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function onAskQuestion(questionText?: string) {
+    const q = (questionText ?? qaQuestion).trim();
+    if (q.length < 3) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const historyPayload = qaHistory.flatMap((item) => [
+        { role: 'user' as const, content: item.question },
+        { role: 'assistant' as const, content: item.response.answer },
+      ]);
+      const response = await askSupplierQuestion(id, q, historyPayload);
+      setQaHistory((prev) => [...prev, { question: q, response }]);
+      setQaQuestion('');
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Unable to answer supplier question.');
     } finally {
       setBusy(false);
     }
@@ -527,6 +553,104 @@ export function ReviewerSupplierDetailPage() {
           </div>
         </div>
       ) : null}
+
+      <div className="panel">
+        <h3>Supplier document Q&amp;A assistant</h3>
+        <p className="muted">
+          Ask grounded questions about this supplier&apos;s uploaded files and approved checklist
+          guidance. Answers cite source documents and page numbers.
+        </p>
+        <div className="actions-row" style={{ marginBottom: '0.75rem', flexWrap: 'wrap' }}>
+          {[
+            'What is the legal company name?',
+            'Is the insurance certificate expired?',
+            'Which required documents are missing?',
+          ].map((example) => (
+            <button
+              key={example}
+              type="button"
+              className="button button--secondary"
+              disabled={busy}
+              onClick={() => void onAskQuestion(example)}
+            >
+              {example}
+            </button>
+          ))}
+        </div>
+        <form
+          className="actions-row"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void onAskQuestion();
+          }}
+        >
+          <input
+            type="text"
+            value={qaQuestion}
+            onChange={(e) => setQaQuestion(e.target.value)}
+            placeholder="Ask a question about this supplier packet…"
+            style={{ flex: 1 }}
+          />
+          <button
+            type="submit"
+            className="button button--primary"
+            disabled={busy || qaQuestion.trim().length < 3}
+          >
+            Ask
+          </button>
+        </form>
+
+        {qaHistory.length > 0 ? (
+          <div className="stack" style={{ marginTop: '1rem' }}>
+            {qaHistory.map((item, idx) => (
+              <div key={idx} className="checklist-card">
+                <p>
+                  <strong>Q:</strong> {item.question}
+                </p>
+                <p style={{ whiteSpace: 'pre-wrap' }}>{item.response.answer}</p>
+                <p>
+                  <span
+                    className={`status-badge ${
+                      item.response.grounded ? 'status-badge--success' : 'status-badge--warning'
+                    }`}
+                  >
+                    {item.response.insufficientEvidence ? 'Insufficient evidence' : 'Grounded'}
+                  </span>
+                </p>
+                {item.response.citations.length > 0 ? (
+                  <ul className="checklist">
+                    {item.response.citations.map((cit, cIdx) => {
+                      const doc = detail.supplier.documents.find((d) => d.id === cit.documentId);
+                      return (
+                        <li key={`${cit.documentId}-${cIdx}`}>
+                          {doc ? (
+                            <button
+                              type="button"
+                              className="button button--secondary"
+                              style={{ padding: '0.15rem 0.5rem', fontSize: '0.8rem' }}
+                              onClick={() =>
+                                void openPreview(cit.documentId, doc.originalFilename, doc.mimeType)
+                              }
+                            >
+                              {cit.source}
+                              {cit.page ? ` · Page ${cit.page}` : ''}
+                            </button>
+                          ) : (
+                            <strong>
+                              {cit.source}
+                              {cit.page ? ` · Page ${cit.page}` : ''}
+                            </strong>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        ) : null}
+      </div>
 
       <div className="panel">
         <h3>Manual checklist</h3>
