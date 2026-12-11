@@ -154,6 +154,11 @@ export async function extractDocumentById(
           provider: llmResult.provider,
           model: llmResult.model,
           attempts: llmResult.attempts,
+          promptId: llmResult.promptTrace.promptId,
+          promptVersion: llmResult.promptTrace.promptVersion,
+          modelConfig: llmResult.promptTrace.modelConfig as unknown as Prisma.InputJsonValue,
+          injectionSignalsDetected: llmResult.promptTrace.injectionSignalsDetected,
+          executedAt: llmResult.promptTrace.executedAt,
           isVerified: false,
           usage: (llmResult.usage ?? null) as Prisma.InputJsonValue,
         };
