@@ -1,6 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ApiError } from '../../api/client';
-import { fetchAdminAuditLogs, type AdminAuditLogDto } from '../../api/admin';
+import {
+  fetchAdminAiExecutions,
+  fetchAdminAuditLogs,
+  type AdminAiExecutionDto,
+  type AdminAuditLogDto,
+} from '../../api/admin';
 import { DataTable, type Column } from '../../components/ui/DataTable';
 import { TextField } from '../../components/ui/FormField';
 
@@ -32,8 +37,55 @@ const columns: Column<AdminAuditLogDto>[] = [
   },
 ];
 
+const aiColumns: Column<AdminAiExecutionDto>[] = [
+  {
+    key: 'when',
+    header: 'When',
+    render: (row) => new Date(row.executedAt).toLocaleString(),
+  },
+  {
+    key: 'operation',
+    header: 'Operation',
+    render: (row) => <code>{row.operationType}</code>,
+  },
+  {
+    key: 'model',
+    header: 'Model & Prompt',
+    render: (row) => (
+      <span>
+        {row.modelName ?? 'Deterministic'}
+        {row.promptId ? (
+          <span className="muted">
+            {' '}
+            · {row.promptId}@{row.promptVersion}
+          </span>
+        ) : null}
+      </span>
+    ),
+  },
+  {
+    key: 'status',
+    header: 'Status',
+    render: (row) => (
+      <span>
+        <code>{row.status}</code>
+        <span className="muted"> · {row.durationMs}ms</span>
+      </span>
+    ),
+  },
+  {
+    key: 'decisions',
+    header: 'Human decisions',
+    render: (row) =>
+      row.humanDecisions.length > 0
+        ? row.humanDecisions.map((d) => d.decision).join(', ')
+        : 'Pending',
+  },
+];
+
 export function AdminAuditLogs() {
   const [logs, setLogs] = useState<AdminAuditLogDto[]>([]);
+  const [aiLogs, setAiLogs] = useState<AdminAiExecutionDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [q, setQ] = useState('');
@@ -44,12 +96,16 @@ export function AdminAuditLogs() {
     setLoading(true);
     setError(null);
     try {
-      const data = await fetchAdminAuditLogs({
-        q: q || undefined,
-        action: action || undefined,
-        entityType: entityType || undefined,
-      });
+      const [data, aiData] = await Promise.all([
+        fetchAdminAuditLogs({
+          q: q || undefined,
+          action: action || undefined,
+          entityType: entityType || undefined,
+        }),
+        fetchAdminAiExecutions(),
+      ]);
       setLogs(data.auditLogs);
+      setAiLogs(aiData.executions);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Unable to load audit logs.');
     } finally {
@@ -122,6 +178,24 @@ export function AdminAuditLogs() {
             columns={columns}
             rows={logs}
             emptyMessage="No audit records found."
+            getRowKey={(row) => row.id}
+          />
+        )}
+      </div>
+
+      <div className="panel">
+        <h3>AI execution history</h3>
+        <p className="muted">
+          Immutable trace of AI model, prompt version, execution status, and linked human review
+          decisions.
+        </p>
+        {loading ? (
+          <p className="muted">Loading AI execution history…</p>
+        ) : (
+          <DataTable
+            columns={aiColumns}
+            rows={aiLogs}
+            emptyMessage="No AI executions recorded yet."
             getRowKey={(row) => row.id}
           />
         )}

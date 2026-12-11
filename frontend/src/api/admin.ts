@@ -304,3 +304,31 @@ export async function fetchAdminAuditLogs(params: {
   });
   return parseJson<{ auditLogs: AdminAuditLogDto[] }>(response);
 }
+
+export interface AdminAiExecutionDto {
+  id: string;
+  supplierId: string | null;
+  documentId: string | null;
+  operationType: string;
+  modelProvider: string | null;
+  modelName: string | null;
+  promptId: string | null;
+  promptVersion: string | null;
+  status: 'COMPLETED' | 'FAILED' | 'FALLBACK';
+  durationMs: number;
+  errorCode: string | null;
+  errorMessage: string | null;
+  executedAt: string;
+  humanDecisions: Array<{
+    id: string;
+    decision: string;
+    createdAt: string;
+  }>;
+}
+
+export async function fetchAdminAiExecutions() {
+  const response = await fetch(`${env.apiBaseUrl}/api/admin/ai-executions`, {
+    credentials: 'include',
+  });
+  return parseJson<{ executions: AdminAiExecutionDto[] }>(response);
+}
