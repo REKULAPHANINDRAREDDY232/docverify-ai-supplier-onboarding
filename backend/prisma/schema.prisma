@@ -257,17 +257,58 @@ model DocumentRequest {
   @@map("document_requests")
 }
 
+enum KnowledgeIngestionStatus {
+  PENDING
+  INGESTING
+  COMPLETED
+  FAILED
+}
+
 model ReferenceSource {
-  id                String   @id @default(cuid())
+  id                String                   @id @default(cuid())
+  workspaceId       String                   @default("default")
   title             String
   version           String
   effectiveDate     DateTime
   sourceDescription String
-  createdAt         DateTime @default(now())
+  documentTypeCode  String?
+  checklistItemId   String?
+  isApproved        Boolean                  @default(true)
+  isActive          Boolean                  @default(true)
+  contentHash       String?
+  ingestionStatus   KnowledgeIngestionStatus @default(PENDING)
+  ingestionError    String?
+  chunkCount        Int                      @default(0)
+  ingestedAt        DateTime?
+  originalFilename  String?
+  storedFilename    String?
+  mimeType          String?
+  createdAt         DateTime                 @default(now())
+
+  chunks KnowledgeChunk[]
 
   @@unique([title, version])
+  @@index([workspaceId, isApproved, isActive])
   @@index([effectiveDate])
   @@map("reference_sources")
+}
+
+model KnowledgeChunk {
+  id          String   @id @default(cuid())
+  sourceId    String
+  workspaceId String   @default("default")
+  chunkIndex  Int
+  pageNumber  Int      @default(1)
+  content     String
+  contentHash String
+  metadata    Json
+  createdAt   DateTime @default(now())
+
+  source ReferenceSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@unique([sourceId, chunkIndex])
+  @@index([workspaceId, sourceId])
+  @@map("knowledge_chunks")
 }
 
 model AuditLog {

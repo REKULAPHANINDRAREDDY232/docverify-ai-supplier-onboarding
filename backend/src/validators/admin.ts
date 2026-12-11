@@ -65,6 +65,24 @@ export const referenceSourceCreateSchema = z.object({
   version: z.string().trim().min(1).max(40),
   effectiveDate: z.coerce.date(),
   sourceDescription: z.string().trim().min(5).max(2000),
+  workspaceId: z.string().trim().min(1).max(80).optional(),
+  documentTypeCode: z.string().trim().min(1).max(80).nullable().optional(),
+  checklistItemId: z.string().trim().min(1).max(80).nullable().optional(),
+  isApproved: z.boolean().optional(),
+  isActive: z.boolean().optional(),
+});
+
+export const referenceSourceIngestSchema = z.object({
+  rawText: z.string().trim().min(1).max(100_000).optional(),
+  force: z.boolean().optional().default(false),
+});
+
+export const knowledgeBaseQuerySchema = z.object({
+  query: z.string().trim().min(2).max(500),
+  workspaceId: z.string().trim().min(1).max(80).optional().default('default'),
+  documentType: z.string().trim().min(1).max(80).optional(),
+  checklistItemId: z.string().trim().min(1).max(80).optional(),
+  limit: z.coerce.number().int().min(1).max(20).optional().default(5),
 });
 
 export const referenceSourceUpdateSchema = referenceSourceCreateSchema.partial().refine(

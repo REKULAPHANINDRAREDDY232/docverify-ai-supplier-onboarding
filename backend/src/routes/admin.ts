@@ -31,8 +31,11 @@ import {
   documentTypeCreateSchema,
   documentTypeUpdateSchema,
   referenceSourceCreateSchema,
+  referenceSourceIngestSchema,
   referenceSourceUpdateSchema,
+  knowledgeBaseQuerySchema,
 } from '../validators/admin';
+import { ingestReferenceSource, retrieveKnowledge } from '../rag/knowledgeBaseService';
 
 export const adminRouter = Router();
 
@@ -174,6 +177,34 @@ adminRouter.patch('/reference-sources/:id', async (req, res, next) => {
     const input = referenceSourceUpdateSchema.parse(req.body);
     const referenceSource = await updateReferenceSource(req.user!, paramId(req.params.id), input);
     res.status(200).json({ success: true, data: { referenceSource } });
+  } catch (error) {
+    next(error);
+  }
+});
+
+adminRouter.post('/reference-sources/:id/ingest', async (req, res, next) => {
+  try {
+    const input = referenceSourceIngestSchema.parse(req.body ?? {});
+    const result = await ingestReferenceSource(req.user!, paramId(req.params.id), {
+      rawText: input.rawText,
+      force: input.force,
+    });
+    res.status(200).json({ success: true, data: result });
+  } catch (error) {
+    next(error);
+  }
+});
+
+adminRouter.post('/knowledge-base/query', async (req, res, next) => {
+  try {
+    const input = knowledgeBaseQuerySchema.parse(req.body ?? {});
+    const results = await retrieveKnowledge(input.query, {
+      workspaceId: input.workspaceId,
+      documentType: input.documentType,
+      checklistItemId: input.checklistItemId,
+      limit: input.limit,
+    });
+    res.status(200).json({ success: true, data: { results } });
   } catch (error) {
     next(error);
   }
