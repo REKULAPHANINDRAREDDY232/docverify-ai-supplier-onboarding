@@ -61,8 +61,17 @@
       "status": "passed"
     },
     "githubActions": {
-      "status": "not_executed",
-      "note": "GitHub Actions for this evaluation change will be recorded after the pull request is opened and checks complete. The previous phase4 HEAD 7d134c2 had a successful CI run."
+      "status": "passed",
+      "pullRequest": "https://github.com/REKULAPHANINDRAREDDY232/docverify-ai-supplier-onboarding/pull/35",
+      "runUrl": "https://github.com/REKULAPHANINDRAREDDY232/docverify-ai-supplier-onboarding/actions/runs/50518292033",
+      "headSha": "e7fc8b9575b3cbd47dd3f4778e676c77545a3412",
+      "jobs": {
+        "frontend": "passed",
+        "backend": "passed",
+        "docker": "passed",
+        "ciGate": "passed"
+      },
+      "note": "This records the successful CI run for the evaluation implementation commit. A later commit that records this CI result is a separate check."
     },
     "dockerCompose": {
       "status": "passed_with_host_port_override",
@@ -94,7 +103,6 @@
       "Live LLM provider tests skipped without credentials",
       "Usability sessions with consented participants",
       "Standalone US-04 evaluation rerun after improvements",
-      "GitHub Actions for this evaluation pull request until checks complete",
       "Compose frontend published on default host port 3000",
       "Browser login against the Compose API from host port 3001"
     ]

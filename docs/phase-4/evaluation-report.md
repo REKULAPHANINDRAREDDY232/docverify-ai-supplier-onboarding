@@ -108,10 +108,18 @@ Local results after the Phase 4 improvements, recorded in `datasets/phase4-synth
 | Frontend typecheck | Passed |
 | Frontend build | Passed |
 
+GitHub Actions on pull request [#35](https://github.com/REKULAPHANINDRAREDDY232/docverify-ai-supplier-onboarding/pull/35), run [50518292033](https://github.com/REKULAPHANINDRAREDDY232/docverify-ai-supplier-onboarding/actions/runs/50518292033), for commit `e7fc8b9`:
+
+| Job | Result |
+| --- | --- |
+| Frontend lint, typecheck, build | Passed |
+| Backend lint, typecheck, tests, Prisma | Passed |
+| Compose config and image builds | Passed |
+| CI gate | Passed |
+
 Not executed:
 
 - Live provider tests, because no provider credentials were configured.
-- GitHub Actions for this evaluation change, until the pull request checks complete. Previous `phase4` HEAD `7d134c2` had a successful CI run.
 
 Docker Compose:
 
@@ -469,7 +477,7 @@ Limitations:
 - Category E mutations test extraction and consistency. They are not a forgery-detection benchmark.
 - Usability testing was not conducted.
 - Compose frontend default port 3000 was unavailable locally, so the stack was verified on host port 3001.
-- GitHub Actions for this evaluation change are recorded after the pull request checks complete.
+- GitHub Actions passed for the evaluation pull request. A later documentation-only commit that records that CI result still needs its own check run.
 - Older Phase 2 testing notes in `docs/testing.md` predate OCR/RAG coverage and are historical.
 
 Lessons learned:
