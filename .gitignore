@@ -47,3 +47,6 @@ frontend/node_modules/.tmp/
 
 # Docker
 docker-data/
+
+# OCR language data downloaded by tesseract.js
+*.traineddata
