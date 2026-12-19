@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import {
+  AiExecutionStatus,
   DocumentStatus,
   ExtractedFieldKey,
   ExtractedFieldStatus,
@@ -20,6 +21,7 @@ import { resolveStoredFile } from '../lib/storage';
 import { AppError } from '../middleware/errorHandler';
 import type { AuthUser } from '../types/auth';
 import { assertCanReview, getSupplierForAccess } from './accessControl';
+import { recordAiExecution } from './aiAuditService';
 
 export interface ExtractOptions {
   ocrProvider?: OcrProvider;
@@ -123,6 +125,8 @@ export async function extractDocumentById(
       errorMessage: null,
     },
   });
+
+  const startedAt = Date.now();
 
   try {
     const parsed = await parseDocumentBuffer(fileBuffer, document.mimeType, {
@@ -276,6 +280,36 @@ export async function extractDocumentById(
       },
     });
 
+    const llmMeta =
+      llmMetadata && typeof llmMetadata === 'object' && !Array.isArray(llmMetadata)
+        ? (llmMetadata as Record<string, unknown>)
+        : null;
+    await recordAiExecution({
+      supplierId: document.supplierId,
+      documentId: document.id,
+      actorId: user.id,
+      operationType: 'supplier_field_extraction',
+      modelProvider: typeof llmMeta?.provider === 'string' ? llmMeta.provider : 'deterministic',
+      modelName: typeof llmMeta?.model === 'string' ? llmMeta.model : 'rule_based',
+      modelConfig:
+        llmMeta?.modelConfig && typeof llmMeta.modelConfig === 'object'
+          ? (llmMeta.modelConfig as Record<string, unknown>)
+          : { llmEnabled: Boolean(llmService) },
+      promptId: typeof llmMeta?.promptId === 'string' ? llmMeta.promptId : null,
+      promptVersion: typeof llmMeta?.promptVersion === 'string' ? llmMeta.promptVersion : null,
+      retrievedSources: completed.fields
+        .filter((field) => field.evidenceExcerpt)
+        .map((field) => ({
+          sourceId: document.id,
+          title: document.originalFilename,
+          pageNumber: field.pageNumber,
+        })),
+      status:
+        llmMeta?.fallback === true ? AiExecutionStatus.FALLBACK : AiExecutionStatus.COMPLETED,
+      durationMs: Date.now() - startedAt,
+      errorCode: typeof llmMeta?.errorCode === 'string' ? llmMeta.errorCode : null,
+    });
+
     return {
       extraction: completed,
       alreadyProcessed: false,
@@ -301,6 +335,19 @@ export async function extractDocumentById(
         extractionId: extractionRecord.id,
         error: message,
       },
+    });
+
+    await recordAiExecution({
+      supplierId: document.supplierId,
+      documentId: document.id,
+      actorId: user.id,
+      operationType: 'supplier_field_extraction',
+      modelProvider: 'deterministic',
+      modelName: 'rule_based',
+      status: AiExecutionStatus.FAILED,
+      durationMs: Date.now() - startedAt,
+      errorCode: 'EXTRACTION_FAILED',
+      errorMessage: message,
     });
 
     throw error;

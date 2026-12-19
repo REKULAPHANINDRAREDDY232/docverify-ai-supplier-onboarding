@@ -1,9 +1,10 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { KnowledgeIngestionStatus, type Prisma } from '@prisma/client';
+import { AiExecutionStatus, KnowledgeIngestionStatus, type Prisma } from '@prisma/client';
 import { parseDocumentBuffer } from '../extraction/documentParser';
 import { writeAuditLog } from '../lib/audit';
 import { prisma } from '../lib/prisma';
 import { AppError } from '../middleware/errorHandler';
+import { recordAiExecution } from '../services/aiAuditService';
 import type { AuthUser } from '../types/auth';
 import { chunkPages, type PageChunkInput } from './chunker';
 import { createDefaultEmbeddingProvider, type EmbeddingProvider } from './embeddingProvider';
@@ -96,6 +97,7 @@ export async function ingestReferenceSource(
 
   const embeddingProvider = options.embeddingProvider ?? createDefaultEmbeddingProvider();
   const vectorStore = options.vectorStore ?? createDefaultVectorStore();
+  const startedAt = Date.now();
 
   try {
     const chunks = chunkPages(pages);
@@ -170,6 +172,17 @@ export async function ingestReferenceSource(
       },
     });
 
+    await recordAiExecution({
+      actorId: actor.id,
+      operationType: 'knowledge_ingestion',
+      modelProvider: embeddingProvider.name,
+      modelName: embeddingProvider.name,
+      embeddingModel: embeddingProvider.name,
+      retrievedSources: [{ sourceId: source.id, title: source.title, version: source.version }],
+      status: AiExecutionStatus.COMPLETED,
+      durationMs: Date.now() - startedAt,
+    });
+
     return { source: updated, alreadyIngested: false, chunkCount: chunks.length };
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Knowledge ingestion failed';
@@ -179,6 +192,17 @@ export async function ingestReferenceSource(
         ingestionStatus: KnowledgeIngestionStatus.FAILED,
         ingestionError: message.slice(0, 500),
       },
+    });
+    await recordAiExecution({
+      actorId: actor.id,
+      operationType: 'knowledge_ingestion',
+      modelProvider: embeddingProvider.name,
+      modelName: embeddingProvider.name,
+      embeddingModel: embeddingProvider.name,
+      status: AiExecutionStatus.FAILED,
+      durationMs: Date.now() - startedAt,
+      errorCode: 'INGESTION_FAILED',
+      errorMessage: message,
     });
     throw error;
   }
@@ -198,9 +222,10 @@ export async function retrieveKnowledge(
 
   const embeddingProvider = options.embeddingProvider ?? createDefaultEmbeddingProvider();
   const vectorStore = options.vectorStore ?? createDefaultVectorStore();
+  const startedAt = Date.now();
 
   const [queryVector] = await embeddingProvider.embed([trimmed]);
-  return vectorStore.search(
+  const results = await vectorStore.search(
     queryVector,
     {
       workspaceId: options.workspaceId ?? 'default',
@@ -212,4 +237,21 @@ export async function retrieveKnowledge(
     },
     Math.min(Math.max(options.limit ?? 5, 1), 20),
   );
+
+  await recordAiExecution({
+    operationType: 'knowledge_retrieval',
+    modelProvider: embeddingProvider.name,
+    modelName: embeddingProvider.name,
+    embeddingModel: embeddingProvider.name,
+    retrievedSources: results.map((hit) => ({
+      sourceId: hit.payload.sourceId,
+      title: hit.payload.sourceTitle,
+      version: hit.payload.sourceVersion,
+      pageNumber: hit.payload.pageNumber,
+    })),
+    status: results.length > 0 ? AiExecutionStatus.COMPLETED : AiExecutionStatus.FALLBACK,
+    durationMs: Date.now() - startedAt,
+  });
+
+  return results;
 }

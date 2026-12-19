@@ -1,4 +1,4 @@
-import { ExtractedFieldStatus } from '@prisma/client';
+import { AiExecutionStatus, ExtractedFieldStatus } from '@prisma/client';
 import { createDefaultLlmService, type LlmService } from '../llm/llmClient';
 import { prisma } from '../lib/prisma';
 import {
@@ -7,6 +7,7 @@ import {
   type PromptRegistry,
 } from '../prompts';
 import { assertCanReview, getSupplierForAccess } from '../services/accessControl';
+import { recordAiExecution } from '../services/aiAuditService';
 import { getSupplierExtractions } from '../services/extractionService';
 import type { AuthUser } from '../types/auth';
 import type {
@@ -258,16 +259,37 @@ export async function getEvidenceLinkedReviewReportForReviewer(
   assertCanReview(user);
   await getSupplierForAccess(supplierId);
 
+  const startedAt = Date.now();
   const [extractionsData, verificationReport, humanDecisionsCount] = await Promise.all([
     getSupplierExtractions(user, supplierId),
     generateSupplierVerificationReportForReviewer(user, supplierId),
     prisma.reviewAction.count({ where: { supplierId } }),
   ]);
 
-  return buildEvidenceLinkedReviewReport({
+  const report = await buildEvidenceLinkedReviewReport({
     supplierId,
     verificationReport,
     comparisonRows: extractionsData.comparison,
     humanDecisionsCount,
   });
+
+  await recordAiExecution({
+    supplierId,
+    actorId: user.id,
+    operationType: 'evidence_explanation',
+    modelProvider: report.modelInfo?.provider ?? 'deterministic',
+    modelName: report.modelInfo?.model ?? 'rule_based',
+    promptId: report.modelInfo?.promptId ?? null,
+    promptVersion: report.modelInfo?.promptVersion ?? null,
+    retrievedSources: report.aiExplanation.citations.map((citation) => ({
+      sourceId: citation.sourceId,
+      title: citation.title,
+      version: citation.version,
+      pageNumber: citation.pageNumber,
+    })),
+    status: report.modelInfo ? AiExecutionStatus.COMPLETED : AiExecutionStatus.FALLBACK,
+    durationMs: Date.now() - startedAt,
+  });
+
+  return report;
 }

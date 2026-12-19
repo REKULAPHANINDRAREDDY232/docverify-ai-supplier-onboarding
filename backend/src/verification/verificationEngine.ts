@@ -1,6 +1,7 @@
-import { DocumentStatus } from '@prisma/client';
+import { AiExecutionStatus, DocumentStatus } from '@prisma/client';
 import { createDefaultLlmService, type LlmService } from '../llm/llmClient';
 import { prisma } from '../lib/prisma';
+import { recordAiExecution } from '../services/aiAuditService';
 import {
   executeVersionedPrompt,
   type PromptExecutionTrace,
@@ -286,8 +287,9 @@ export async function generateSupplierVerificationReportForReviewer(
 
   const docTypeCodeById = new Map(documentTypes.map((t) => [t.id, t.code]));
   const requiredTypes = documentTypes.filter((t) => t.required);
+  const startedAt = Date.now();
 
-  return buildSupplierVerificationReport(
+  const report = await buildSupplierVerificationReport(
     {
       supplierId: supplier.id,
       profile: {
@@ -321,4 +323,39 @@ export async function generateSupplierVerificationReportForReviewer(
     },
     deps,
   );
+
+  await recordAiExecution({
+    supplierId: supplier.id,
+    actorId: user.id,
+    operationType: 'checklist_verification',
+    modelProvider: report.promptTrace?.provider ?? 'deterministic',
+    modelName: report.promptTrace?.model ?? 'rule_based',
+    modelConfig: report.promptTrace
+      ? { ...report.promptTrace.modelConfig }
+      : { llmEnabled: Boolean(deps.llmService) },
+    promptId: report.promptTrace?.promptId ?? null,
+    promptVersion: report.promptTrace?.promptVersion ?? null,
+    retrievedSources: [
+      ...report.deterministicFindings.flatMap((finding) =>
+        finding.sources.map((source) => ({
+          sourceId: source.sourceId,
+          title: source.title,
+          version: source.version,
+          pageNumber: source.pageNumber,
+        })),
+      ),
+      ...report.checklistEvaluations.flatMap((item) =>
+        [...item.documentSources, ...item.guidanceSources].map((source) => ({
+          sourceId: source.sourceId,
+          title: source.title,
+          version: source.version,
+          pageNumber: source.pageNumber,
+        })),
+      ),
+    ],
+    status: report.promptTrace ? AiExecutionStatus.COMPLETED : AiExecutionStatus.FALLBACK,
+    durationMs: Date.now() - startedAt,
+  });
+
+  return report;
 }

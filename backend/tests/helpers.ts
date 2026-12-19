@@ -10,6 +10,61 @@ export const PDF_BUFFER = Buffer.from(
   '%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF\n',
 );
 
+/**
+ * Generates a valid multi-page PDF 1.4 buffer with real text streams that pdf-parse extracts cleanly.
+ */
+export function buildDigitalPdf(pagesLines: string[][]): Buffer {
+  const objects: string[] = [];
+  const pageObjectIds: number[] = [];
+
+  objects.push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj');
+  objects.push('');
+  objects.push('3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj');
+
+  let nextId = 4;
+  for (const lines of pagesLines) {
+    const pageId = nextId++;
+    const contentId = nextId++;
+    pageObjectIds.push(pageId);
+
+    const escapedCommands = lines
+      .map((line, index) => {
+        const safe = line.replaceAll('\\', '\\\\').replaceAll('(', '\\(').replaceAll(')', '\\)');
+        const y = 740 - index * 18;
+        return `1 0 0 1 50 ${y} Tm (${safe}) Tj`;
+      })
+      .join('\n');
+    const stream = `BT\n/F1 12 Tf\n${escapedCommands}\nET\n`;
+
+    objects.push(
+      `${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents ${contentId} 0 R >>\nendobj`,
+    );
+    objects.push(
+      `${contentId} 0 obj\n<< /Length ${Buffer.byteLength(stream, 'utf8')} >>\nstream\n${stream}endstream\nendobj`,
+    );
+  }
+
+  const kids = pageObjectIds.map((id) => `${id} 0 R`).join(' ');
+  objects[1] = `2 0 obj\n<< /Type /Pages /Kids [${kids}] /Count ${pageObjectIds.length} >>\nendobj`;
+
+  let pdf = '%PDF-1.4\n';
+  const offsets: number[] = [0];
+  for (const obj of objects) {
+    offsets.push(Buffer.byteLength(pdf, 'utf8'));
+    pdf += `${obj}\n`;
+  }
+
+  const xrefOffset = Buffer.byteLength(pdf, 'utf8');
+  pdf += `xref\n0 ${objects.length + 1}\n`;
+  pdf += '0000000000 65535 f \n';
+  for (let i = 1; i < offsets.length; i += 1) {
+    pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+  }
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
+
+  return Buffer.from(pdf, 'utf8');
+}
+
 export const PNG_BUFFER = Buffer.from([
   0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
   0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x02, 0x00, 0x00, 0x00, 0x90, 0x77, 0x53,
@@ -164,4 +219,13 @@ export async function cleanupUserByEmail(email: string): Promise<void> {
     },
   });
   await prisma.user.delete({ where: { id: user.id } });
+}
+
+export async function cleanupAiExecutionLogs(supplierIds: string[]): Promise<void> {
+  if (supplierIds.length === 0) {
+    return;
+  }
+  await prisma.aiExecutionLog.deleteMany({
+    where: { supplierId: { in: supplierIds } },
+  });
 }
