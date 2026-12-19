@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-12-19T17:36:00Z",
+  "environment": "local macOS, Node, Postgres on host 5434, Qdrant on host 6333",
+  "llmProvider": "disabled",
+  "syntheticDocuments": true,
+  "results": {
+    "backendLint": {
+      "command": "npm run lint",
+      "status": "passed"
+    },
+    "backendTypecheck": {
+      "command": "npm run typecheck",
+      "status": "passed"
+    },
+    "backendUnit": {
+      "command": "npm run test:unit",
+      "status": "passed",
+      "suitesPassed": 19,
+      "suitesTotal": 19,
+      "testsPassed": 97,
+      "testsTotal": 97
+    },
+    "backendIntegration": {
+      "command": "npm run test:integration",
+      "status": "passed",
+      "suitesPassed": 7,
+      "suitesTotal": 7,
+      "testsPassed": 39,
+      "testsTotal": 39,
+      "note": "The Qdrant collection docverify_kb_test was deleted before this run so leftover test points could not affect ranking."
+    },
+    "backendE2e": {
+      "command": "npm run test:e2e",
+      "status": "passed",
+      "suitesPassed": 1,
+      "suitesTotal": 1,
+      "testsPassed": 1,
+      "testsTotal": 1
+    },
+    "backendProvider": {
+      "command": "npm run test:provider",
+      "status": "passed_with_skips",
+      "testsPassed": 1,
+      "testsSkipped": 2,
+      "testsTotal": 3,
+      "note": "Live provider tests were not executed because no provider credentials were configured."
+    },
+    "frontendLint": {
+      "command": "npm run lint",
+      "status": "passed_with_warnings",
+      "warnings": 1,
+      "errors": 0,
+      "warning": "react-refresh/only-export-components in frontend/src/auth/AuthContext.tsx"
+    },
+    "frontendTypecheck": {
+      "command": "npm run typecheck",
+      "status": "passed"
+    },
+    "frontendBuild": {
+      "command": "npm run build",
+      "status": "passed"
+    },
+    "githubActions": {
+      "status": "not_executed",
+      "note": "GitHub Actions for this evaluation change will be recorded after the pull request is opened and checks complete. The previous phase4 HEAD 7d134c2 had a successful CI run."
+    },
+    "dockerCompose": {
+      "status": "passed_with_host_port_override",
+      "command": "docker compose up --build -d; FRONTEND_HOST_PORT=3001 docker compose up -d frontend",
+      "services": {
+        "postgres": "healthy on host 5434; pg_isready accepted connections",
+        "qdrant": "healthy on host 6333; GET /readyz returned 200",
+        "backend": "healthy; GET /api/health returned 200",
+        "frontend": "healthy; GET / returned 200 on host port 3001; landing and registration pages rendered"
+      },
+      "phase2ApiSmoke": {
+        "register": "POST /api/auth/register returned 201 for a synthetic @example.test supplier",
+        "login": "POST /api/auth/login returned 200",
+        "me": "GET /api/auth/me returned 200",
+        "suppliers": "GET /api/suppliers returned 200 with the new DRAFT supplier"
+      },
+      "note": "Default frontend host port 3000 was already used by an unrelated local Vite process, so the Compose frontend was published on host port 3001. CORS_ORIGIN remains http://localhost:3000, so a browser session on 3001 cannot complete cookie login against the API. Seeded admin login was not available because Compose SEED_ENABLED=false. Phase 2 and Phase 3 workflows were verified by the passing integration and end-to-end suites."
+    },
+    "secretsScan": {
+      "status": "passed",
+      "trackedEnvFiles": [
+        ".env.example",
+        "backend/.env.example",
+        "frontend/.env.example"
+      ],
+      "note": ".env files are gitignored. No live API keys or private keys were found in tracked files."
+    },
+    "notExecuted": [
+      "Live LLM provider tests skipped without credentials",
+      "Usability sessions with consented participants",
+      "Standalone US-04 evaluation rerun after improvements",
+      "GitHub Actions for this evaluation pull request until checks complete",
+      "Compose frontend published on default host port 3000",
+      "Browser login against the Compose API from host port 3001"
+    ]
+  }
+}

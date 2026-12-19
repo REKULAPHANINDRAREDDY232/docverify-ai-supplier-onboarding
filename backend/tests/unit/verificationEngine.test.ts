@@ -251,4 +251,98 @@ describe('AI-assisted supplier verification engine (US-05)', () => {
       pageNumber: 1,
     });
   });
+
+  it('confirms uploaded checklist items from extracted evidence when the LLM is disabled', async () => {
+    const retrievalService = new SemanticRetrievalService({
+      embeddingProvider: new LocalDeterministicEmbeddingProvider(128),
+      vectorStore: new InMemoryVectorStore(),
+    });
+
+    const report = await buildSupplierVerificationReport(
+      {
+        supplierId: 'sup-valid',
+        profile: {
+          legalName: 'ABC Packaging Pvt Ltd',
+          tradingName: 'ABC Packaging',
+          registrationNumber: 'SYN-REG-ABC-2026-001',
+        },
+        requiredDocumentTypeCodes: [
+          'BUSINESS_REGISTRATION',
+          'BANK_CONFIRMATION',
+          'INSURANCE_CERTIFICATE',
+        ],
+        referenceDate: new Date('2026-12-19T00:00:00.000Z'),
+        activeDocuments: [
+          {
+            id: 'doc-reg',
+            originalFilename: 'business-registration.pdf',
+            selectedDocumentTypeCode: 'BUSINESS_REGISTRATION',
+            detectedDocumentType: 'BUSINESS_REGISTRATION',
+            extractionCompleted: true,
+            fields: [
+              {
+                fieldKey: ExtractedFieldKey.LEGAL_COMPANY_NAME,
+                status: ExtractedFieldStatus.EXTRACTED,
+                value: 'ABC Packaging Pvt Ltd',
+                normalizedValue: 'ABC Packaging Pvt Ltd',
+                pageNumber: 1,
+                evidenceExcerpt: 'Company Name: ABC Packaging Pvt Ltd',
+                ambiguityReason: null,
+              },
+              {
+                fieldKey: ExtractedFieldKey.REGISTRATION_NUMBER,
+                status: ExtractedFieldStatus.EXTRACTED,
+                value: 'SYN-REG-ABC-2026-001',
+                normalizedValue: 'SYN-REG-ABC-2026-001',
+                pageNumber: 2,
+                evidenceExcerpt: 'Registration Number: SYN-REG-ABC-2026-001',
+                ambiguityReason: null,
+              },
+            ],
+          },
+          {
+            id: 'doc-ins',
+            originalFilename: 'insurance-certificate.jpg',
+            selectedDocumentTypeCode: 'INSURANCE_CERTIFICATE',
+            detectedDocumentType: 'INSURANCE_CERTIFICATE',
+            extractionCompleted: true,
+            fields: [
+              {
+                fieldKey: ExtractedFieldKey.EXPIRY_DATE,
+                status: ExtractedFieldStatus.EXTRACTED,
+                value: '2025-01-15',
+                normalizedValue: '2025-01-15',
+                pageNumber: 1,
+                evidenceExcerpt: 'Expiry Date: 2025-01-15',
+                ambiguityReason: null,
+              },
+            ],
+          },
+        ],
+        checklistItems: [
+          {
+            id: 'chk-reg-attached',
+            title: 'Business registration certificate attached',
+            criteria: 'Registration certificate is present.',
+            documentTypeCode: 'BUSINESS_REGISTRATION',
+          },
+          {
+            id: 'chk-ins-effective',
+            title: 'Insurance cover is currently effective',
+            criteria: 'Insurance expiry date is after the reference date.',
+            documentTypeCode: 'INSURANCE_CERTIFICATE',
+          },
+        ],
+      },
+      { retrievalService, llmService: null },
+    );
+
+    expect(report.checklistEvaluations).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ checklistItemId: 'chk-reg-attached', status: 'PASS' }),
+        expect.objectContaining({ checklistItemId: 'chk-ins-effective', status: 'FAIL' }),
+      ]),
+    );
+    expect(report.humanDecisionRequired).toBe(true);
+  });
 });

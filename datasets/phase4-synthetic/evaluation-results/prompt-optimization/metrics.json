@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-19T17:14:38.929Z",
+    "generatedAt": "2026-12-19T17:30:07.981Z",
     "datasetVersion": "1.0.0",
     "seed": 20261219,
     "llmProvider": "disabled",
@@ -39,9 +39,9 @@
           "display": "100.00%"
         },
         "verificationPrecision": {
-          "value": 0.2909090909090909,
+          "value": 1,
           "applicable": true,
-          "display": "29.09%"
+          "display": "100.00%"
         },
         "verificationRecall": {
           "value": 1,
@@ -49,24 +49,24 @@
           "display": "100.00%"
         },
         "verificationF1": {
-          "value": 0.45070422535211263,
+          "value": 1,
           "applicable": true,
-          "display": "45.07%"
+          "display": "100.00%"
         },
         "retrievalRecallAtK": {
-          "value": 0.9166666666666666,
+          "value": 1,
           "applicable": true,
-          "display": "91.67%"
+          "display": "100.00%"
         },
         "faithfulness": {
-          "value": 0.9444444444444444,
+          "value": 1,
           "applicable": true,
-          "display": "94.44%"
+          "display": "100.00%"
         },
         "processingTimeMs": {
-          "value": 13191,
+          "value": 13166,
           "applicable": true,
-          "display": "13191 ms"
+          "display": "13166 ms"
         },
         "cost": {
           "available": false,
@@ -210,9 +210,9 @@
           "display": "100.00%"
         },
         "verificationPrecision": {
-          "value": 0.2909090909090909,
+          "value": 1,
           "applicable": true,
-          "display": "29.09%"
+          "display": "100.00%"
         },
         "verificationRecall": {
           "value": 1,
@@ -220,24 +220,24 @@
           "display": "100.00%"
         },
         "verificationF1": {
-          "value": 0.45070422535211263,
+          "value": 1,
           "applicable": true,
-          "display": "45.07%"
+          "display": "100.00%"
         },
         "retrievalRecallAtK": {
-          "value": 0.9166666666666666,
+          "value": 1,
           "applicable": true,
-          "display": "91.67%"
+          "display": "100.00%"
         },
         "faithfulness": {
-          "value": 0.9444444444444444,
+          "value": 1,
           "applicable": true,
-          "display": "94.44%"
+          "display": "100.00%"
         },
         "processingTimeMs": {
-          "value": 13180,
+          "value": 13064,
           "applicable": true,
-          "display": "13180 ms"
+          "display": "13064 ms"
         },
         "cost": {
           "available": false,
@@ -381,9 +381,9 @@
           "display": "100.00%"
         },
         "verificationPrecision": {
-          "value": 0.2909090909090909,
+          "value": 1,
           "applicable": true,
-          "display": "29.09%"
+          "display": "100.00%"
         },
         "verificationRecall": {
           "value": 1,
@@ -391,24 +391,24 @@
           "display": "100.00%"
         },
         "verificationF1": {
-          "value": 0.45070422535211263,
+          "value": 1,
           "applicable": true,
-          "display": "45.07%"
+          "display": "100.00%"
         },
         "retrievalRecallAtK": {
-          "value": 0.9166666666666666,
+          "value": 1,
           "applicable": true,
-          "display": "91.67%"
+          "display": "100.00%"
         },
         "faithfulness": {
-          "value": 0.9444444444444444,
+          "value": 1,
           "applicable": true,
-          "display": "94.44%"
+          "display": "100.00%"
         },
         "processingTimeMs": {
-          "value": 13069,
+          "value": 13182,
           "applicable": true,
-          "display": "13069 ms"
+          "display": "13182 ms"
         },
         "cost": {
           "available": false,
@@ -540,9 +540,9 @@
     },
     {
       "metric": "Verification precision",
-      "A": "29.09%",
-      "B": "29.09%",
-      "C": "29.09%"
+      "A": "100.00%",
+      "B": "100.00%",
+      "C": "100.00%"
     },
     {
       "metric": "Verification recall",
@@ -552,27 +552,27 @@
     },
     {
       "metric": "Verification F1",
-      "A": "45.07%",
-      "B": "45.07%",
-      "C": "45.07%"
+      "A": "100.00%",
+      "B": "100.00%",
+      "C": "100.00%"
     },
     {
       "metric": "Retrieval Recall@K",
-      "A": "91.67%",
-      "B": "91.67%",
-      "C": "91.67%"
+      "A": "100.00%",
+      "B": "100.00%",
+      "C": "100.00%"
     },
     {
       "metric": "Faithfulness",
-      "A": "94.44%",
-      "B": "94.44%",
-      "C": "94.44%"
+      "A": "100.00%",
+      "B": "100.00%",
+      "C": "100.00%"
     },
     {
       "metric": "Processing time",
-      "A": "13191 ms",
-      "B": "13180 ms",
-      "C": "13069 ms"
+      "A": "13166 ms",
+      "B": "13064 ms",
+      "C": "13182 ms"
     },
     {
       "metric": "Cost",
@@ -584,11 +584,11 @@
   "selection": {
     "selectedId": "A",
     "selectedName": "Baseline",
-    "rationale": "Baseline scored 86.24% on the measured primary metrics.",
+    "rationale": "Baseline scored 100.00% on the measured primary metrics.",
     "scores": {
-      "A": 0.8623630672926448,
-      "B": 0.8623630672926448,
-      "C": 0.8623630672926448
+      "A": 1,
+      "B": 1,
+      "C": 1
     },
     "tieBreak": "Primary metric scores tied. A processing-time difference was used only when it was at least 5%; otherwise the earlier baseline configuration was retained."
   },
@@ -597,13 +597,12 @@
       "strengths": [
         "extractionAccuracy matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
         "classificationAccuracy matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
-        "verificationF1 matched the other configurations at 45.07%, so this metric did not distinguish the configuration.",
-        "retrievalRecallAtK matched the other configurations at 91.67%, so this metric did not distinguish the configuration.",
-        "faithfulness matched the other configurations at 94.44%, so this metric did not distinguish the configuration.",
+        "verificationF1 matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
+        "retrievalRecallAtK matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
+        "faithfulness matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
         "Baseline remains the live default prompt set: zero-shot instructions, the existing structured schema, and current retrieval settings."
       ],
       "weaknesses": [
-        "Processing time was highest at 13191 ms.",
         "Provider cost was unavailable for this configuration.",
         "LLM prompt text was not invoked because the provider was disabled; extraction and classification used the live deterministic pipeline."
       ]
@@ -612,9 +611,10 @@
       "strengths": [
         "extractionAccuracy matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
         "classificationAccuracy matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
-        "verificationF1 matched the other configurations at 45.07%, so this metric did not distinguish the configuration.",
-        "retrievalRecallAtK matched the other configurations at 91.67%, so this metric did not distinguish the configuration.",
-        "faithfulness matched the other configurations at 94.44%, so this metric did not distinguish the configuration.",
+        "verificationF1 matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
+        "retrievalRecallAtK matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
+        "faithfulness matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
+        "Processing time was lowest at 13064 ms.",
         "Few-shot examples are preserved as separately versioned prompts and keep the baseline output schema and retrieval settings."
       ],
       "weaknesses": [
@@ -627,13 +627,13 @@
       "strengths": [
         "extractionAccuracy matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
         "classificationAccuracy matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
-        "verificationF1 matched the other configurations at 45.07%, so this metric did not distinguish the configuration.",
-        "retrievalRecallAtK matched the other configurations at 91.67%, so this metric did not distinguish the configuration.",
-        "faithfulness matched the other configurations at 94.44%, so this metric did not distinguish the configuration.",
-        "Processing time was lowest at 13069 ms.",
+        "verificationF1 matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
+        "retrievalRecallAtK matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
+        "faithfulness matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
         "Optimized prompts add explicit evidence requirements, missing-information handling, and stricter output validation."
       ],
       "weaknesses": [
+        "Processing time was highest at 13182 ms.",
         "Provider cost was unavailable for this configuration.",
         "LLM prompt text was not invoked because the provider was disabled; extraction and classification used the live deterministic pipeline.",
         "Tuned retrieval (chunk size 500, top-K 8) did not change measured Recall@K on this dataset."

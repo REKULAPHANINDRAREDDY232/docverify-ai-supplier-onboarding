@@ -9,16 +9,16 @@
     ],
     "counts": {
       "PASS": {
-        "PASS": 66,
+        "PASS": 144,
         "FAIL": 0,
-        "NEEDS_REVIEW": 78,
+        "NEEDS_REVIEW": 0,
         "MISSING": 0,
         "NOT_APPLICABLE": 0
       },
       "FAIL": {
         "PASS": 0,
-        "FAIL": 10,
-        "NEEDS_REVIEW": 7,
+        "FAIL": 17,
+        "NEEDS_REVIEW": 0,
         "MISSING": 0,
         "NOT_APPLICABLE": 0
       },
@@ -147,9 +147,9 @@
     ],
     "counts": {
       "PASS": {
-        "PASS": 0,
+        "PASS": 1,
         "FAIL": 0,
-        "NEEDS_REVIEW": 1,
+        "NEEDS_REVIEW": 0,
         "MISSING": 0,
         "NOT_APPLICABLE": 0
       },
@@ -424,16 +424,16 @@
       ],
       "counts": {
         "PASS": {
-          "PASS": 0,
+          "PASS": 78,
           "FAIL": 0,
-          "NEEDS_REVIEW": 78,
+          "NEEDS_REVIEW": 0,
           "MISSING": 0,
           "NOT_APPLICABLE": 0
         },
         "FAIL": {
           "PASS": 0,
-          "FAIL": 0,
-          "NEEDS_REVIEW": 7,
+          "FAIL": 7,
+          "NEEDS_REVIEW": 0,
           "MISSING": 0,
           "NOT_APPLICABLE": 0
         },

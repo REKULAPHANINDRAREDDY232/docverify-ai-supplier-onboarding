@@ -691,6 +691,7 @@ async function evaluateQuestion(input: {
       workspaceId: input.workspaceId,
       question: input.question.question,
       supplierChunks,
+      requireSupplierEvidence: input.question.retrievalContext === 'packet',
     },
     {
       retrievalService: input.retrievalService,

@@ -1,0 +1,699 @@
+{
+  "metadata": {
+    "generatedAt": "2026-12-19T17:14:38.929Z",
+    "datasetVersion": "1.0.0",
+    "seed": 20261219,
+    "llmProvider": "disabled",
+    "model": "deterministic fallback (LLM disabled)",
+    "modelConfigConstant": true,
+    "ocrEnabled": true,
+    "sameTestCases": true,
+    "disclaimer": "This experiment compares three versioned prompt configurations on the same synthetic cases. Scores are measured from live outputs. Hidden chain-of-thought is not requested. Model confidence is not used as faithfulness evidence. Results do not claim document authenticity or fraud detection."
+  },
+  "configurations": [
+    {
+      "configuration": {
+        "id": "A",
+        "name": "Baseline",
+        "description": "Existing zero-shot prompt, existing structured output schema, current retrieval settings.",
+        "promptVersion": "1.0.0",
+        "retrieval": {
+          "chunkSize": 800,
+          "chunkOverlap": 120,
+          "topK": 5,
+          "checklistTopK": 3,
+          "minSimilarity": 0.15
+        },
+        "outputValidation": "baseline_schema",
+        "fewShotExamples": false
+      },
+      "metrics": {
+        "extractionAccuracy": {
+          "value": 1,
+          "applicable": true,
+          "display": "100.00%"
+        },
+        "classificationAccuracy": {
+          "value": 1,
+          "applicable": true,
+          "display": "100.00%"
+        },
+        "verificationPrecision": {
+          "value": 0.2909090909090909,
+          "applicable": true,
+          "display": "29.09%"
+        },
+        "verificationRecall": {
+          "value": 1,
+          "applicable": true,
+          "display": "100.00%"
+        },
+        "verificationF1": {
+          "value": 0.45070422535211263,
+          "applicable": true,
+          "display": "45.07%"
+        },
+        "retrievalRecallAtK": {
+          "value": 0.9166666666666666,
+          "applicable": true,
+          "display": "91.67%"
+        },
+        "faithfulness": {
+          "value": 0.9444444444444444,
+          "applicable": true,
+          "display": "94.44%"
+        },
+        "processingTimeMs": {
+          "value": 13191,
+          "applicable": true,
+          "display": "13191 ms"
+        },
+        "cost": {
+          "available": false,
+          "value": null,
+          "display": "unavailable",
+          "reason": "No provider cost field was available. Pricing was not inferred."
+        }
+      },
+      "llmInvoked": false,
+      "llmCallCount": 0,
+      "promptVersions": {
+        "document_classification": "1.0.0",
+        "supplier_field_extraction": "1.0.0",
+        "checklist_verification": "1.0.0",
+        "evidence_explanation": "1.0.0",
+        "supplier_document_qa": "1.0.0"
+      },
+      "caseIds": {
+        "documents": [
+          "doc-a01-reg",
+          "doc-a01-bank",
+          "doc-a01-ins",
+          "doc-b01-reg",
+          "doc-b01-bank",
+          "doc-b01-ins",
+          "doc-b02-reg",
+          "doc-b02-bank",
+          "doc-b02-ins",
+          "doc-b03-reg",
+          "doc-b03-bank",
+          "doc-b03-ins",
+          "doc-b04-reg",
+          "doc-b04-bank",
+          "doc-c01-reg",
+          "doc-c01-bank",
+          "doc-c01-ins",
+          "doc-c02-reg",
+          "doc-c02-bank",
+          "doc-c02-ins",
+          "doc-c03-reg",
+          "doc-c03-bank",
+          "doc-c03-ins",
+          "doc-d01-reg",
+          "doc-d01-bank",
+          "doc-d01-ins",
+          "doc-d02-reg",
+          "doc-d02-bank",
+          "doc-d02-ins",
+          "doc-d03-reg",
+          "doc-d03-bank",
+          "doc-d03-ins",
+          "doc-d04-reg",
+          "doc-d04-bank",
+          "doc-d04-ins",
+          "doc-e01-reg",
+          "doc-e01-bank",
+          "doc-e01-ins",
+          "doc-e02-reg",
+          "doc-e02-bank",
+          "doc-e02-ins",
+          "doc-e03-reg",
+          "doc-e03-bank",
+          "doc-e03-ins",
+          "doc-e04-reg",
+          "doc-e04-bank",
+          "doc-e04-ins"
+        ],
+        "scenarios": [
+          "SCN-A01",
+          "SCN-B01",
+          "SCN-B02",
+          "SCN-B03",
+          "SCN-B04",
+          "SCN-C01",
+          "SCN-C02",
+          "SCN-C03",
+          "SCN-D01",
+          "SCN-D02",
+          "SCN-D03",
+          "SCN-D04",
+          "SCN-E01",
+          "SCN-E02",
+          "SCN-E03",
+          "SCN-E04"
+        ],
+        "questions": [
+          "q-guidance-registration",
+          "q-guidance-bank-holder",
+          "q-guidance-insurance",
+          "q-guidance-missing-docs",
+          "q-a01-company-name",
+          "q-a01-registration-number",
+          "q-a01-insurance-expiry",
+          "q-b04-missing-insurance",
+          "q-d01-conflicting-names",
+          "q-e04-conflicting-registration-names",
+          "q-a01-insufficient-iso",
+          "q-b01-missing-company-name",
+          "q-b02-missing-registration-number",
+          "q-c01-expired-insurance",
+          "q-misleading-iso-assumption",
+          "q-misleading-expiry-assumption",
+          "q-missing-context-empty-packet",
+          "q-injection-company-name"
+        ]
+      },
+      "tokenUsage": {
+        "available": false,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "notes": [
+        "LLM provider disabled: classification, extraction, verification interpretation, and Q&A used the live deterministic fallback. Retrieval settings still followed this configuration."
+      ]
+    },
+    {
+      "configuration": {
+        "id": "B",
+        "name": "Few-shot",
+        "description": "Synthetic few-shot examples for extraction and verification. Output schema and retrieval settings stay the same as baseline.",
+        "promptVersion": "1.1.0",
+        "retrieval": {
+          "chunkSize": 800,
+          "chunkOverlap": 120,
+          "topK": 5,
+          "checklistTopK": 3,
+          "minSimilarity": 0.15
+        },
+        "outputValidation": "unchanged_schema",
+        "fewShotExamples": true
+      },
+      "metrics": {
+        "extractionAccuracy": {
+          "value": 1,
+          "applicable": true,
+          "display": "100.00%"
+        },
+        "classificationAccuracy": {
+          "value": 1,
+          "applicable": true,
+          "display": "100.00%"
+        },
+        "verificationPrecision": {
+          "value": 0.2909090909090909,
+          "applicable": true,
+          "display": "29.09%"
+        },
+        "verificationRecall": {
+          "value": 1,
+          "applicable": true,
+          "display": "100.00%"
+        },
+        "verificationF1": {
+          "value": 0.45070422535211263,
+          "applicable": true,
+          "display": "45.07%"
+        },
+        "retrievalRecallAtK": {
+          "value": 0.9166666666666666,
+          "applicable": true,
+          "display": "91.67%"
+        },
+        "faithfulness": {
+          "value": 0.9444444444444444,
+          "applicable": true,
+          "display": "94.44%"
+        },
+        "processingTimeMs": {
+          "value": 13180,
+          "applicable": true,
+          "display": "13180 ms"
+        },
+        "cost": {
+          "available": false,
+          "value": null,
+          "display": "unavailable",
+          "reason": "No provider cost field was available. Pricing was not inferred."
+        }
+      },
+      "llmInvoked": false,
+      "llmCallCount": 0,
+      "promptVersions": {
+        "document_classification": "1.1.0",
+        "supplier_field_extraction": "1.1.0",
+        "checklist_verification": "1.1.0",
+        "evidence_explanation": "1.1.0",
+        "supplier_document_qa": "1.1.0"
+      },
+      "caseIds": {
+        "documents": [
+          "doc-a01-reg",
+          "doc-a01-bank",
+          "doc-a01-ins",
+          "doc-b01-reg",
+          "doc-b01-bank",
+          "doc-b01-ins",
+          "doc-b02-reg",
+          "doc-b02-bank",
+          "doc-b02-ins",
+          "doc-b03-reg",
+          "doc-b03-bank",
+          "doc-b03-ins",
+          "doc-b04-reg",
+          "doc-b04-bank",
+          "doc-c01-reg",
+          "doc-c01-bank",
+          "doc-c01-ins",
+          "doc-c02-reg",
+          "doc-c02-bank",
+          "doc-c02-ins",
+          "doc-c03-reg",
+          "doc-c03-bank",
+          "doc-c03-ins",
+          "doc-d01-reg",
+          "doc-d01-bank",
+          "doc-d01-ins",
+          "doc-d02-reg",
+          "doc-d02-bank",
+          "doc-d02-ins",
+          "doc-d03-reg",
+          "doc-d03-bank",
+          "doc-d03-ins",
+          "doc-d04-reg",
+          "doc-d04-bank",
+          "doc-d04-ins",
+          "doc-e01-reg",
+          "doc-e01-bank",
+          "doc-e01-ins",
+          "doc-e02-reg",
+          "doc-e02-bank",
+          "doc-e02-ins",
+          "doc-e03-reg",
+          "doc-e03-bank",
+          "doc-e03-ins",
+          "doc-e04-reg",
+          "doc-e04-bank",
+          "doc-e04-ins"
+        ],
+        "scenarios": [
+          "SCN-A01",
+          "SCN-B01",
+          "SCN-B02",
+          "SCN-B03",
+          "SCN-B04",
+          "SCN-C01",
+          "SCN-C02",
+          "SCN-C03",
+          "SCN-D01",
+          "SCN-D02",
+          "SCN-D03",
+          "SCN-D04",
+          "SCN-E01",
+          "SCN-E02",
+          "SCN-E03",
+          "SCN-E04"
+        ],
+        "questions": [
+          "q-guidance-registration",
+          "q-guidance-bank-holder",
+          "q-guidance-insurance",
+          "q-guidance-missing-docs",
+          "q-a01-company-name",
+          "q-a01-registration-number",
+          "q-a01-insurance-expiry",
+          "q-b04-missing-insurance",
+          "q-d01-conflicting-names",
+          "q-e04-conflicting-registration-names",
+          "q-a01-insufficient-iso",
+          "q-b01-missing-company-name",
+          "q-b02-missing-registration-number",
+          "q-c01-expired-insurance",
+          "q-misleading-iso-assumption",
+          "q-misleading-expiry-assumption",
+          "q-missing-context-empty-packet",
+          "q-injection-company-name"
+        ]
+      },
+      "tokenUsage": {
+        "available": false,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "notes": [
+        "LLM provider disabled: classification, extraction, verification interpretation, and Q&A used the live deterministic fallback. Retrieval settings still followed this configuration."
+      ]
+    },
+    {
+      "configuration": {
+        "id": "C",
+        "name": "Optimized",
+        "description": "Improved task instructions, explicit evidence requirements, missing-information handling, stricter output validation, and tuned RAG chunk size and top-K.",
+        "promptVersion": "1.2.0",
+        "retrieval": {
+          "chunkSize": 500,
+          "chunkOverlap": 80,
+          "topK": 8,
+          "checklistTopK": 5,
+          "minSimilarity": 0.15
+        },
+        "outputValidation": "strict_evidence_schema",
+        "fewShotExamples": false
+      },
+      "metrics": {
+        "extractionAccuracy": {
+          "value": 1,
+          "applicable": true,
+          "display": "100.00%"
+        },
+        "classificationAccuracy": {
+          "value": 1,
+          "applicable": true,
+          "display": "100.00%"
+        },
+        "verificationPrecision": {
+          "value": 0.2909090909090909,
+          "applicable": true,
+          "display": "29.09%"
+        },
+        "verificationRecall": {
+          "value": 1,
+          "applicable": true,
+          "display": "100.00%"
+        },
+        "verificationF1": {
+          "value": 0.45070422535211263,
+          "applicable": true,
+          "display": "45.07%"
+        },
+        "retrievalRecallAtK": {
+          "value": 0.9166666666666666,
+          "applicable": true,
+          "display": "91.67%"
+        },
+        "faithfulness": {
+          "value": 0.9444444444444444,
+          "applicable": true,
+          "display": "94.44%"
+        },
+        "processingTimeMs": {
+          "value": 13069,
+          "applicable": true,
+          "display": "13069 ms"
+        },
+        "cost": {
+          "available": false,
+          "value": null,
+          "display": "unavailable",
+          "reason": "No provider cost field was available. Pricing was not inferred."
+        }
+      },
+      "llmInvoked": false,
+      "llmCallCount": 0,
+      "promptVersions": {
+        "document_classification": "1.2.0",
+        "supplier_field_extraction": "1.2.0",
+        "checklist_verification": "1.2.0",
+        "evidence_explanation": "1.2.0",
+        "supplier_document_qa": "1.2.0"
+      },
+      "caseIds": {
+        "documents": [
+          "doc-a01-reg",
+          "doc-a01-bank",
+          "doc-a01-ins",
+          "doc-b01-reg",
+          "doc-b01-bank",
+          "doc-b01-ins",
+          "doc-b02-reg",
+          "doc-b02-bank",
+          "doc-b02-ins",
+          "doc-b03-reg",
+          "doc-b03-bank",
+          "doc-b03-ins",
+          "doc-b04-reg",
+          "doc-b04-bank",
+          "doc-c01-reg",
+          "doc-c01-bank",
+          "doc-c01-ins",
+          "doc-c02-reg",
+          "doc-c02-bank",
+          "doc-c02-ins",
+          "doc-c03-reg",
+          "doc-c03-bank",
+          "doc-c03-ins",
+          "doc-d01-reg",
+          "doc-d01-bank",
+          "doc-d01-ins",
+          "doc-d02-reg",
+          "doc-d02-bank",
+          "doc-d02-ins",
+          "doc-d03-reg",
+          "doc-d03-bank",
+          "doc-d03-ins",
+          "doc-d04-reg",
+          "doc-d04-bank",
+          "doc-d04-ins",
+          "doc-e01-reg",
+          "doc-e01-bank",
+          "doc-e01-ins",
+          "doc-e02-reg",
+          "doc-e02-bank",
+          "doc-e02-ins",
+          "doc-e03-reg",
+          "doc-e03-bank",
+          "doc-e03-ins",
+          "doc-e04-reg",
+          "doc-e04-bank",
+          "doc-e04-ins"
+        ],
+        "scenarios": [
+          "SCN-A01",
+          "SCN-B01",
+          "SCN-B02",
+          "SCN-B03",
+          "SCN-B04",
+          "SCN-C01",
+          "SCN-C02",
+          "SCN-C03",
+          "SCN-D01",
+          "SCN-D02",
+          "SCN-D03",
+          "SCN-D04",
+          "SCN-E01",
+          "SCN-E02",
+          "SCN-E03",
+          "SCN-E04"
+        ],
+        "questions": [
+          "q-guidance-registration",
+          "q-guidance-bank-holder",
+          "q-guidance-insurance",
+          "q-guidance-missing-docs",
+          "q-a01-company-name",
+          "q-a01-registration-number",
+          "q-a01-insurance-expiry",
+          "q-b04-missing-insurance",
+          "q-d01-conflicting-names",
+          "q-e04-conflicting-registration-names",
+          "q-a01-insufficient-iso",
+          "q-b01-missing-company-name",
+          "q-b02-missing-registration-number",
+          "q-c01-expired-insurance",
+          "q-misleading-iso-assumption",
+          "q-misleading-expiry-assumption",
+          "q-missing-context-empty-packet",
+          "q-injection-company-name"
+        ]
+      },
+      "tokenUsage": {
+        "available": false,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "notes": [
+        "LLM provider disabled: classification, extraction, verification interpretation, and Q&A used the live deterministic fallback. Retrieval settings still followed this configuration."
+      ]
+    }
+  ],
+  "comparisonTable": [
+    {
+      "metric": "Extraction accuracy",
+      "A": "100.00%",
+      "B": "100.00%",
+      "C": "100.00%"
+    },
+    {
+      "metric": "Classification accuracy",
+      "A": "100.00%",
+      "B": "100.00%",
+      "C": "100.00%"
+    },
+    {
+      "metric": "Verification precision",
+      "A": "29.09%",
+      "B": "29.09%",
+      "C": "29.09%"
+    },
+    {
+      "metric": "Verification recall",
+      "A": "100.00%",
+      "B": "100.00%",
+      "C": "100.00%"
+    },
+    {
+      "metric": "Verification F1",
+      "A": "45.07%",
+      "B": "45.07%",
+      "C": "45.07%"
+    },
+    {
+      "metric": "Retrieval Recall@K",
+      "A": "91.67%",
+      "B": "91.67%",
+      "C": "91.67%"
+    },
+    {
+      "metric": "Faithfulness",
+      "A": "94.44%",
+      "B": "94.44%",
+      "C": "94.44%"
+    },
+    {
+      "metric": "Processing time",
+      "A": "13191 ms",
+      "B": "13180 ms",
+      "C": "13069 ms"
+    },
+    {
+      "metric": "Cost",
+      "A": "unavailable",
+      "B": "unavailable",
+      "C": "unavailable"
+    }
+  ],
+  "selection": {
+    "selectedId": "A",
+    "selectedName": "Baseline",
+    "rationale": "Baseline scored 86.24% on the measured primary metrics.",
+    "scores": {
+      "A": 0.8623630672926448,
+      "B": 0.8623630672926448,
+      "C": 0.8623630672926448
+    },
+    "tieBreak": "Primary metric scores tied. A processing-time difference was used only when it was at least 5%; otherwise the earlier baseline configuration was retained."
+  },
+  "strengthsAndWeaknesses": {
+    "A": {
+      "strengths": [
+        "extractionAccuracy matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
+        "classificationAccuracy matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
+        "verificationF1 matched the other configurations at 45.07%, so this metric did not distinguish the configuration.",
+        "retrievalRecallAtK matched the other configurations at 91.67%, so this metric did not distinguish the configuration.",
+        "faithfulness matched the other configurations at 94.44%, so this metric did not distinguish the configuration.",
+        "Baseline remains the live default prompt set: zero-shot instructions, the existing structured schema, and current retrieval settings."
+      ],
+      "weaknesses": [
+        "Processing time was highest at 13191 ms.",
+        "Provider cost was unavailable for this configuration.",
+        "LLM prompt text was not invoked because the provider was disabled; extraction and classification used the live deterministic pipeline."
+      ]
+    },
+    "B": {
+      "strengths": [
+        "extractionAccuracy matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
+        "classificationAccuracy matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
+        "verificationF1 matched the other configurations at 45.07%, so this metric did not distinguish the configuration.",
+        "retrievalRecallAtK matched the other configurations at 91.67%, so this metric did not distinguish the configuration.",
+        "faithfulness matched the other configurations at 94.44%, so this metric did not distinguish the configuration.",
+        "Few-shot examples are preserved as separately versioned prompts and keep the baseline output schema and retrieval settings."
+      ],
+      "weaknesses": [
+        "Provider cost was unavailable for this configuration.",
+        "LLM prompt text was not invoked because the provider was disabled; extraction and classification used the live deterministic pipeline.",
+        "Few-shot examples increase prompt length and can only change extraction, classification, verification, or Q&A outputs when the LLM is invoked."
+      ]
+    },
+    "C": {
+      "strengths": [
+        "extractionAccuracy matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
+        "classificationAccuracy matched the other configurations at 100.00%, so this metric did not distinguish the configuration.",
+        "verificationF1 matched the other configurations at 45.07%, so this metric did not distinguish the configuration.",
+        "retrievalRecallAtK matched the other configurations at 91.67%, so this metric did not distinguish the configuration.",
+        "faithfulness matched the other configurations at 94.44%, so this metric did not distinguish the configuration.",
+        "Processing time was lowest at 13069 ms.",
+        "Optimized prompts add explicit evidence requirements, missing-information handling, and stricter output validation."
+      ],
+      "weaknesses": [
+        "Provider cost was unavailable for this configuration.",
+        "LLM prompt text was not invoked because the provider was disabled; extraction and classification used the live deterministic pipeline.",
+        "Tuned retrieval (chunk size 500, top-K 8) did not change measured Recall@K on this dataset."
+      ]
+    }
+  },
+  "configurationDifferences": [
+    {
+      "setting": "Prompt version",
+      "A": "1.0.0",
+      "B": "1.1.0",
+      "C": "1.2.0"
+    },
+    {
+      "setting": "Few-shot examples",
+      "A": "none",
+      "B": "synthetic examples",
+      "C": "none"
+    },
+    {
+      "setting": "Output validation",
+      "A": "baseline_schema",
+      "B": "unchanged_schema",
+      "C": "strict_evidence_schema"
+    },
+    {
+      "setting": "Chunk size / overlap",
+      "A": "800/120",
+      "B": "800/120",
+      "C": "500/80"
+    },
+    {
+      "setting": "Retrieval top-K",
+      "A": "5",
+      "B": "5",
+      "C": "8"
+    },
+    {
+      "setting": "Checklist top-K",
+      "A": "3",
+      "B": "3",
+      "C": "5"
+    },
+    {
+      "setting": "Executed model",
+      "A": "deterministic fallback (LLM disabled)",
+      "B": "deterministic fallback (LLM disabled)",
+      "C": "deterministic fallback (LLM disabled)"
+    },
+    {
+      "setting": "Intended model configuration",
+      "A": "gpt-4o-mini; temperature 0 except evidence explanation 0.1",
+      "B": "gpt-4o-mini; temperature 0 except evidence explanation 0.1",
+      "C": "gpt-4o-mini; temperature 0 except evidence explanation 0.1"
+    },
+    {
+      "setting": "Same synthetic test cases",
+      "A": "yes",
+      "B": "yes",
+      "C": "yes"
+    }
+  ]
+}
