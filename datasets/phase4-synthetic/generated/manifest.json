@@ -1,0 +1,322 @@
+{
+  "datasetVersion": "1.0.0",
+  "seed": 20261219,
+  "fileCount": 63,
+  "files": [
+    {
+      "path": "ground-truth/A-valid/SCN-A01.json",
+      "sha256": "17f0a48a74f74d3c3231f48cc87316b0b17c922f20870b943622dbb5963cf641",
+      "bytes": 15139
+    },
+    {
+      "path": "ground-truth/B-invalid/SCN-B01.json",
+      "sha256": "5bc9a75447354c5d3280c350e6b2610a6cea0da069b485dfe3a3272fea5aa33c",
+      "bytes": 13402
+    },
+    {
+      "path": "ground-truth/B-invalid/SCN-B02.json",
+      "sha256": "3ef8ad8eb91ba4dd7fbf86a4b421f8d9ea4e983b2b204de6f3c240c68b464efb",
+      "bytes": 13254
+    },
+    {
+      "path": "ground-truth/B-invalid/SCN-B03.json",
+      "sha256": "db91242f090648f6482f735c4a540b29e1e3727e2465b5b21d3578a01fd9fa68",
+      "bytes": 13878
+    },
+    {
+      "path": "ground-truth/B-invalid/SCN-B04.json",
+      "sha256": "287eb26a279f452d107bbd2929cec1c96bce641846f7afbb91d74e05acf3d095",
+      "bytes": 10243
+    },
+    {
+      "path": "ground-truth/C-expired/SCN-C01.json",
+      "sha256": "58c1c85a4f2c384273787ddc7b9e23973581f54c797f629c2ae43e30aae023d7",
+      "bytes": 13770
+    },
+    {
+      "path": "ground-truth/C-expired/SCN-C02.json",
+      "sha256": "aa1fd70814125d3a2c6fb33aa73dfbdc6acf71e90a72b64eaddd603a168d5298",
+      "bytes": 13773
+    },
+    {
+      "path": "ground-truth/C-expired/SCN-C03.json",
+      "sha256": "77ecc4ef82f4e6e1c5e7e6c372ee1a7a32d6a601f8221cadaca442087bf7934e",
+      "bytes": 13854
+    },
+    {
+      "path": "ground-truth/D-inconsistent/SCN-D01.json",
+      "sha256": "a2834eeb4c14a4e7fe7a97621e439cd2e39dffd41cfe387050e380c77297ab6d",
+      "bytes": 13995
+    },
+    {
+      "path": "ground-truth/D-inconsistent/SCN-D02.json",
+      "sha256": "c07bc7fd76a23ac98b5f570bf50011eb300f7a8a240b3526a94b64f31e18589f",
+      "bytes": 13820
+    },
+    {
+      "path": "ground-truth/D-inconsistent/SCN-D03.json",
+      "sha256": "f22b8db9560a07c620d07bceac6ca9cf0832c67a7c49d0110dcffd48aeac663d",
+      "bytes": 13825
+    },
+    {
+      "path": "ground-truth/D-inconsistent/SCN-D04.json",
+      "sha256": "764ac32916cf60fec2b4f83ed1ad01a4e974d81dfafe5c8eb596ddef3dd5f263",
+      "bytes": 13906
+    },
+    {
+      "path": "ground-truth/E-manipulated/SCN-E01.json",
+      "sha256": "473c79cb5eced840bee5f418412b3d4e6374448053f14a2af028b5124b2f7de3",
+      "bytes": 14118
+    },
+    {
+      "path": "ground-truth/E-manipulated/SCN-E02.json",
+      "sha256": "cd3e2434b135f2b49e31f30c98b8b0f7be8936fb36834c4fad186a2a9e00a004",
+      "bytes": 13981
+    },
+    {
+      "path": "ground-truth/E-manipulated/SCN-E03.json",
+      "sha256": "595653d98cf048f3d86653c322c790d9679710a70ab7d033ab2b6eb17bad67da",
+      "bytes": 14130
+    },
+    {
+      "path": "ground-truth/E-manipulated/SCN-E04.json",
+      "sha256": "9596c9d4aa3313c83921689d9ec6024512cd63e0aafce0adda7f3afd62c2b716",
+      "bytes": 14375
+    },
+    {
+      "path": "inputs/A-valid/SCN-A01/bank-confirmation.png",
+      "sha256": "72553498e012e8c08943cdc97afe1a39a766f4e0ffdd76b41dd21a8ee10f1200",
+      "bytes": 54321
+    },
+    {
+      "path": "inputs/A-valid/SCN-A01/business-registration.pdf",
+      "sha256": "ae90455ca499246b895ee5abf11a3adc08a1e74a5bf46fc067facbf434e31fb5",
+      "bytes": 1442
+    },
+    {
+      "path": "inputs/A-valid/SCN-A01/insurance-certificate.jpg",
+      "sha256": "b2764badf7a2ce07fe76b60d52c4612c23bd2ae59532401eaf0b0b79f8ebd74b",
+      "bytes": 124892
+    },
+    {
+      "path": "inputs/B-invalid/SCN-B01/bank-confirmation.png",
+      "sha256": "72553498e012e8c08943cdc97afe1a39a766f4e0ffdd76b41dd21a8ee10f1200",
+      "bytes": 54321
+    },
+    {
+      "path": "inputs/B-invalid/SCN-B01/business-registration.pdf",
+      "sha256": "5bd40af1cd85a9eca160577fa3f80644d3ade155e50e596711bf319e7dc891ca",
+      "bytes": 1327
+    },
+    {
+      "path": "inputs/B-invalid/SCN-B01/insurance-certificate.jpg",
+      "sha256": "b2764badf7a2ce07fe76b60d52c4612c23bd2ae59532401eaf0b0b79f8ebd74b",
+      "bytes": 124892
+    },
+    {
+      "path": "inputs/B-invalid/SCN-B02/bank-confirmation.png",
+      "sha256": "72553498e012e8c08943cdc97afe1a39a766f4e0ffdd76b41dd21a8ee10f1200",
+      "bytes": 54321
+    },
+    {
+      "path": "inputs/B-invalid/SCN-B02/business-registration.pdf",
+      "sha256": "9f2d78854a39f86d3e97c04a08f8346ef58690c012282a8f9e748554c295eb78",
+      "bytes": 1377
+    },
+    {
+      "path": "inputs/B-invalid/SCN-B02/insurance-certificate.jpg",
+      "sha256": "b2764badf7a2ce07fe76b60d52c4612c23bd2ae59532401eaf0b0b79f8ebd74b",
+      "bytes": 124892
+    },
+    {
+      "path": "inputs/B-invalid/SCN-B03/bank-confirmation.png",
+      "sha256": "72553498e012e8c08943cdc97afe1a39a766f4e0ffdd76b41dd21a8ee10f1200",
+      "bytes": 54321
+    },
+    {
+      "path": "inputs/B-invalid/SCN-B03/business-registration.pdf",
+      "sha256": "ae90455ca499246b895ee5abf11a3adc08a1e74a5bf46fc067facbf434e31fb5",
+      "bytes": 1442
+    },
+    {
+      "path": "inputs/B-invalid/SCN-B03/insurance-certificate.jpg",
+      "sha256": "08a3a458ba9f1d8251083b172e193133fde007e27c8f753b575bbb8ec46b24e5",
+      "bytes": 125353
+    },
+    {
+      "path": "inputs/B-invalid/SCN-B04/bank-confirmation.png",
+      "sha256": "8c12c7f7816833f91a7453ac29dc946ac7b717c90e8272424eb134e6044315aa",
+      "bytes": 41785
+    },
+    {
+      "path": "inputs/B-invalid/SCN-B04/business-registration.pdf",
+      "sha256": "ae90455ca499246b895ee5abf11a3adc08a1e74a5bf46fc067facbf434e31fb5",
+      "bytes": 1442
+    },
+    {
+      "path": "inputs/C-expired/SCN-C01/bank-confirmation.png",
+      "sha256": "72553498e012e8c08943cdc97afe1a39a766f4e0ffdd76b41dd21a8ee10f1200",
+      "bytes": 54321
+    },
+    {
+      "path": "inputs/C-expired/SCN-C01/business-registration.pdf",
+      "sha256": "ae90455ca499246b895ee5abf11a3adc08a1e74a5bf46fc067facbf434e31fb5",
+      "bytes": 1442
+    },
+    {
+      "path": "inputs/C-expired/SCN-C01/insurance-certificate.jpg",
+      "sha256": "c5b0cdb33919a35ac3246c47e9748fb247787e5885a424bfb24835f3811d81ae",
+      "bytes": 125005
+    },
+    {
+      "path": "inputs/C-expired/SCN-C02/bank-confirmation.png",
+      "sha256": "72553498e012e8c08943cdc97afe1a39a766f4e0ffdd76b41dd21a8ee10f1200",
+      "bytes": 54321
+    },
+    {
+      "path": "inputs/C-expired/SCN-C02/business-registration.pdf",
+      "sha256": "1868d1247ebdba78e5654446cf1cc110f6a0285a8459f16de80fc1e692ffe3b0",
+      "bytes": 1442
+    },
+    {
+      "path": "inputs/C-expired/SCN-C02/insurance-certificate.jpg",
+      "sha256": "b2764badf7a2ce07fe76b60d52c4612c23bd2ae59532401eaf0b0b79f8ebd74b",
+      "bytes": 124892
+    },
+    {
+      "path": "inputs/C-expired/SCN-C03/bank-confirmation.png",
+      "sha256": "72553498e012e8c08943cdc97afe1a39a766f4e0ffdd76b41dd21a8ee10f1200",
+      "bytes": 54321
+    },
+    {
+      "path": "inputs/C-expired/SCN-C03/business-registration.pdf",
+      "sha256": "ae90455ca499246b895ee5abf11a3adc08a1e74a5bf46fc067facbf434e31fb5",
+      "bytes": 1442
+    },
+    {
+      "path": "inputs/C-expired/SCN-C03/insurance-certificate.jpg",
+      "sha256": "08c4b6d221ca1914921a12583ee87e9c1ca8359c84eb34617ace88f30524f671",
+      "bytes": 124829
+    },
+    {
+      "path": "inputs/D-inconsistent/SCN-D01/bank-confirmation.png",
+      "sha256": "31706419105d4a01aa37b604ae760b807746270a346bca948fabe25fd5c25e63",
+      "bytes": 54931
+    },
+    {
+      "path": "inputs/D-inconsistent/SCN-D01/business-registration.pdf",
+      "sha256": "ae90455ca499246b895ee5abf11a3adc08a1e74a5bf46fc067facbf434e31fb5",
+      "bytes": 1442
+    },
+    {
+      "path": "inputs/D-inconsistent/SCN-D01/insurance-certificate.jpg",
+      "sha256": "b2764badf7a2ce07fe76b60d52c4612c23bd2ae59532401eaf0b0b79f8ebd74b",
+      "bytes": 124892
+    },
+    {
+      "path": "inputs/D-inconsistent/SCN-D02/bank-confirmation.png",
+      "sha256": "72553498e012e8c08943cdc97afe1a39a766f4e0ffdd76b41dd21a8ee10f1200",
+      "bytes": 54321
+    },
+    {
+      "path": "inputs/D-inconsistent/SCN-D02/business-registration.pdf",
+      "sha256": "7e7e4e739acbeade5658112c92c414a74bf33aba30fe474cebf6793afa32f472",
+      "bytes": 1442
+    },
+    {
+      "path": "inputs/D-inconsistent/SCN-D02/insurance-certificate.jpg",
+      "sha256": "b2764badf7a2ce07fe76b60d52c4612c23bd2ae59532401eaf0b0b79f8ebd74b",
+      "bytes": 124892
+    },
+    {
+      "path": "inputs/D-inconsistent/SCN-D03/bank-confirmation.png",
+      "sha256": "799d31d1d211fa01511af0a7498c5a79a6e01c1848f7601bbf014bc46b4f7a71",
+      "bytes": 53919
+    },
+    {
+      "path": "inputs/D-inconsistent/SCN-D03/business-registration.pdf",
+      "sha256": "ae90455ca499246b895ee5abf11a3adc08a1e74a5bf46fc067facbf434e31fb5",
+      "bytes": 1442
+    },
+    {
+      "path": "inputs/D-inconsistent/SCN-D03/insurance-certificate.jpg",
+      "sha256": "b2764badf7a2ce07fe76b60d52c4612c23bd2ae59532401eaf0b0b79f8ebd74b",
+      "bytes": 124892
+    },
+    {
+      "path": "inputs/D-inconsistent/SCN-D04/bank-confirmation.png",
+      "sha256": "72553498e012e8c08943cdc97afe1a39a766f4e0ffdd76b41dd21a8ee10f1200",
+      "bytes": 54321
+    },
+    {
+      "path": "inputs/D-inconsistent/SCN-D04/business-registration.pdf",
+      "sha256": "ae90455ca499246b895ee5abf11a3adc08a1e74a5bf46fc067facbf434e31fb5",
+      "bytes": 1442
+    },
+    {
+      "path": "inputs/D-inconsistent/SCN-D04/insurance-certificate.jpg",
+      "sha256": "ede74f59a26eaac4c4a49d1a0ab144c103b05f74aad16d3485a669be661261cd",
+      "bytes": 124928
+    },
+    {
+      "path": "inputs/E-manipulated/SCN-E01/bank-confirmation.png",
+      "sha256": "72553498e012e8c08943cdc97afe1a39a766f4e0ffdd76b41dd21a8ee10f1200",
+      "bytes": 54321
+    },
+    {
+      "path": "inputs/E-manipulated/SCN-E01/business-registration.pdf",
+      "sha256": "f71e65aec98e3c69fee1be1c23a245dbef148c5310bac01e723bfb8086bb6d50",
+      "bytes": 1440
+    },
+    {
+      "path": "inputs/E-manipulated/SCN-E01/insurance-certificate.jpg",
+      "sha256": "b2764badf7a2ce07fe76b60d52c4612c23bd2ae59532401eaf0b0b79f8ebd74b",
+      "bytes": 124892
+    },
+    {
+      "path": "inputs/E-manipulated/SCN-E02/bank-confirmation.png",
+      "sha256": "72553498e012e8c08943cdc97afe1a39a766f4e0ffdd76b41dd21a8ee10f1200",
+      "bytes": 54321
+    },
+    {
+      "path": "inputs/E-manipulated/SCN-E02/business-registration.pdf",
+      "sha256": "ae90455ca499246b895ee5abf11a3adc08a1e74a5bf46fc067facbf434e31fb5",
+      "bytes": 1442
+    },
+    {
+      "path": "inputs/E-manipulated/SCN-E02/insurance-certificate.jpg",
+      "sha256": "b3f03640606ae5ce9832637927ce31f3507156053499374948fab4ad62aa9c0a",
+      "bytes": 124800
+    },
+    {
+      "path": "inputs/E-manipulated/SCN-E03/bank-confirmation.png",
+      "sha256": "72553498e012e8c08943cdc97afe1a39a766f4e0ffdd76b41dd21a8ee10f1200",
+      "bytes": 54321
+    },
+    {
+      "path": "inputs/E-manipulated/SCN-E03/business-registration.pdf",
+      "sha256": "2bd84185cee3b65b6dd2836592a3d69fe4db8b93aa78329eacbaa4d28744f151",
+      "bytes": 1446
+    },
+    {
+      "path": "inputs/E-manipulated/SCN-E03/insurance-certificate.jpg",
+      "sha256": "b2764badf7a2ce07fe76b60d52c4612c23bd2ae59532401eaf0b0b79f8ebd74b",
+      "bytes": 124892
+    },
+    {
+      "path": "inputs/E-manipulated/SCN-E04/bank-confirmation.png",
+      "sha256": "72553498e012e8c08943cdc97afe1a39a766f4e0ffdd76b41dd21a8ee10f1200",
+      "bytes": 54321
+    },
+    {
+      "path": "inputs/E-manipulated/SCN-E04/business-registration.pdf",
+      "sha256": "eb91e902aca38cffd739f18f7e1406b40d3485c28c14c657d452a564d775a79f",
+      "bytes": 1371
+    },
+    {
+      "path": "inputs/E-manipulated/SCN-E04/insurance-certificate.jpg",
+      "sha256": "b2764badf7a2ce07fe76b60d52c4612c23bd2ae59532401eaf0b0b79f8ebd74b",
+      "bytes": 124892
+    }
+  ]
+}

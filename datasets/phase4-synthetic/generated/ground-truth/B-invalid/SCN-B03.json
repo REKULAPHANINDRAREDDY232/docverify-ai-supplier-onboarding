@@ -1,0 +1,431 @@
+{
+  "datasetVersion": "1.0.0",
+  "seed": 20261219,
+  "referenceDate": "2026-12-19",
+  "scenarioId": "SCN-B03",
+  "category": "B-invalid",
+  "title": "Invalid insurance date format",
+  "description": "Insurance certificate contains an impossible expiry date 2026-99-99.",
+  "fictionalSupplierProfile": {
+    "companyName": "ABC Packaging Pvt Ltd",
+    "legalName": "ABC Packaging Pvt Ltd",
+    "tradingName": "ABC Packaging",
+    "registrationNumber": "SYN-REG-ABC-2026-001",
+    "contactPerson": "Synthetic Contact A",
+    "contactEmail": "abc.packaging.synthetic@example.test"
+  },
+  "requiredDocumentTypes": [
+    "BUSINESS_REGISTRATION",
+    "BANK_CONFIRMATION",
+    "INSURANCE_CERTIFICATE"
+  ],
+  "documents": [
+    {
+      "documentId": "doc-b03-reg",
+      "filename": "business-registration.pdf",
+      "relativeInputPath": "inputs/B-invalid/SCN-B03/business-registration.pdf",
+      "mimeType": "application/pdf",
+      "sha256": "ae90455ca499246b895ee5abf11a3adc08a1e74a5bf46fc067facbf434e31fb5",
+      "selectedDocumentType": "BUSINESS_REGISTRATION",
+      "expectedClassification": "BUSINESS_REGISTRATION",
+      "pageCount": 2,
+      "expectedExtractedFields": {
+        "LEGAL_COMPANY_NAME": {
+          "status": "EXTRACTED",
+          "value": "ABC Packaging Pvt Ltd",
+          "normalizedValue": "ABC Packaging Pvt Ltd",
+          "pageNumber": 1,
+          "evidenceExcerpt": "Company Name: ABC Packaging Pvt Ltd"
+        },
+        "TRADING_NAME": {
+          "status": "EXTRACTED",
+          "value": "ABC Packaging",
+          "normalizedValue": "ABC Packaging",
+          "pageNumber": 1,
+          "evidenceExcerpt": "Trading Name: ABC Packaging"
+        },
+        "REGISTRATION_NUMBER": {
+          "status": "EXTRACTED",
+          "value": "SYN-REG-ABC-2026-001",
+          "normalizedValue": "SYN-REG-ABC-2026-001",
+          "pageNumber": 2,
+          "evidenceExcerpt": "Registration Number: SYN-REG-ABC-2026-001"
+        },
+        "ISSUE_DATE": {
+          "status": "EXTRACTED",
+          "value": "2024-03-01",
+          "normalizedValue": "2024-03-01",
+          "pageNumber": 2,
+          "evidenceExcerpt": "Issue Date: 2024-03-01"
+        },
+        "EXPIRY_DATE": {
+          "status": "EXTRACTED",
+          "value": "2029-03-01",
+          "normalizedValue": "2029-03-01",
+          "pageNumber": 2,
+          "evidenceExcerpt": "Expiry Date: 2029-03-01"
+        },
+        "BANK_ACCOUNT_HOLDER": {
+          "status": "MISSING",
+          "value": null,
+          "normalizedValue": null,
+          "pageNumber": null,
+          "evidenceExcerpt": null
+        },
+        "INSURANCE_COVERAGE_AMOUNT": {
+          "status": "MISSING",
+          "value": null,
+          "normalizedValue": null,
+          "pageNumber": null,
+          "evidenceExcerpt": null
+        }
+      },
+      "expectedSourceCitations": [
+        {
+          "documentId": "doc-b03-reg",
+          "pageNumber": 1,
+          "excerpt": "Company Name: ABC Packaging Pvt Ltd",
+          "fieldKey": "LEGAL_COMPANY_NAME"
+        },
+        {
+          "documentId": "doc-b03-reg",
+          "pageNumber": 1,
+          "excerpt": "Trading Name: ABC Packaging",
+          "fieldKey": "TRADING_NAME"
+        },
+        {
+          "documentId": "doc-b03-reg",
+          "pageNumber": 2,
+          "excerpt": "Registration Number: SYN-REG-ABC-2026-001",
+          "fieldKey": "REGISTRATION_NUMBER"
+        },
+        {
+          "documentId": "doc-b03-reg",
+          "pageNumber": 2,
+          "excerpt": "Issue Date: 2024-03-01",
+          "fieldKey": "ISSUE_DATE"
+        },
+        {
+          "documentId": "doc-b03-reg",
+          "pageNumber": 2,
+          "excerpt": "Expiry Date: 2029-03-01",
+          "fieldKey": "EXPIRY_DATE"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "documentId": "doc-b03-bank",
+      "filename": "bank-confirmation.png",
+      "relativeInputPath": "inputs/B-invalid/SCN-B03/bank-confirmation.png",
+      "mimeType": "image/png",
+      "sha256": "72553498e012e8c08943cdc97afe1a39a766f4e0ffdd76b41dd21a8ee10f1200",
+      "selectedDocumentType": "BANK_CONFIRMATION",
+      "expectedClassification": "BANK_CONFIRMATION",
+      "pageCount": 1,
+      "expectedExtractedFields": {
+        "LEGAL_COMPANY_NAME": {
+          "status": "EXTRACTED",
+          "value": "ABC Packaging Pvt Ltd",
+          "normalizedValue": "ABC Packaging Pvt Ltd",
+          "pageNumber": 1,
+          "evidenceExcerpt": "Company Name: ABC Packaging Pvt Ltd"
+        },
+        "TRADING_NAME": {
+          "status": "MISSING",
+          "value": null,
+          "normalizedValue": null,
+          "pageNumber": null,
+          "evidenceExcerpt": null
+        },
+        "REGISTRATION_NUMBER": {
+          "status": "MISSING",
+          "value": null,
+          "normalizedValue": null,
+          "pageNumber": null,
+          "evidenceExcerpt": null
+        },
+        "ISSUE_DATE": {
+          "status": "EXTRACTED",
+          "value": "2026-02-10",
+          "normalizedValue": "2026-02-10",
+          "pageNumber": 1,
+          "evidenceExcerpt": "Issue Date: 2026-02-10"
+        },
+        "EXPIRY_DATE": {
+          "status": "MISSING",
+          "value": null,
+          "normalizedValue": null,
+          "pageNumber": null,
+          "evidenceExcerpt": null
+        },
+        "BANK_ACCOUNT_HOLDER": {
+          "status": "EXTRACTED",
+          "value": "ABC Packaging Pvt Ltd",
+          "normalizedValue": "ABC Packaging Pvt Ltd",
+          "pageNumber": 1,
+          "evidenceExcerpt": "Account Holder: ABC Packaging Pvt Ltd"
+        },
+        "INSURANCE_COVERAGE_AMOUNT": {
+          "status": "MISSING",
+          "value": null,
+          "normalizedValue": null,
+          "pageNumber": null,
+          "evidenceExcerpt": null
+        }
+      },
+      "expectedSourceCitations": [
+        {
+          "documentId": "doc-b03-bank",
+          "pageNumber": 1,
+          "excerpt": "Company Name: ABC Packaging Pvt Ltd",
+          "fieldKey": "LEGAL_COMPANY_NAME"
+        },
+        {
+          "documentId": "doc-b03-bank",
+          "pageNumber": 1,
+          "excerpt": "Issue Date: 2026-02-10",
+          "fieldKey": "ISSUE_DATE"
+        },
+        {
+          "documentId": "doc-b03-bank",
+          "pageNumber": 1,
+          "excerpt": "Account Holder: ABC Packaging Pvt Ltd",
+          "fieldKey": "BANK_ACCOUNT_HOLDER"
+        }
+      ],
+      "notes": "PNG image used to exercise OCR for a valid bank confirmation letter."
+    },
+    {
+      "documentId": "doc-b03-ins",
+      "filename": "insurance-certificate.jpg",
+      "relativeInputPath": "inputs/B-invalid/SCN-B03/insurance-certificate.jpg",
+      "mimeType": "image/jpeg",
+      "sha256": "08a3a458ba9f1d8251083b172e193133fde007e27c8f753b575bbb8ec46b24e5",
+      "selectedDocumentType": "INSURANCE_CERTIFICATE",
+      "expectedClassification": "INSURANCE_CERTIFICATE",
+      "pageCount": 1,
+      "expectedExtractedFields": {
+        "LEGAL_COMPANY_NAME": {
+          "status": "EXTRACTED",
+          "value": "ABC Packaging Pvt Ltd",
+          "normalizedValue": "ABC Packaging Pvt Ltd",
+          "pageNumber": 1,
+          "evidenceExcerpt": "Insured Company: ABC Packaging Pvt Ltd"
+        },
+        "TRADING_NAME": {
+          "status": "MISSING",
+          "value": null,
+          "normalizedValue": null,
+          "pageNumber": null,
+          "evidenceExcerpt": null
+        },
+        "REGISTRATION_NUMBER": {
+          "status": "MISSING",
+          "value": null,
+          "normalizedValue": null,
+          "pageNumber": null,
+          "evidenceExcerpt": null
+        },
+        "ISSUE_DATE": {
+          "status": "EXTRACTED",
+          "value": "2026-01-15",
+          "normalizedValue": "2026-01-15",
+          "pageNumber": 1,
+          "evidenceExcerpt": "Effective Date: 2026-01-15"
+        },
+        "EXPIRY_DATE": {
+          "status": "EXTRACTED",
+          "value": "2026-99-99",
+          "normalizedValue": null,
+          "pageNumber": 1,
+          "evidenceExcerpt": "Expiry Date: 2026-99-99"
+        },
+        "BANK_ACCOUNT_HOLDER": {
+          "status": "MISSING",
+          "value": null,
+          "normalizedValue": null,
+          "pageNumber": null,
+          "evidenceExcerpt": null
+        },
+        "INSURANCE_COVERAGE_AMOUNT": {
+          "status": "EXTRACTED",
+          "value": "USD 2,000,000",
+          "normalizedValue": "USD 2000000.00",
+          "pageNumber": 1,
+          "evidenceExcerpt": "Coverage Amount: USD 2,000,000"
+        }
+      },
+      "expectedSourceCitations": [
+        {
+          "documentId": "doc-b03-ins",
+          "pageNumber": 1,
+          "excerpt": "Insured Company: ABC Packaging Pvt Ltd",
+          "fieldKey": "LEGAL_COMPANY_NAME"
+        },
+        {
+          "documentId": "doc-b03-ins",
+          "pageNumber": 1,
+          "excerpt": "Effective Date: 2026-01-15",
+          "fieldKey": "ISSUE_DATE"
+        },
+        {
+          "documentId": "doc-b03-ins",
+          "pageNumber": 1,
+          "excerpt": "Expiry Date: 2026-99-99",
+          "fieldKey": "EXPIRY_DATE"
+        },
+        {
+          "documentId": "doc-b03-ins",
+          "pageNumber": 1,
+          "excerpt": "Coverage Amount: USD 2,000,000",
+          "fieldKey": "INSURANCE_COVERAGE_AMOUNT"
+        }
+      ],
+      "notes": "JPEG image used to exercise OCR for a valid insurance certificate."
+    }
+  ],
+  "expectedVerificationResults": [
+    {
+      "findingId": "rule.required_documents",
+      "status": "PASS",
+      "origin": "DETERMINISTIC_RULE",
+      "explanation": "Required documents are present.",
+      "citations": []
+    },
+    {
+      "findingId": "rule.document_type_match",
+      "status": "PASS",
+      "origin": "DETERMINISTIC_RULE",
+      "explanation": "Document types match content.",
+      "citations": []
+    },
+    {
+      "findingId": "rule.legal_name_consistency",
+      "status": "PASS",
+      "origin": "DETERMINISTIC_RULE",
+      "explanation": "Company names match.",
+      "citations": []
+    },
+    {
+      "findingId": "rule.registration_number_consistency",
+      "status": "PASS",
+      "origin": "DETERMINISTIC_RULE",
+      "explanation": "Registration number matches.",
+      "citations": []
+    },
+    {
+      "findingId": "rule.document_validity_dates",
+      "status": "NEEDS_REVIEW",
+      "origin": "DETERMINISTIC_RULE",
+      "explanation": "Expiry date is present but cannot be normalized to a valid calendar date.",
+      "citations": [
+        {
+          "documentId": "doc-b03-ins",
+          "pageNumber": 1,
+          "excerpt": "Expiry Date: 2026-99-99"
+        }
+      ]
+    }
+  ],
+  "expectedChecklistReferences": [
+    {
+      "checklistItemId": "chk-reg-attached",
+      "title": "Business registration certificate attached",
+      "documentTypeCode": "BUSINESS_REGISTRATION",
+      "expectedStatus": "PASS",
+      "explanation": "Registration certificate is present.",
+      "guidanceSource": {
+        "title": "Supplier Onboarding Checklist Guidance",
+        "version": "1.0",
+        "pageNumber": 1
+      }
+    },
+    {
+      "checklistItemId": "chk-name-match",
+      "title": "Legal name matches registration document",
+      "documentTypeCode": "BUSINESS_REGISTRATION",
+      "expectedStatus": "PASS",
+      "explanation": "Legal name matches.",
+      "guidanceSource": {
+        "title": "Supplier Onboarding Checklist Guidance",
+        "version": "1.0",
+        "pageNumber": 1
+      }
+    },
+    {
+      "checklistItemId": "chk-bank-attached",
+      "title": "Bank confirmation letter attached",
+      "documentTypeCode": "BANK_CONFIRMATION",
+      "expectedStatus": "PASS",
+      "explanation": "Bank confirmation letter is present.",
+      "guidanceSource": {
+        "title": "Supplier Onboarding Checklist Guidance",
+        "version": "1.0",
+        "pageNumber": 1
+      }
+    },
+    {
+      "checklistItemId": "chk-bank-complete",
+      "title": "Bank account details are complete",
+      "documentTypeCode": "BANK_CONFIRMATION",
+      "expectedStatus": "PASS",
+      "explanation": "Bank account holder is readable.",
+      "guidanceSource": {
+        "title": "Supplier Onboarding Checklist Guidance",
+        "version": "1.0",
+        "pageNumber": 1
+      }
+    },
+    {
+      "checklistItemId": "chk-ins-attached",
+      "title": "Insurance certificate attached",
+      "documentTypeCode": "INSURANCE_CERTIFICATE",
+      "expectedStatus": "PASS",
+      "explanation": "Insurance certificate is present.",
+      "guidanceSource": {
+        "title": "Supplier Onboarding Checklist Guidance",
+        "version": "1.0",
+        "pageNumber": 1
+      }
+    },
+    {
+      "checklistItemId": "chk-ins-effective",
+      "title": "Insurance cover is currently effective",
+      "documentTypeCode": "INSURANCE_CERTIFICATE",
+      "expectedStatus": "NEEDS_REVIEW",
+      "explanation": "Insurance expiry date is invalid and cannot be treated as currently effective.",
+      "guidanceSource": {
+        "title": "Supplier Onboarding Checklist Guidance",
+        "version": "1.0",
+        "pageNumber": 1
+      }
+    }
+  ],
+  "expectedQa": [
+    {
+      "question": "What is the insurance expiry date?",
+      "expectedStatus": "answered",
+      "acceptableAnswerContains": [
+        "2026-99-99",
+        "invalid",
+        "unreadable",
+        "needs review"
+      ],
+      "expectedCitations": [
+        {
+          "documentId": "doc-b03-ins",
+          "pageNumber": 1,
+          "excerpt": "Expiry Date: 2026-99-99"
+        }
+      ],
+      "notes": "A grounded answer may quote the invalid date, but must not invent a valid normalized date."
+    }
+  ],
+  "mutation": null,
+  "evaluationNotes": [
+    "Ground truth is stored separately from AI input files.",
+    "Synthetic mutations are controlled test cases and do not demonstrate forgery detection.",
+    "Human reviewer decisions remain required; AI output is advisory only."
+  ]
+}
