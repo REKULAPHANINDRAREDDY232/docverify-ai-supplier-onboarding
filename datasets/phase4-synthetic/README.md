@@ -177,6 +177,15 @@ cd backend
 npm run test:unit -- --testPathPatterns=us05EvaluationMetrics
 ```
 
+## RAG evaluation
+
+```bash
+cd backend
+npm run eval:rag
+```
+
+This scores approved guidance retrieval and supplier-packet retrieval separately, then checks whether answers are supported by retrieved chunks and cited excerpts. Labels live in `rag-eval/`. Results are written to `evaluation-results/rag/`. Re-run `npm run eval:rag` to reproduce the default evaluation.
+
 ## How to use the dataset
 
 1. Create or select a fictional supplier matching `fictionalSupplierProfile`.
