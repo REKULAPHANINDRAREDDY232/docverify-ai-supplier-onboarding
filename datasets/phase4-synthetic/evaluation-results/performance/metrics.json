@@ -1,0 +1,576 @@
+{
+  "metadata": {
+    "generatedAt": "2026-12-19T16:58:05.698Z",
+    "datasetRoot": "/Users/challachinnaobulesh/Desktop/docverify-ai-supplier-onboarding/datasets/phase4-synthetic/generated",
+    "datasetVersion": "1.0.0",
+    "seed": 20261219,
+    "referenceDate": "2026-12-19",
+    "hashVerification": "passed",
+    "documentCount": 47,
+    "scenarioCount": 16,
+    "qaQueryCount": 14,
+    "ocrEnabled": true,
+    "ocrWarmedUp": true,
+    "llmProvider": "disabled",
+    "embeddingProvider": "local_deterministic",
+    "vectorStore": "in_memory",
+    "timeoutMs": 60000,
+    "p95MinimumSampleSize": 20,
+    "disclaimer": "Durations are live measurements from the synthetic dataset. Cost is recorded only when a provider response includes an explicit cost field. Catalogue prices are never applied."
+  },
+  "definitions": {
+    "averageMs": "Arithmetic mean of successful operation durations.",
+    "medianMs": "Median of successful operation durations. For an even sample count, the mean of the two central values.",
+    "p95Ms": "Nearest-rank 95th percentile of successful durations. Reported only when at least 20 successful samples are available.",
+    "localProcessingTime": "Duration spent in in-process work such as PDF parsing, Tesseract OCR, deterministic extraction, local embeddings, in-memory retrieval, and deterministic verification or Q&A.",
+    "externalApiTime": "Duration spent waiting on an external provider such as an OpenAI-compatible LLM, remote embeddings, or Qdrant.",
+    "providerReportedCost": "Cost taken only from an explicit provider response field. Pricing is never inferred from token counts.",
+    "costUnavailable": "If the provider does not report cost, token usage is retained when available and cost is marked unavailable.",
+    "failuresAndTimeouts": "Failed and timed-out operations are counted separately and excluded from latency averages, medians, and P95."
+  },
+  "latency": {
+    "pdf_text_extraction": {
+      "sampleCount": 16,
+      "failureCount": 0,
+      "timeoutCount": 0,
+      "skippedCount": 31,
+      "averageMs": 4.710213625000176,
+      "medianMs": 0.6365419999999631,
+      "p95Ms": null,
+      "p95Applicable": false,
+      "minMs": 0.44950000000062573,
+      "maxMs": 65.266458,
+      "localAverageMs": 4.710213625000176,
+      "externalAverageMs": 0
+    },
+    "ocr_processing": {
+      "sampleCount": 31,
+      "failureCount": 0,
+      "timeoutCount": 0,
+      "skippedCount": 16,
+      "averageMs": 417.54154032258054,
+      "medianMs": 407.0467499999995,
+      "p95Ms": 442.41191699999945,
+      "p95Applicable": true,
+      "minMs": 341.58445800000027,
+      "maxMs": 471.5145419999999,
+      "localAverageMs": 417.54154032258054,
+      "externalAverageMs": 0
+    },
+    "document_classification": {
+      "sampleCount": 47,
+      "failureCount": 0,
+      "timeoutCount": 0,
+      "skippedCount": 0,
+      "averageMs": 0.031040808510697196,
+      "medianMs": 0.019083999999566004,
+      "p95Ms": 0.048791000000164786,
+      "p95Applicable": true,
+      "minMs": 0.010041999999884865,
+      "maxMs": 0.3160000000000309,
+      "localAverageMs": 0.031040808510697196,
+      "externalAverageMs": 0
+    },
+    "structured_field_extraction": {
+      "sampleCount": 47,
+      "failureCount": 0,
+      "timeoutCount": 0,
+      "skippedCount": 0,
+      "averageMs": 0.08415512765940249,
+      "medianMs": 0.044083999999202206,
+      "p95Ms": 0.14954200000011042,
+      "p95Applicable": true,
+      "minMs": 0.01916700000037963,
+      "maxMs": 1.65787499999999,
+      "localAverageMs": 0.08415512765940249,
+      "externalAverageMs": 0
+    },
+    "embedding_generation": {
+      "sampleCount": 47,
+      "failureCount": 0,
+      "timeoutCount": 0,
+      "skippedCount": 0,
+      "averageMs": 0.024734085106361586,
+      "medianMs": 0.013542000000597909,
+      "p95Ms": 0.05920899999955509,
+      "p95Applicable": true,
+      "minMs": 0.009208000000398897,
+      "maxMs": 0.11229200000002493,
+      "localAverageMs": 0.024734085106361586,
+      "externalAverageMs": 0
+    },
+    "rag_retrieval": {
+      "sampleCount": 14,
+      "failureCount": 0,
+      "timeoutCount": 0,
+      "skippedCount": 0,
+      "averageMs": 0.03010721428576549,
+      "medianMs": 0.015562999999929161,
+      "p95Ms": null,
+      "p95Applicable": false,
+      "minMs": 0.009041999999681138,
+      "maxMs": 0.22120899999936228,
+      "localAverageMs": 0.03010721428576549,
+      "externalAverageMs": 0
+    },
+    "verification_processing": {
+      "sampleCount": 16,
+      "failureCount": 0,
+      "timeoutCount": 0,
+      "skippedCount": 0,
+      "averageMs": 0.16780218750001552,
+      "medianMs": 0.10418749999962529,
+      "p95Ms": null,
+      "p95Applicable": false,
+      "minMs": 0.08020800000122108,
+      "maxMs": 0.9022079999999733,
+      "localAverageMs": 0.16780218750001552,
+      "externalAverageMs": 0
+    },
+    "qa_response": {
+      "sampleCount": 14,
+      "failureCount": 0,
+      "timeoutCount": 0,
+      "skippedCount": 0,
+      "averageMs": 0.07049707142894997,
+      "medianMs": 0.046104500001092674,
+      "p95Ms": null,
+      "p95Applicable": false,
+      "minMs": 0.012500000000727596,
+      "maxMs": 0.42849999999998545,
+      "localAverageMs": 0.07049707142894997,
+      "externalAverageMs": 0
+    },
+    "total_document_processing": {
+      "sampleCount": 47,
+      "failureCount": 0,
+      "timeoutCount": 0,
+      "skippedCount": 0,
+      "averageMs": 277.2346613404257,
+      "medianMs": 398.00237500000003,
+      "p95Ms": 442.1574590000009,
+      "p95Applicable": true,
+      "minMs": 0.537624999999025,
+      "maxMs": 471.6977080000006,
+      "localAverageMs": 277.2346613404257,
+      "externalAverageMs": 0
+    },
+    "total_supplier_packet_processing": {
+      "sampleCount": 16,
+      "failureCount": 0,
+      "timeoutCount": 0,
+      "skippedCount": 0,
+      "averageMs": 814.6172762500006,
+      "medianMs": 838.9237705000007,
+      "p95Ms": null,
+      "p95Applicable": false,
+      "minMs": 342.92195800000036,
+      "maxMs": 908.8557920000001,
+      "localAverageMs": 814.6172762500006,
+      "externalAverageMs": 0
+    }
+  },
+  "usage": {
+    "tokens": {
+      "available": false,
+      "inputTokens": null,
+      "outputTokens": null,
+      "embeddingTokens": null,
+      "reason": "No provider token usage was returned. Local deterministic processing does not emit provider tokens."
+    },
+    "providerReportedCost": {
+      "available": false,
+      "value": null,
+      "currency": null,
+      "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+    },
+    "costPerDocument": {
+      "available": false,
+      "value": null,
+      "currency": null,
+      "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+    },
+    "costPerSupplierPacket": {
+      "available": false,
+      "value": null,
+      "currency": null,
+      "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+    },
+    "costPerQaRequest": {
+      "available": false,
+      "value": null,
+      "currency": null,
+      "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+    }
+  },
+  "packets": [
+    {
+      "scenarioId": "SCN-A01",
+      "documentCount": 3,
+      "qaRequestCount": 6,
+      "costPerPacket": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerDocument": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerQaRequest": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      }
+    },
+    {
+      "scenarioId": "SCN-B01",
+      "documentCount": 3,
+      "qaRequestCount": 1,
+      "costPerPacket": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerDocument": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerQaRequest": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      }
+    },
+    {
+      "scenarioId": "SCN-B02",
+      "documentCount": 3,
+      "qaRequestCount": 1,
+      "costPerPacket": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerDocument": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerQaRequest": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      }
+    },
+    {
+      "scenarioId": "SCN-B03",
+      "documentCount": 3,
+      "qaRequestCount": 0,
+      "costPerPacket": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerDocument": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerQaRequest": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      }
+    },
+    {
+      "scenarioId": "SCN-B04",
+      "documentCount": 2,
+      "qaRequestCount": 1,
+      "costPerPacket": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerDocument": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerQaRequest": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      }
+    },
+    {
+      "scenarioId": "SCN-C01",
+      "documentCount": 3,
+      "qaRequestCount": 1,
+      "costPerPacket": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerDocument": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerQaRequest": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      }
+    },
+    {
+      "scenarioId": "SCN-C02",
+      "documentCount": 3,
+      "qaRequestCount": 0,
+      "costPerPacket": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerDocument": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerQaRequest": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      }
+    },
+    {
+      "scenarioId": "SCN-C03",
+      "documentCount": 3,
+      "qaRequestCount": 0,
+      "costPerPacket": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerDocument": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerQaRequest": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      }
+    },
+    {
+      "scenarioId": "SCN-D01",
+      "documentCount": 3,
+      "qaRequestCount": 1,
+      "costPerPacket": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerDocument": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerQaRequest": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      }
+    },
+    {
+      "scenarioId": "SCN-D02",
+      "documentCount": 3,
+      "qaRequestCount": 0,
+      "costPerPacket": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerDocument": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerQaRequest": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      }
+    },
+    {
+      "scenarioId": "SCN-D03",
+      "documentCount": 3,
+      "qaRequestCount": 0,
+      "costPerPacket": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerDocument": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerQaRequest": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      }
+    },
+    {
+      "scenarioId": "SCN-D04",
+      "documentCount": 3,
+      "qaRequestCount": 0,
+      "costPerPacket": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerDocument": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerQaRequest": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      }
+    },
+    {
+      "scenarioId": "SCN-E01",
+      "documentCount": 3,
+      "qaRequestCount": 0,
+      "costPerPacket": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerDocument": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerQaRequest": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      }
+    },
+    {
+      "scenarioId": "SCN-E02",
+      "documentCount": 3,
+      "qaRequestCount": 0,
+      "costPerPacket": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerDocument": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerQaRequest": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      }
+    },
+    {
+      "scenarioId": "SCN-E03",
+      "documentCount": 3,
+      "qaRequestCount": 0,
+      "costPerPacket": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerDocument": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerQaRequest": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      }
+    },
+    {
+      "scenarioId": "SCN-E04",
+      "documentCount": 3,
+      "qaRequestCount": 1,
+      "costPerPacket": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerDocument": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      },
+      "costPerQaRequest": {
+        "available": false,
+        "value": null,
+        "currency": null,
+        "reason": "Provider pricing or cost fields were unavailable. Token usage is reported separately when a provider returned it."
+      }
+    }
+  ]
+}

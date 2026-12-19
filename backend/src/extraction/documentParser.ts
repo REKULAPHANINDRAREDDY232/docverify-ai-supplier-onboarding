@@ -25,9 +25,32 @@ export interface ParsedDocument {
   warnings: string[];
 }
 
+export interface ParseTimingHooks {
+  recordPdfTextExtraction?(durationMs: number): void;
+  recordOcr?(durationMs: number): void;
+}
+
 export interface ParseDocumentOptions {
   ocrProvider?: OcrProvider;
   ocrEnabled?: boolean;
+  timing?: ParseTimingHooks;
+}
+
+function elapsedMs(startedAt: number): number {
+  return Math.max(0, performance.now() - startedAt);
+}
+
+async function recognizeWithTiming(
+  ocrProvider: OcrProvider,
+  buffer: Buffer,
+  timing?: ParseTimingHooks,
+) {
+  const startedAt = performance.now();
+  try {
+    return await ocrProvider.recognize(buffer);
+  } finally {
+    timing?.recordOcr?.(elapsedMs(startedAt));
+  }
 }
 
 /**
@@ -107,7 +130,10 @@ async function parsePdfPages(pdfBuffer: Buffer): Promise<{
   return {
     pageTexts,
     numpages,
-    info: result.info && typeof result.info === 'object' ? (result.info as Record<string, unknown>) : null,
+    info:
+      result.info && typeof result.info === 'object'
+        ? (result.info as Record<string, unknown>)
+        : null,
   };
 }
 
@@ -148,7 +174,7 @@ export async function parseDocumentBuffer(
     }
 
     try {
-      const ocr = await ocrProvider.recognize(buffer);
+      const ocr = await recognizeWithTiming(ocrProvider, buffer, options.timing);
       const rawText = ocr.text;
       const normalizedText = normalizeExtractedText(rawText);
       const unreadable = isTextUnreadable(normalizedText, ocr.confidence);
@@ -203,7 +229,9 @@ export async function parseDocumentBuffer(
   }
 
   if (mimeType === 'application/pdf') {
+    const pdfStartedAt = performance.now();
     const parsed = await parsePdfPages(buffer);
+    options.timing?.recordPdfTextExtraction?.(elapsedMs(pdfStartedAt));
     const pages: ParsedPage[] = parsed.pageTexts.map((raw, index) => {
       const normalized = normalizeExtractedText(raw);
       return {
@@ -226,7 +254,7 @@ export async function parseDocumentBuffer(
         for (let i = 0; i < unreadablePages.length && i < embeddedJpegs.length; i += 1) {
           const targetPage = unreadablePages[i];
           try {
-            const ocr = await ocrProvider.recognize(embeddedJpegs[i]);
+            const ocr = await recognizeWithTiming(ocrProvider, embeddedJpegs[i], options.timing);
             ocrUsed = true;
             const normalized = normalizeExtractedText(ocr.text);
             targetPage.rawText = ocr.text;

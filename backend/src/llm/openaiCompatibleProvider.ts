@@ -24,10 +24,23 @@ interface ChatCompletionApiResponse {
     prompt_tokens?: number;
     completion_tokens?: number;
     total_tokens?: number;
+    cost?: number;
+    total_cost?: number;
   };
+  cost?: number;
   error?: {
     message?: string;
   };
+}
+
+function providerReportedCost(parsed: ChatCompletionApiResponse | null): number | undefined {
+  const candidates = [parsed?.usage?.cost, parsed?.usage?.total_cost, parsed?.cost];
+  for (const candidate of candidates) {
+    if (typeof candidate === 'number' && Number.isFinite(candidate) && candidate >= 0) {
+      return candidate;
+    }
+  }
+  return undefined;
 }
 
 function parseRetryAfterMs(headerValue: string | null): number | undefined {
@@ -105,11 +118,15 @@ export class OpenAiCompatibleLlmProvider implements LlmProvider {
         const secrets = [this.apiKey];
 
         if (response.status === 401 || response.status === 403) {
-          throw new LlmError('AUTH_ERROR', `LLM provider authentication failed (${response.status})`, {
-            retryable: false,
-            statusCode: response.status,
-            secretsToRedact: secrets,
-          });
+          throw new LlmError(
+            'AUTH_ERROR',
+            `LLM provider authentication failed (${response.status})`,
+            {
+              retryable: false,
+              statusCode: response.status,
+              secretsToRedact: secrets,
+            },
+          );
         }
 
         if (response.status === 429) {
@@ -122,11 +139,15 @@ export class OpenAiCompatibleLlmProvider implements LlmProvider {
         }
 
         const retryable = response.status >= 500 || response.status === 408;
-        throw new LlmError('PROVIDER_ERROR', `LLM provider error (${response.status}): ${providerMsg}`, {
-          retryable,
-          statusCode: response.status,
-          secretsToRedact: secrets,
-        });
+        throw new LlmError(
+          'PROVIDER_ERROR',
+          `LLM provider error (${response.status}): ${providerMsg}`,
+          {
+            retryable,
+            statusCode: response.status,
+            secretsToRedact: secrets,
+          },
+        );
       }
 
       const content = parsed?.choices?.[0]?.message?.content;
@@ -146,8 +167,11 @@ export class OpenAiCompatibleLlmProvider implements LlmProvider {
               promptTokens: parsed.usage.prompt_tokens,
               completionTokens: parsed.usage.completion_tokens,
               totalTokens: parsed.usage.total_tokens,
+              cost: providerReportedCost(parsed),
             }
-          : undefined,
+          : providerReportedCost(parsed) != null
+            ? { cost: providerReportedCost(parsed) }
+            : undefined,
       };
     } catch (error) {
       if (error instanceof LlmError) {
