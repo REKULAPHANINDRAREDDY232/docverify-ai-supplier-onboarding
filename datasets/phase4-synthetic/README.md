@@ -143,6 +143,24 @@ These are controlled mutations of the valid packet:
 | `SCN-E03` | Modified synthetic registration number |
 | `SCN-E04` | Conflicting synthetic text |
 
+## US-04 evaluation
+
+Run the classification and field-extraction evaluation from the backend:
+
+```bash
+cd backend
+npm run eval:us04
+```
+
+The runner reads `generated/inputs` and `generated/ground-truth`, executes the live parse/classify/extract pipeline, and writes machine-readable JSON/CSV plus a readable summary under `evaluation-results/us04/`. Scores are calculated from system output and ground-truth labels. They are not hardcoded.
+
+Metric unit tests:
+
+```bash
+cd backend
+npm run test:unit -- --testPathPatterns=us04EvaluationMetrics
+```
+
 ## How to use the dataset
 
 1. Create or select a fictional supplier matching `fictionalSupplierProfile`.
