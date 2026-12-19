@@ -186,6 +186,15 @@ npm run eval:rag
 
 This scores approved guidance retrieval and supplier-packet retrieval separately, then checks whether answers are supported by retrieved chunks and cited excerpts. Labels live in `rag-eval/`. Results are written to `evaluation-results/rag/`. Re-run `npm run eval:rag` to reproduce the default evaluation.
 
+## Performance and cost evaluation
+
+```bash
+cd backend
+npm run eval:performance
+```
+
+This times PDF extraction, OCR, classification, field extraction, embeddings, retrieval, verification, and Q&A on the same synthetic dataset. Average, median, and P95 latency are reported from live measurements. Cost is recorded only when a provider response includes an explicit cost field; otherwise token usage is reported when available and cost is marked unavailable. Results are written to `evaluation-results/performance/`.
+
 ## How to use the dataset
 
 1. Create or select a fictional supplier matching `fictionalSupplierProfile`.

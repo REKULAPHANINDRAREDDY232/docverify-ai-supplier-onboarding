@@ -1,10 +1,17 @@
 import { env } from '../config/env';
 import { sanitizeLlmErrorText } from '../llm/types';
 
+export interface EmbeddingUsage {
+  promptTokens?: number;
+  totalTokens?: number;
+  cost?: number;
+}
+
 export interface EmbeddingProvider {
   readonly name: string;
   readonly dimensions: number;
   embed(texts: string[]): Promise<number[][]>;
+  consumeLastUsage?(): EmbeddingUsage | undefined;
 }
 
 /**
@@ -81,6 +88,7 @@ export class OpenAiCompatibleEmbeddingProvider implements EmbeddingProvider {
   private readonly model: string;
   private readonly timeoutMs: number;
   private readonly fetchFn: typeof fetch;
+  private lastUsage: EmbeddingUsage | undefined;
 
   constructor(config: OpenAiEmbeddingConfig) {
     this.apiKey = config.apiKey;
@@ -89,6 +97,12 @@ export class OpenAiCompatibleEmbeddingProvider implements EmbeddingProvider {
     this.dimensions = config.dimensions;
     this.timeoutMs = config.timeoutMs ?? 15_000;
     this.fetchFn = config.fetchFn ?? fetch;
+  }
+
+  consumeLastUsage(): EmbeddingUsage | undefined {
+    const usage = this.lastUsage;
+    this.lastUsage = undefined;
+    return usage;
   }
 
   async embed(texts: string[]): Promise<number[][]> {
@@ -126,10 +140,28 @@ export class OpenAiCompatibleEmbeddingProvider implements EmbeddingProvider {
 
       const parsed = JSON.parse(bodyText) as {
         data?: Array<{ index: number; embedding: number[] }>;
+        usage?: {
+          prompt_tokens?: number;
+          total_tokens?: number;
+          cost?: number;
+          total_cost?: number;
+        };
+        cost?: number;
       };
       if (!parsed.data || parsed.data.length !== texts.length) {
         throw new Error('Embedding provider returned unexpected vector count');
       }
+
+      const costCandidates = [parsed.usage?.cost, parsed.usage?.total_cost, parsed.cost];
+      const cost = costCandidates.find(
+        (candidate) =>
+          typeof candidate === 'number' && Number.isFinite(candidate) && candidate >= 0,
+      );
+      this.lastUsage = {
+        promptTokens: parsed.usage?.prompt_tokens,
+        totalTokens: parsed.usage?.total_tokens,
+        cost,
+      };
 
       return parsed.data
         .slice()

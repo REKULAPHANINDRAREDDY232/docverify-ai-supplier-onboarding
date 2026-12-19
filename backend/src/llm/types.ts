@@ -15,6 +15,8 @@ export interface LlmUsage {
   promptTokens?: number;
   completionTokens?: number;
   totalTokens?: number;
+  /** Present only when the provider response includes an explicit cost field. */
+  cost?: number;
 }
 
 export interface LlmCompletionResponse {
