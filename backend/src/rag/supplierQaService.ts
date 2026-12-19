@@ -60,6 +60,7 @@ export interface SupplierQaDependencies {
   retrievalService?: SemanticRetrievalService;
   llmService?: LlmService | null;
   promptRegistry?: PromptRegistry;
+  topK?: number;
 }
 
 interface LlmQaOutput {
@@ -147,7 +148,7 @@ export async function answerSupplierQuestion(
         workspaceId,
         supplierId: input.supplierId,
         question: input.question,
-        topK: 5,
+        topK: deps.topK ?? 5,
       },
     );
     for (const hit of ragResult.chunks) {

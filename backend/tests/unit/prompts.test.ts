@@ -67,7 +67,12 @@ describe('Centralized versioned prompt management system', () => {
     const v2Stored = registry.getVersion(v2.promptId, '2.0.0');
     expect(v1Stored?.active).toBe(false);
     expect(v2Stored?.active).toBe(true);
-    expect(registry.listVersions(v2.promptId)).toHaveLength(2);
+    expect(registry.listVersions(v2.promptId).map((entry) => entry.definition.version).sort()).toEqual([
+      '1.0.0',
+      '1.1.0',
+      '1.2.0',
+      '2.0.0',
+    ]);
 
     // Deactivating the active version leaves no active prompt for that operation
     registry.deactivate(v2.promptId, '2.0.0');
