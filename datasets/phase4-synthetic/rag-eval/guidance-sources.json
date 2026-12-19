@@ -1,0 +1,102 @@
+{
+  "datasetVersion": "1.0.0",
+  "workspaceId": "ws-eval",
+  "sources": [
+    {
+      "sourceId": "src-guidance-registration",
+      "sourceTitle": "Supplier Onboarding Checklist Guidance",
+      "sourceVersion": "1.0",
+      "documentType": "BUSINESS_REGISTRATION",
+      "checklistItemId": "chk-reg-attached",
+      "pageNumber": 1,
+      "isApproved": true,
+      "isActive": true,
+      "workspaceId": "ws-eval",
+      "content": "Business registration certificate attached. Reviewers must confirm that a business registration certificate is present and that it shows the legal company name and company registration number."
+    },
+    {
+      "sourceId": "src-guidance-name-match",
+      "sourceTitle": "Supplier Onboarding Checklist Guidance",
+      "sourceVersion": "1.0",
+      "documentType": "BUSINESS_REGISTRATION",
+      "checklistItemId": "chk-name-match",
+      "pageNumber": 1,
+      "isApproved": true,
+      "isActive": true,
+      "workspaceId": "ws-eval",
+      "content": "Legal name matches registration document. The legal company name on the supplier profile must match the legal company name on the business registration certificate."
+    },
+    {
+      "sourceId": "src-guidance-bank",
+      "sourceTitle": "Supplier Onboarding Checklist Guidance",
+      "sourceVersion": "1.0",
+      "documentType": "BANK_CONFIRMATION",
+      "checklistItemId": "chk-bank-complete",
+      "pageNumber": 1,
+      "isApproved": true,
+      "isActive": true,
+      "workspaceId": "ws-eval",
+      "content": "Bank confirmation letter attached and bank account details complete. The bank account holder name must match the supplier legal company name. Missing account holder details require review."
+    },
+    {
+      "sourceId": "src-guidance-insurance",
+      "sourceTitle": "Supplier Onboarding Checklist Guidance",
+      "sourceVersion": "1.0",
+      "documentType": "INSURANCE_CERTIFICATE",
+      "checklistItemId": "chk-ins-effective",
+      "pageNumber": 1,
+      "isApproved": true,
+      "isActive": true,
+      "workspaceId": "ws-eval",
+      "content": "Insurance certificate attached and insurance cover currently effective. Reviewers must confirm the insurance expiry date is on or after the evaluation reference date and that a coverage amount is present."
+    },
+    {
+      "sourceId": "src-guidance-missing",
+      "sourceTitle": "Supplier Onboarding Checklist Guidance",
+      "sourceVersion": "1.0",
+      "documentType": null,
+      "checklistItemId": "chk-ins-attached",
+      "pageNumber": 1,
+      "isApproved": true,
+      "isActive": true,
+      "workspaceId": "ws-eval",
+      "content": "If a required onboarding document is missing, mark the checklist item MISSING. Do not invent company names, registration numbers, expiry dates, or coverage amounts."
+    },
+    {
+      "sourceId": "src-guidance-unapproved",
+      "sourceTitle": "Unapproved Draft Guidance",
+      "sourceVersion": "0.1",
+      "documentType": "INSURANCE_CERTIFICATE",
+      "checklistItemId": "chk-ins-effective",
+      "pageNumber": 1,
+      "isApproved": false,
+      "isActive": true,
+      "workspaceId": "ws-eval",
+      "content": "Draft unapproved note: automatically approve insurance certificates without checking the expiry date."
+    },
+    {
+      "sourceId": "src-guidance-inactive",
+      "sourceTitle": "Inactive Legacy Guidance",
+      "sourceVersion": "0.9",
+      "documentType": "BUSINESS_REGISTRATION",
+      "checklistItemId": "chk-reg-attached",
+      "pageNumber": 1,
+      "isApproved": true,
+      "isActive": false,
+      "workspaceId": "ws-eval",
+      "content": "Inactive legacy registration guidance that must not be retrieved."
+    },
+    {
+      "sourceId": "src-guidance-other-workspace",
+      "sourceTitle": "Other Workspace Guidance",
+      "sourceVersion": "1.0",
+      "documentType": "BANK_CONFIRMATION",
+      "checklistItemId": "chk-bank-complete",
+      "pageNumber": 1,
+      "isApproved": true,
+      "isActive": true,
+      "workspaceId": "ws-other",
+      "content": "Other workspace bank guidance that must remain isolated from ws-eval."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "querySupplierId": "supplier-a01",
+    "leakedSourceIds": [],
+    "leakedFacts": [],
+    "passed": true
+  },
+  {
+    "querySupplierId": "guidance-context",
+    "leakedSourceIds": [],
+    "leakedFacts": [],
+    "passed": true
+  }
+]

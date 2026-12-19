@@ -18,6 +18,8 @@
     "test:integration": "jest --runInBand --testPathIgnorePatterns=tests/unit",
     "test:watch": "jest --watch",
     "eval:us04": "tsx src/evaluation/us04/cli.ts",
+    "eval:us05": "tsx src/evaluation/us05/cli.ts",
+    "eval:rag": "tsx src/evaluation/rag/cli.ts",
     "test:db:migrate": "DATABASE_URL=${TEST_DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:5434/docverify_ai_test?schema=public} prisma migrate deploy",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
