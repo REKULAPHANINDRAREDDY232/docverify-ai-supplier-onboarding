@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { identifyDocumentType } from '../../extraction/classifier';
 import { parseDocumentBuffer } from '../../extraction/documentParser';
-import { chunkPages } from '../../rag/chunker';
+import { chunkPages, type ChunkOptions } from '../../rag/chunker';
 import type { EmbeddingProvider } from '../../rag/embeddingProvider';
 import type { KnowledgeChunkPayload, VectorStore } from '../../rag/vectorStore';
 import type { SupplierContextChunk } from '../../rag/supplierQaService';
@@ -52,6 +52,8 @@ export async function indexScenarioPacket(input: {
   ocrEnabled: boolean;
   embeddingProvider: EmbeddingProvider;
   vectorStore: VectorStore;
+  chunkOptions?: ChunkOptions;
+  parsedPagesByDocumentId?: Map<string, Array<{ pageNumber: number; normalizedText: string }>>;
 }): Promise<IndexedPacket> {
   const index = JSON.parse(
     await fs.readFile(path.join(input.generatedRoot, 'index.json'), 'utf8'),
@@ -79,13 +81,21 @@ export async function indexScenarioPacket(input: {
   const points: Array<{ id: string; content: string; payload: KnowledgeChunkPayload }> = [];
 
   for (const document of groundTruth.documents) {
-    const buffer = await fs.readFile(path.join(input.generatedRoot, document.relativeInputPath));
-    const parsed = await parseDocumentBuffer(buffer, document.mimeType, {
-      ocrEnabled: input.ocrEnabled,
-    });
+    const cachedPages = input.parsedPagesByDocumentId?.get(document.documentId);
+    const parsed = cachedPages
+      ? {
+          pages: cachedPages,
+          normalizedText: cachedPages.map((page) => page.normalizedText).join('\n'),
+        }
+      : await parseDocumentBuffer(
+          await fs.readFile(path.join(input.generatedRoot, document.relativeInputPath)),
+          document.mimeType,
+          { ocrEnabled: input.ocrEnabled },
+        );
     identifyDocumentType(parsed.normalizedText);
     const pageChunks = chunkPages(
       parsed.pages.map((page) => ({ pageNumber: page.pageNumber, text: page.normalizedText })),
+      input.chunkOptions,
     );
     const fullText = parsed.pages.map((page) => page.normalizedText).join('\n');
     documentTextById.set(document.documentId, fullText);

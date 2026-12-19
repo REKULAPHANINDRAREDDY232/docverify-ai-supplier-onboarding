@@ -46,6 +46,7 @@ export interface VerificationEngineDependencies {
   retrievalService?: SemanticRetrievalService;
   llmService?: LlmService | null;
   promptRegistry?: PromptRegistry;
+  checklistTopK?: number;
 }
 
 interface LlmChecklistOutput {
@@ -104,7 +105,7 @@ export async function buildSupplierVerificationReport(
         checklistItemId: item.id,
         checklistCriteria: `${item.title} ${item.criteria}`,
         documentType: item.documentTypeCode ?? undefined,
-        topK: 3,
+        topK: deps.checklistTopK ?? 3,
       });
       guidanceByItem.set(
         item.id,
