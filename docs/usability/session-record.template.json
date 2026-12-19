@@ -1,0 +1,26 @@
+{
+  "sessionId": "S01",
+  "participantId": "P01",
+  "persona": "leena",
+  "consent": {
+    "given": false,
+    "recordedAt": "",
+    "facilitatorId": ""
+  },
+  "independentParticipant": true,
+  "developerSelfTest": false,
+  "environment": {
+    "uiUrl": "http://localhost:3000",
+    "llmProvider": "disabled",
+    "datasetVersion": "1.0.0"
+  },
+  "tasks": [],
+  "questionnaire": {},
+  "qualitative": {
+    "difficulties": [],
+    "confusingTerms": [],
+    "confusingUiElements": [],
+    "suggestions": [],
+    "comments": []
+  }
+}

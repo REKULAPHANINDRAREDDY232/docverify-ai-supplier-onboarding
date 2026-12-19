@@ -24,6 +24,7 @@
     "eval:rag": "tsx src/evaluation/rag/cli.ts",
     "eval:performance": "tsx src/evaluation/performance/cli.ts",
     "eval:prompt-optimization": "tsx src/evaluation/prompt-optimization/cli.ts",
+    "eval:usability": "tsx src/evaluation/usability/cli.ts",
     "test:db:migrate": "tsx tests/migrateTestDb.ts",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
