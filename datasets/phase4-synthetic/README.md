@@ -161,6 +161,22 @@ cd backend
 npm run test:unit -- --testPathPatterns=us04EvaluationMetrics
 ```
 
+## US-05 evaluation
+
+Run the supplier verification evaluation from the backend:
+
+```bash
+cd backend
+npm run eval:us05
+```
+
+The runner extracts each synthetic packet, executes the live verification engine, and compares deterministic findings and checklist results with `expectedVerificationResults` and `expectedChecklistReferences`. Results are written under `evaluation-results/us05/`. LLM-assisted checklist interpretation is evaluated only when `--llm` is passed and an LLM provider is configured. Simulated alterations remain test scenarios and are not treated as proof of general fraud detection.
+
+```bash
+cd backend
+npm run test:unit -- --testPathPatterns=us05EvaluationMetrics
+```
+
 ## How to use the dataset
 
 1. Create or select a fictional supplier matching `fictionalSupplierProfile`.
