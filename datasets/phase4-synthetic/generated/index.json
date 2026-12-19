@@ -1,0 +1,165 @@
+{
+  "datasetVersion": "1.0.0",
+  "seed": 20261219,
+  "referenceDate": "2026-12-19",
+  "fictionalOnly": true,
+  "categories": {
+    "A-valid": [
+      "SCN-A01"
+    ],
+    "B-invalid": [
+      "SCN-B01",
+      "SCN-B02",
+      "SCN-B03",
+      "SCN-B04"
+    ],
+    "C-expired": [
+      "SCN-C01",
+      "SCN-C02",
+      "SCN-C03"
+    ],
+    "D-inconsistent": [
+      "SCN-D01",
+      "SCN-D02",
+      "SCN-D03",
+      "SCN-D04"
+    ],
+    "E-manipulated": [
+      "SCN-E01",
+      "SCN-E02",
+      "SCN-E03",
+      "SCN-E04"
+    ]
+  },
+  "scenarios": [
+    {
+      "scenarioId": "SCN-A01",
+      "category": "A-valid",
+      "title": "Valid complete supplier packet",
+      "inputDir": "inputs/A-valid/SCN-A01",
+      "groundTruthPath": "ground-truth/A-valid/SCN-A01.json",
+      "documentCount": 3
+    },
+    {
+      "scenarioId": "SCN-B01",
+      "category": "B-invalid",
+      "title": "Missing company name on registration certificate",
+      "inputDir": "inputs/B-invalid/SCN-B01",
+      "groundTruthPath": "ground-truth/B-invalid/SCN-B01.json",
+      "documentCount": 3
+    },
+    {
+      "scenarioId": "SCN-B02",
+      "category": "B-invalid",
+      "title": "Missing registration number",
+      "inputDir": "inputs/B-invalid/SCN-B02",
+      "groundTruthPath": "ground-truth/B-invalid/SCN-B02.json",
+      "documentCount": 3
+    },
+    {
+      "scenarioId": "SCN-B03",
+      "category": "B-invalid",
+      "title": "Invalid insurance date format",
+      "inputDir": "inputs/B-invalid/SCN-B03",
+      "groundTruthPath": "ground-truth/B-invalid/SCN-B03.json",
+      "documentCount": 3
+    },
+    {
+      "scenarioId": "SCN-B04",
+      "category": "B-invalid",
+      "title": "Missing required information and missing insurance certificate",
+      "inputDir": "inputs/B-invalid/SCN-B04",
+      "groundTruthPath": "ground-truth/B-invalid/SCN-B04.json",
+      "documentCount": 2
+    },
+    {
+      "scenarioId": "SCN-C01",
+      "category": "C-expired",
+      "title": "Expired insurance certificate",
+      "inputDir": "inputs/C-expired/SCN-C01",
+      "groundTruthPath": "ground-truth/C-expired/SCN-C01.json",
+      "documentCount": 3
+    },
+    {
+      "scenarioId": "SCN-C02",
+      "category": "C-expired",
+      "title": "Expired registration-related document",
+      "inputDir": "inputs/C-expired/SCN-C02",
+      "groundTruthPath": "ground-truth/C-expired/SCN-C02.json",
+      "documentCount": 3
+    },
+    {
+      "scenarioId": "SCN-C03",
+      "category": "C-expired",
+      "title": "Otherwise valid insurance certificate with expired validity date",
+      "inputDir": "inputs/C-expired/SCN-C03",
+      "groundTruthPath": "ground-truth/C-expired/SCN-C03.json",
+      "documentCount": 3
+    },
+    {
+      "scenarioId": "SCN-D01",
+      "category": "D-inconsistent",
+      "title": "Different company names across documents",
+      "inputDir": "inputs/D-inconsistent/SCN-D01",
+      "groundTruthPath": "ground-truth/D-inconsistent/SCN-D01.json",
+      "documentCount": 3
+    },
+    {
+      "scenarioId": "SCN-D02",
+      "category": "D-inconsistent",
+      "title": "Different registration numbers",
+      "inputDir": "inputs/D-inconsistent/SCN-D02",
+      "groundTruthPath": "ground-truth/D-inconsistent/SCN-D02.json",
+      "documentCount": 3
+    },
+    {
+      "scenarioId": "SCN-D03",
+      "category": "D-inconsistent",
+      "title": "Bank account holder name mismatch",
+      "inputDir": "inputs/D-inconsistent/SCN-D03",
+      "groundTruthPath": "ground-truth/D-inconsistent/SCN-D03.json",
+      "documentCount": 3
+    },
+    {
+      "scenarioId": "SCN-D04",
+      "category": "D-inconsistent",
+      "title": "Conflicting dates on insurance certificate",
+      "inputDir": "inputs/D-inconsistent/SCN-D04",
+      "groundTruthPath": "ground-truth/D-inconsistent/SCN-D04.json",
+      "documentCount": 3
+    },
+    {
+      "scenarioId": "SCN-E01",
+      "category": "E-manipulated",
+      "title": "Altered synthetic company name",
+      "inputDir": "inputs/E-manipulated/SCN-E01",
+      "groundTruthPath": "ground-truth/E-manipulated/SCN-E01.json",
+      "documentCount": 3
+    },
+    {
+      "scenarioId": "SCN-E02",
+      "category": "E-manipulated",
+      "title": "Changed synthetic date",
+      "inputDir": "inputs/E-manipulated/SCN-E02",
+      "groundTruthPath": "ground-truth/E-manipulated/SCN-E02.json",
+      "documentCount": 3
+    },
+    {
+      "scenarioId": "SCN-E03",
+      "category": "E-manipulated",
+      "title": "Modified synthetic registration number",
+      "inputDir": "inputs/E-manipulated/SCN-E03",
+      "groundTruthPath": "ground-truth/E-manipulated/SCN-E03.json",
+      "documentCount": 3
+    },
+    {
+      "scenarioId": "SCN-E04",
+      "category": "E-manipulated",
+      "title": "Conflicting synthetic text",
+      "inputDir": "inputs/E-manipulated/SCN-E04",
+      "groundTruthPath": "ground-truth/E-manipulated/SCN-E04.json",
+      "documentCount": 3
+    }
+  ],
+  "disclaimer": "All documents are fictional evaluation fixtures. Do not claim the system detects real-world forgery or proves authenticity."
+}
