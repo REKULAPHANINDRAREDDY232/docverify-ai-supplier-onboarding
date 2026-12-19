@@ -1,4 +1,4 @@
-import { DocumentStatus } from '@prisma/client';
+import { AiExecutionStatus, DocumentStatus } from '@prisma/client';
 import { createDefaultLlmService, type LlmService } from '../llm/llmClient';
 import { prisma } from '../lib/prisma';
 import {
@@ -7,6 +7,7 @@ import {
   type PromptRegistry,
 } from '../prompts';
 import { assertCanReview, getSupplierForAccess } from '../services/accessControl';
+import { recordAiExecution } from '../services/aiAuditService';
 import type { AuthUser } from '../types/auth';
 import {
   SemanticRetrievalService,
@@ -330,7 +331,8 @@ export async function answerSupplierQuestionFromDb(
     }
   }
 
-  return answerSupplierQuestion(
+  const startedAt = Date.now();
+  const result = await answerSupplierQuestion(
     actor,
     {
       supplierId,
@@ -340,4 +342,27 @@ export async function answerSupplierQuestionFromDb(
     },
     deps,
   );
+
+  await recordAiExecution({
+    supplierId,
+    actorId: actor.id,
+    operationType: 'supplier_document_qa',
+    modelProvider: result.modelInfo?.provider ?? 'deterministic',
+    modelName: result.modelInfo?.model ?? 'rule_based',
+    promptId: result.modelInfo?.promptId ?? null,
+    promptVersion: result.modelInfo?.promptVersion ?? null,
+    retrievedSources: result.citations.map((citation) => ({
+      sourceId: citation.documentId,
+      title: citation.source,
+      pageNumber: citation.page,
+    })),
+    status: result.insufficientEvidence
+      ? AiExecutionStatus.FALLBACK
+      : result.modelInfo
+        ? AiExecutionStatus.COMPLETED
+        : AiExecutionStatus.FALLBACK,
+    durationMs: Date.now() - startedAt,
+  });
+
+  return result;
 }
