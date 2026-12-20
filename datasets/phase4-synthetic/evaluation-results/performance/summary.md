@@ -4,7 +4,7 @@ Durations are live measurements from the synthetic dataset. Cost is recorded onl
 
 ## Run metadata
 
-- Generated at: 2026-12-19T16:58:05.698Z
+- Generated at: 2026-12-19T17:30:24.854Z
 - Dataset version: 1.0.0
 - Seed: 20261219
 - Documents: 47
@@ -23,16 +23,16 @@ Durations are live measurements from the synthetic dataset. Cost is recorded onl
 
 | Operation | Samples | Failures | Timeouts | Skipped | Average ms | Median ms | P95 ms | Local avg ms | External avg ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| PDF text extraction | 16 | 0 | 0 | 31 | 4.71 | 0.64 | n/a (n=16) | 4.71 | 0.00 |
-| OCR processing | 31 | 0 | 0 | 16 | 417.54 | 407.05 | 442.41 | 417.54 | 0.00 |
-| Document classification | 47 | 0 | 0 | 0 | 0.03 | 0.02 | 0.05 | 0.03 | 0.00 |
+| PDF text extraction | 16 | 0 | 0 | 31 | 5.93 | 0.63 | n/a (n=16) | 5.93 | 0.00 |
+| OCR processing | 31 | 0 | 0 | 16 | 418.72 | 408.34 | 445.40 | 418.72 | 0.00 |
+| Document classification | 47 | 0 | 0 | 0 | 0.03 | 0.02 | 0.06 | 0.03 | 0.00 |
 | Structured field extraction | 47 | 0 | 0 | 0 | 0.08 | 0.04 | 0.15 | 0.08 | 0.00 |
-| Embedding generation | 47 | 0 | 0 | 0 | 0.02 | 0.01 | 0.06 | 0.02 | 0.00 |
-| RAG retrieval | 14 | 0 | 0 | 0 | 0.03 | 0.02 | n/a (n=14) | 0.03 | 0.00 |
-| Verification processing | 16 | 0 | 0 | 0 | 0.17 | 0.10 | n/a (n=16) | 0.17 | 0.00 |
-| Q&A response | 14 | 0 | 0 | 0 | 0.07 | 0.05 | n/a (n=14) | 0.07 | 0.00 |
-| Total document processing | 47 | 0 | 0 | 0 | 277.23 | 398.00 | 442.16 | 277.23 | 0.00 |
-| Total supplier packet processing | 16 | 0 | 0 | 0 | 814.62 | 838.92 | n/a (n=16) | 814.62 | 0.00 |
+| Embedding generation | 47 | 0 | 0 | 0 | 0.03 | 0.02 | 0.06 | 0.03 | 0.00 |
+| RAG retrieval | 14 | 0 | 0 | 0 | 0.06 | 0.05 | n/a (n=14) | 0.06 | 0.00 |
+| Verification processing | 16 | 0 | 0 | 0 | 0.25 | 0.17 | n/a (n=16) | 0.25 | 0.00 |
+| Q&A response | 14 | 0 | 0 | 0 | 0.16 | 0.12 | n/a (n=14) | 0.16 | 0.00 |
+| Total document processing | 47 | 0 | 0 | 0 | 278.43 | 400.70 | 443.28 | 278.43 | 0.00 |
+| Total supplier packet processing | 16 | 0 | 0 | 0 | 818.22 | 842.64 | n/a (n=16) | 818.22 | 0.00 |
 
 ## Token usage and cost
 

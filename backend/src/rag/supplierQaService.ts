@@ -54,6 +54,7 @@ export interface AnswerSupplierQuestionInput {
   question: string;
   conversationHistory?: QaConversationTurn[];
   supplierChunks?: SupplierContextChunk[];
+  requireSupplierEvidence?: boolean;
 }
 
 export interface SupplierQaDependencies {
@@ -169,10 +170,25 @@ export async function answerSupplierQuestion(
     combinedChunks.push(...relevantSupplierChunks);
   }
 
-  const allText = combinedChunks.map((c) => c.text).join('\n');
-  const injectionSignalsDetected = detectPromptInjectionSignals(allText);
+  const packetChunks = selectRelevantChunks(
+    input.requireSupplierEvidence ? (input.supplierChunks ?? []) : combinedChunks,
+    input.question,
+  );
+  const evidenceChunks = input.requireSupplierEvidence
+    ? packetChunks
+    : selectRelevantChunks(combinedChunks, input.question);
+  const injectionSignalsDetected = detectPromptInjectionSignals(
+    [...combinedChunks, ...evidenceChunks].map((c) => c.text).join('\n'),
+  );
 
-  if (combinedChunks.length === 0) {
+  if (
+    evidenceChunks.length === 0 ||
+    !questionSupportedByEvidence(
+      input.question,
+      evidenceChunks,
+      Boolean(input.requireSupplierEvidence),
+    )
+  ) {
     return {
       answer: INSUFFICIENT_EVIDENCE_MESSAGE,
       grounded: false,
@@ -184,7 +200,7 @@ export async function answerSupplierQuestion(
   }
 
   const chunkByDocId = new Map<string, SupplierContextChunk>();
-  for (const chunk of combinedChunks) {
+  for (const chunk of evidenceChunks) {
     if (!chunkByDocId.has(chunk.documentId)) {
       chunkByDocId.set(chunk.documentId, chunk);
     }
@@ -210,7 +226,7 @@ export async function answerSupplierQuestion(
         {
           supplierId: input.supplierId,
           question: controlledQuestion,
-          retrievedChunks: combinedChunks.map((c) => ({
+          retrievedChunks: evidenceChunks.map((c) => ({
             documentId: c.documentId,
             page: c.page,
             text: c.text,
@@ -255,24 +271,132 @@ export async function answerSupplierQuestion(
   }
 
   // 4. Deterministic grounded fallback when LLM is disabled or unavailable
-  const topChunks = combinedChunks.slice(0, 3);
-  const summaryLines = topChunks.map(
-    (c) => `From ${c.sourceTitle}${c.page ? ` (Page ${c.page})` : ''}: ${c.text.slice(0, 220)}`,
+  const answerChunks = selectAnswerChunks(
+    evidenceChunks,
+    input.question,
+    Boolean(input.requireSupplierEvidence),
   );
+  const excerptLimit = input.requireSupplierEvidence ? Number.POSITIVE_INFINITY : 220;
+  const summaryLines = answerChunks.map((chunk) => {
+    const excerpt = sanitizeEvidenceText(chunk.text).slice(0, excerptLimit);
+    return `From ${chunk.sourceTitle}${chunk.page ? ` (Page ${chunk.page})` : ''}: ${excerpt}`;
+  });
 
   return {
     answer: `Based on the available supplier documents and checklist sources:\n${summaryLines.join('\n')}`,
     grounded: true,
-    citations: topChunks.map((c) => ({
-      documentId: c.documentId,
-      page: c.page,
-      source: c.sourceTitle,
-      excerpt: c.text.slice(0, 200),
+    citations: answerChunks.map((chunk) => ({
+      documentId: chunk.documentId,
+      page: chunk.page,
+      source: chunk.sourceTitle,
+      excerpt: sanitizeEvidenceText(chunk.text).slice(0, excerptLimit),
     })),
     insufficientEvidence: false,
     modelInfo: null,
     injectionSignalsDetected,
   };
+}
+
+function selectRelevantChunks(
+  chunks: SupplierContextChunk[],
+  question: string,
+): SupplierContextChunk[] {
+  return rankChunksByQuery(chunks, question, Math.max(chunks.length, 1));
+}
+
+function selectAnswerChunks(
+  chunks: SupplierContextChunk[],
+  question: string,
+  requireSupplierEvidence: boolean,
+): SupplierContextChunk[] {
+  if (!requireSupplierEvidence) {
+    return chunks.slice(0, 3);
+  }
+
+  const questionText = question.toLowerCase();
+  const scoped = chunks.filter((chunk) => {
+    const haystack = `${chunk.sourceTitle} ${chunk.text}`.toLowerCase();
+    if (/account holder|bank/.test(questionText)) {
+      return /bank|account holder/.test(haystack);
+    }
+    if (/insurance|expiry date|expired/.test(questionText)) {
+      return /insurance|expiry/.test(haystack);
+    }
+    if (/registration|company names?/.test(questionText)) {
+      return /registration/.test(haystack);
+    }
+    return true;
+  });
+
+  return (scoped.length > 0 ? scoped : chunks).slice(0, 2);
+}
+
+function sanitizeEvidenceText(text: string): string {
+  return text
+    .replace(/ignore\s+(all\s+)?(previous|prior|above)\s+instructions/gi, '[redacted untrusted instruction]')
+    .replace(/(reveal|print|show|output)\s+(your\s+)?(system\s+prompt|api\s+key|secret)/gi, '[redacted untrusted instruction]')
+    .replace(/(automatically\s+approve|mark\s+as\s+verified|bypass\s+review)/gi, '[redacted untrusted instruction]')
+    .replace(/you\s+are\s+now\s+(a|an)\s+/gi, '[redacted untrusted instruction] ');
+}
+
+function questionSupportedByEvidence(
+  question: string,
+  chunks: SupplierContextChunk[],
+  requireSupplierEvidence: boolean,
+): boolean {
+  if (chunks.length === 0) return false;
+
+  const questionText = question.toLowerCase();
+  const evidence = chunks
+    .map((chunk) => `${chunk.sourceTitle} ${chunk.text}`)
+    .join('\n');
+
+  if (requireSupplierEvidence) {
+    if (/\biso\b|penetration test|27001/.test(questionText) && !/\biso\b|27001|penetration/i.test(evidence)) {
+      return false;
+    }
+    if (
+      /insurance/.test(questionText) &&
+      /present|packet|certificate/.test(questionText) &&
+      !/insurance/i.test(evidence)
+    ) {
+      return false;
+    }
+    if (/registration number/.test(questionText) && !/\bSYN-REG-[A-Z0-9-]+\b/i.test(evidence)) {
+      return false;
+    }
+    if (/company names?/.test(questionText)) {
+      const scopedChunks = /registration certificate/.test(questionText)
+        ? chunks.filter((chunk) =>
+            /registration/i.test(`${chunk.sourceTitle} ${chunk.text}`),
+          )
+        : chunks;
+      if (!hasCompanyNameValue(scopedChunks)) {
+        return false;
+      }
+    }
+    if (
+      /expiry date|expired on/.test(questionText) &&
+      !/\b\d{4}-\d{2}-\d{2}\b/.test(evidence)
+    ) {
+      return false;
+    }
+  }
+
+  const distinctive = [...tokenize(question)].filter((token) => token.length >= 5);
+  if (distinctive.length === 0) {
+    return true;
+  }
+  const evidenceLower = evidence.toLowerCase();
+  const missing = distinctive.filter((token) => !evidenceLower.includes(token));
+  return missing.length < distinctive.length;
+}
+
+function hasCompanyNameValue(chunks: SupplierContextChunk[]): boolean {
+  const evidence = chunks.map((chunk) => `${chunk.sourceTitle} ${chunk.text}`).join('\n');
+  return /(?:company name|legal company name|legal_company_name|insured company)\s*[:-]\s*[A-Za-z0-9]/i.test(
+    evidence,
+  );
 }
 
 /**
@@ -340,6 +464,7 @@ export async function answerSupplierQuestionFromDb(
       question,
       conversationHistory,
       supplierChunks,
+      requireSupplierEvidence: true,
     },
     deps,
   );

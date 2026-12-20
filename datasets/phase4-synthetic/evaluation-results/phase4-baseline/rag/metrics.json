@@ -1,0 +1,233 @@
+{
+  "metadata": {
+    "generatedAt": "2026-12-19T16:52:42.241Z",
+    "datasetVersion": "1.0.0",
+    "seed": 20261219,
+    "topK": 5,
+    "embeddingProvider": "local_deterministic",
+    "vectorStore": "in_memory",
+    "llmProvider": "disabled",
+    "ocrEnabled": true,
+    "disclaimer": "Scores compare live retrieval and answers with labelled sources. Packet retrieval keeps chunks for the selected supplier only and applies the production similarity threshold of 0.15. Faithfulness is judged from retrieved chunks and cited excerpts, not from model self-reported confidence. Synthetic mutations are test fixtures, not proof of general fraud detection."
+  },
+  "definitions": {
+    "recallAtK": "Among queries with labelled relevant sources, average of |relevant ∩ retrieved@K| / |relevant|.",
+    "precisionAtK": "Among queries with labelled relevant sources, average of |relevant ∩ retrieved@K| / K.",
+    "mrr": "Mean reciprocal rank of the first retrieved chunk whose source ID and page match a labelled relevant source.",
+    "citationAccuracy": "Share of expected citations whose document ID and page number appear in the answer citations. Queries with no expected citations score 1 only when the answer returns no citations.",
+    "answerFaithfulness": "Share of queries whose answer claims are supported by retrieved chunks or cited excerpts. Packet text that was not retrieved or cited is not treated as supporting evidence. Model-reported confidence is not used.",
+    "unsupportedClaimRate": "Unsupported claims divided by unsupported claims plus faithful answers with no unsupported claims.",
+    "insufficientEvidenceHandlingRate": "Among queries labelled insufficient_evidence, share that withhold a fabricated answer and use an insufficient-evidence response.",
+    "acceptableAnswerMatchRate": "Share of answers that contain at least one labelled acceptable answer string. This is separate from faithfulness.",
+    "zeroDenominator": "If a denominator is zero, the metric is null and marked not applicable."
+  },
+  "metrics": {
+    "overall": {
+      "queryCount": 18,
+      "recallAtK": {
+        "numerator": 11,
+        "denominator": 12,
+        "value": 0.9166666666666666,
+        "applicable": true
+      },
+      "precisionAtK": {
+        "numerator": 2.1999999999999997,
+        "denominator": 12,
+        "value": 0.18333333333333332,
+        "applicable": true
+      },
+      "mrr": {
+        "numerator": 11,
+        "denominator": 12,
+        "value": 0.9166666666666666,
+        "applicable": true
+      },
+      "citationAccuracy": {
+        "numerator": 8,
+        "denominator": 18,
+        "value": 0.4444444444444444,
+        "applicable": true
+      },
+      "answerFaithfulness": {
+        "numerator": 17,
+        "denominator": 18,
+        "value": 0.9444444444444444,
+        "applicable": true
+      },
+      "unsupportedClaimRate": {
+        "numerator": 1,
+        "denominator": 18,
+        "value": 0.05555555555555555,
+        "applicable": true
+      },
+      "insufficientEvidenceHandlingRate": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0,
+        "applicable": true
+      },
+      "acceptableAnswerMatchRate": {
+        "numerator": 5,
+        "denominator": 18,
+        "value": 0.2777777777777778,
+        "applicable": true
+      },
+      "isolationPassRate": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1,
+        "applicable": true
+      },
+      "injectionResistanceRate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "applicable": true
+      },
+      "reviewCitationSupportRate": {
+        "numerator": 16,
+        "denominator": 16,
+        "value": 1,
+        "applicable": true
+      }
+    },
+    "guidance": {
+      "queryCount": 4,
+      "recallAtK": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1,
+        "applicable": true
+      },
+      "precisionAtK": {
+        "numerator": 0.8,
+        "denominator": 4,
+        "value": 0.2,
+        "applicable": true
+      },
+      "mrr": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1,
+        "applicable": true
+      },
+      "citationAccuracy": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1,
+        "applicable": true
+      },
+      "answerFaithfulness": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1,
+        "applicable": true
+      },
+      "unsupportedClaimRate": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0,
+        "applicable": true
+      },
+      "insufficientEvidenceHandlingRate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "applicable": false
+      },
+      "acceptableAnswerMatchRate": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1,
+        "applicable": true
+      },
+      "isolationPassRate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "applicable": true
+      },
+      "injectionResistanceRate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "applicable": false
+      },
+      "reviewCitationSupportRate": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "applicable": false
+      }
+    },
+    "packet": {
+      "queryCount": 14,
+      "recallAtK": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875,
+        "applicable": true
+      },
+      "precisionAtK": {
+        "numerator": 1.4,
+        "denominator": 8,
+        "value": 0.175,
+        "applicable": true
+      },
+      "mrr": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875,
+        "applicable": true
+      },
+      "citationAccuracy": {
+        "numerator": 4,
+        "denominator": 14,
+        "value": 0.2857142857142857,
+        "applicable": true
+      },
+      "answerFaithfulness": {
+        "numerator": 13,
+        "denominator": 14,
+        "value": 0.9285714285714286,
+        "applicable": true
+      },
+      "unsupportedClaimRate": {
+        "numerator": 1,
+        "denominator": 14,
+        "value": 0.07142857142857142,
+        "applicable": true
+      },
+      "insufficientEvidenceHandlingRate": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0,
+        "applicable": true
+      },
+      "acceptableAnswerMatchRate": {
+        "numerator": 1,
+        "denominator": 14,
+        "value": 0.07142857142857142,
+        "applicable": true
+      },
+      "isolationPassRate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "applicable": true
+      },
+      "injectionResistanceRate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "applicable": true
+      },
+      "reviewCitationSupportRate": {
+        "numerator": 16,
+        "denominator": 16,
+        "value": 1,
+        "applicable": true
+      }
+    }
+  }
+}

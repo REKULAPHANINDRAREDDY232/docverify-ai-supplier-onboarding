@@ -21,6 +21,7 @@ DocVerify AI: Supplier Onboarding — Phase 2 technical documentation.
 | [`docker-setup.md`](./docker-setup.md) | Docker Compose guide |
 | [`testing.md`](./testing.md) | Test strategy and verified results |
 | [`usability/README.md`](./usability/README.md) | Usability protocol and findings report |
+| [`phase-4/evaluation-report.md`](./phase-4/evaluation-report.md) | Phase 4 evaluation and testing report |
 | [`sprint-documentation.md`](./sprint-documentation.md) | Sprint goal, backlog, review, retrospective |
 | [`ci.md`](./ci.md) | How to inspect GitHub Actions |
 

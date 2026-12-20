@@ -1,0 +1,10 @@
+metric,A,B,C
+"Extraction accuracy","100.00%","100.00%","100.00%"
+"Classification accuracy","100.00%","100.00%","100.00%"
+"Verification precision","29.09%","29.09%","29.09%"
+"Verification recall","100.00%","100.00%","100.00%"
+"Verification F1","45.07%","45.07%","45.07%"
+"Retrieval Recall@K","91.67%","91.67%","91.67%"
+"Faithfulness","94.44%","94.44%","94.44%"
+"Processing time","13191 ms","13180 ms","13069 ms"
+"Cost","unavailable","unavailable","unavailable"

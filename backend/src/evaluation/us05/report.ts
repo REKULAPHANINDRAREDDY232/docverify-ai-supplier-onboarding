@@ -164,7 +164,7 @@ export function formatUs05Summary(result: Us05EvaluationResult): string {
     '- Expired dates are scored as deterministic validation results from `rule.document_validity_dates`.',
     '- Company-name mismatches are scored against the labelled expected status, including FAIL and NEEDS_REVIEW.',
     '- Simulated alterations in category E are evaluation fixtures. They are not evidence of general fraud detection.',
-    '- Checklist matching uses the live engine output. With the LLM disabled, uploaded checklist items remain NEEDS_REVIEW pending human confirmation.',
+    '- Checklist matching uses the live engine output. With the LLM disabled, checklist items are scored from deterministic extracted evidence and still require a human reviewer decision.',
     '',
   ];
 
