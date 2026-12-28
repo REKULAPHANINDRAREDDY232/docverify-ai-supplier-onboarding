@@ -1,0 +1,409 @@
+{
+  "metadata": {
+    "story": "US-04",
+    "generatedAt": "2026-12-19T16:39:34.374Z",
+    "datasetRoot": "/Users/challachinnaobulesh/Desktop/docverify-ai-supplier-onboarding/datasets/phase4-synthetic/generated",
+    "datasetVersion": "1.0.0",
+    "seed": 20261219,
+    "referenceDate": "2026-12-19",
+    "pipeline": {
+      "parser": "parseDocumentBuffer",
+      "classifier": "identifyDocumentType",
+      "extractor": "extractFieldsFromPages",
+      "llmProvider": "disabled",
+      "ocrEnabled": true,
+      "ocrProvider": "tesseract.js"
+    },
+    "documentCount": 47,
+    "fieldEvaluationCount": 329,
+    "hashVerification": "passed",
+    "disclaimer": "Results compare live system output with synthetic ground-truth labels. They are not hardcoded and do not claim document authenticity or fraud detection."
+  },
+  "definitions": {
+    "classificationAccuracy": "Share of documents whose predicted type equals the ground-truth classification. UNKNOWN or a different type is incorrect.",
+    "fieldExactMatchAccuracy": "Among fields labelled EXTRACTED in ground truth, share where the system also returned EXTRACTED and the values match after justified field-specific normalization. Missing predicted values are never counted as correct extractions.",
+    "fieldPrecision": "Among system EXTRACTED values, share that match a ground-truth EXTRACTED value after justified normalization. A mismatched extracted value is a false positive.",
+    "fieldRecall": "Among ground-truth EXTRACTED fields, share recovered as an EXTRACTED value that matches after justified normalization.",
+    "overallExtractionAccuracy": "Share of all evaluated fields whose status and value/candidate handling fully match ground truth. Correct missing-field detections count here as field handling, not as successful value extractions.",
+    "missingFieldDetectionRate": "Among fields labelled MISSING in ground truth, share predicted MISSING. Extracting a value for a missing field is a miss and is not a correct extraction.",
+    "uncertaintyIdentificationRate": "Among fields labelled UNREADABLE or AMBIGUOUS in ground truth, share predicted as UNREADABLE or AMBIGUOUS.",
+    "uncertaintyExactStatusRate": "Among fields labelled UNREADABLE or AMBIGUOUS in ground truth, share predicted with the same uncertainty status.",
+    "partialExtraction": "Partial matches include substring-only value overlap, collapsing an ambiguous gold field to one gold candidate, or flagging the wrong uncertainty status."
+  },
+  "metrics": {
+    "classificationAccuracy": {
+      "numerator": 47,
+      "denominator": 47,
+      "value": 1,
+      "applicable": true
+    },
+    "classificationByDocumentType": [
+      {
+        "documentType": "BUSINESS_REGISTRATION",
+        "support": 16,
+        "correct": 16,
+        "accuracy": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1,
+          "applicable": true
+        }
+      },
+      {
+        "documentType": "BANK_CONFIRMATION",
+        "support": 16,
+        "correct": 16,
+        "accuracy": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1,
+          "applicable": true
+        }
+      },
+      {
+        "documentType": "INSURANCE_CERTIFICATE",
+        "support": 15,
+        "correct": 15,
+        "accuracy": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1,
+          "applicable": true
+        }
+      }
+    ],
+    "fieldExactMatchAccuracy": {
+      "numerator": 183,
+      "denominator": 183,
+      "value": 1,
+      "applicable": true
+    },
+    "fieldPrecision": {
+      "numerator": 183,
+      "denominator": 183,
+      "value": 1,
+      "applicable": true
+    },
+    "fieldRecall": {
+      "numerator": 183,
+      "denominator": 183,
+      "value": 1,
+      "applicable": true
+    },
+    "overallExtractionAccuracy": {
+      "numerator": 329,
+      "denominator": 329,
+      "value": 1,
+      "applicable": true
+    },
+    "missingFieldDetectionRate": {
+      "numerator": 145,
+      "denominator": 145,
+      "value": 1,
+      "applicable": true
+    },
+    "uncertaintyIdentificationRate": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1,
+      "applicable": true
+    },
+    "uncertaintyExactStatusRate": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1,
+      "applicable": true
+    },
+    "fieldBreakdown": [
+      {
+        "fieldKey": "LEGAL_COMPANY_NAME",
+        "supportExtracted": 44,
+        "supportMissing": 2,
+        "supportUnreadable": 0,
+        "supportAmbiguous": 1,
+        "exactMatch": {
+          "numerator": 44,
+          "denominator": 44,
+          "value": 1,
+          "applicable": true
+        },
+        "precision": {
+          "numerator": 44,
+          "denominator": 44,
+          "value": 1,
+          "applicable": true
+        },
+        "recall": {
+          "numerator": 44,
+          "denominator": 44,
+          "value": 1,
+          "applicable": true
+        },
+        "missingFieldDetection": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1,
+          "applicable": true
+        },
+        "uncertaintyIdentification": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1,
+          "applicable": true
+        },
+        "correct": 47,
+        "partial": 0,
+        "incorrect": 0
+      },
+      {
+        "fieldKey": "TRADING_NAME",
+        "supportExtracted": 16,
+        "supportMissing": 31,
+        "supportUnreadable": 0,
+        "supportAmbiguous": 0,
+        "exactMatch": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1,
+          "applicable": true
+        },
+        "precision": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1,
+          "applicable": true
+        },
+        "recall": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1,
+          "applicable": true
+        },
+        "missingFieldDetection": {
+          "numerator": 31,
+          "denominator": 31,
+          "value": 1,
+          "applicable": true
+        },
+        "uncertaintyIdentification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "applicable": false
+        },
+        "correct": 47,
+        "partial": 0,
+        "incorrect": 0
+      },
+      {
+        "fieldKey": "REGISTRATION_NUMBER",
+        "supportExtracted": 15,
+        "supportMissing": 32,
+        "supportUnreadable": 0,
+        "supportAmbiguous": 0,
+        "exactMatch": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1,
+          "applicable": true
+        },
+        "precision": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1,
+          "applicable": true
+        },
+        "recall": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1,
+          "applicable": true
+        },
+        "missingFieldDetection": {
+          "numerator": 32,
+          "denominator": 32,
+          "value": 1,
+          "applicable": true
+        },
+        "uncertaintyIdentification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "applicable": false
+        },
+        "correct": 47,
+        "partial": 0,
+        "incorrect": 0
+      },
+      {
+        "fieldKey": "ISSUE_DATE",
+        "supportExtracted": 47,
+        "supportMissing": 0,
+        "supportUnreadable": 0,
+        "supportAmbiguous": 0,
+        "exactMatch": {
+          "numerator": 47,
+          "denominator": 47,
+          "value": 1,
+          "applicable": true
+        },
+        "precision": {
+          "numerator": 47,
+          "denominator": 47,
+          "value": 1,
+          "applicable": true
+        },
+        "recall": {
+          "numerator": 47,
+          "denominator": 47,
+          "value": 1,
+          "applicable": true
+        },
+        "missingFieldDetection": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "applicable": false
+        },
+        "uncertaintyIdentification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "applicable": false
+        },
+        "correct": 47,
+        "partial": 0,
+        "incorrect": 0
+      },
+      {
+        "fieldKey": "EXPIRY_DATE",
+        "supportExtracted": 31,
+        "supportMissing": 16,
+        "supportUnreadable": 0,
+        "supportAmbiguous": 0,
+        "exactMatch": {
+          "numerator": 31,
+          "denominator": 31,
+          "value": 1,
+          "applicable": true
+        },
+        "precision": {
+          "numerator": 31,
+          "denominator": 31,
+          "value": 1,
+          "applicable": true
+        },
+        "recall": {
+          "numerator": 31,
+          "denominator": 31,
+          "value": 1,
+          "applicable": true
+        },
+        "missingFieldDetection": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1,
+          "applicable": true
+        },
+        "uncertaintyIdentification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "applicable": false
+        },
+        "correct": 47,
+        "partial": 0,
+        "incorrect": 0
+      },
+      {
+        "fieldKey": "BANK_ACCOUNT_HOLDER",
+        "supportExtracted": 15,
+        "supportMissing": 32,
+        "supportUnreadable": 0,
+        "supportAmbiguous": 0,
+        "exactMatch": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1,
+          "applicable": true
+        },
+        "precision": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1,
+          "applicable": true
+        },
+        "recall": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1,
+          "applicable": true
+        },
+        "missingFieldDetection": {
+          "numerator": 32,
+          "denominator": 32,
+          "value": 1,
+          "applicable": true
+        },
+        "uncertaintyIdentification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "applicable": false
+        },
+        "correct": 47,
+        "partial": 0,
+        "incorrect": 0
+      },
+      {
+        "fieldKey": "INSURANCE_COVERAGE_AMOUNT",
+        "supportExtracted": 15,
+        "supportMissing": 32,
+        "supportUnreadable": 0,
+        "supportAmbiguous": 0,
+        "exactMatch": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1,
+          "applicable": true
+        },
+        "precision": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1,
+          "applicable": true
+        },
+        "recall": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1,
+          "applicable": true
+        },
+        "missingFieldDetection": {
+          "numerator": 32,
+          "denominator": 32,
+          "value": 1,
+          "applicable": true
+        },
+        "uncertaintyIdentification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "applicable": false
+        },
+        "correct": 47,
+        "partial": 0,
+        "incorrect": 0
+      }
+    ],
+    "outcomeCounts": {
+      "correct": 329,
+      "partial": 0,
+      "incorrect": 0,
+      "total": 329
+    },
+    "incorrectExtractions": 0,
+    "partiallyCorrectExtractions": 0,
+    "missingValuesCountedAsCorrectExtractions": 0
+  }
+}

@@ -216,7 +216,7 @@ Insufficient-evidence questions must not receive invented facts.
 - Documents are clean synthetic layouts, not scans of real certificates.
 - OCR results for PNG/JPEG depend on image rendering and Tesseract quality.
 - The current deterministic date rule checks whether an expiry date is before the reference date. It does not independently fail a packet solely because the effective date is after the expiry date; `SCN-D04` still labels that conflict for evaluation.
-- Checklist gold statuses describe intended review outcomes. With the LLM disabled, the current engine may return `NEEDS_REVIEW` for uploaded checklist items.
+- Checklist gold statuses describe intended review outcomes. With the LLM disabled, checklist items are scored from deterministic extracted evidence and still require a human reviewer decision.
 - Category E mutations are visible text edits for extraction and consistency testing. They are not a forgery-detection benchmark.
 - The dataset does not include real registry, bank, or insurer integrations.
 - Font rendering can differ across machines if Arial/DejaVu is unavailable; hashes should be compared on the same generator environment used to create the baseline.

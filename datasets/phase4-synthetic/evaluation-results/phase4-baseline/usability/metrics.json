@@ -1,0 +1,207 @@
+{
+  "metadata": {
+    "generatedAt": "2026-12-19T17:18:15.689Z",
+    "protocolVersion": "1.0.0",
+    "testStatus": "not_conducted",
+    "independentSessions": 0,
+    "rejectedSessions": 0,
+    "disclaimer": "This report uses only consented independent session records. It does not fabricate interviews or feedback. Developer self-testing is excluded from results."
+  },
+  "completion": {
+    "overallRate": null,
+    "byPersona": {
+      "leena": null,
+      "markus": null,
+      "rina": null
+    },
+    "byTask": [
+      {
+        "taskId": "L1",
+        "title": "Identify received and missing documents",
+        "attempts": 0,
+        "completedUnassisted": 0,
+        "completionRate": null,
+        "assistedCount": 0,
+        "timeOnTaskSeconds": {
+          "samples": 0,
+          "mean": null,
+          "median": null
+        }
+      },
+      {
+        "taskId": "L2",
+        "title": "Decide whether an update is needed",
+        "attempts": 0,
+        "completedUnassisted": 0,
+        "completionRate": null,
+        "assistedCount": 0,
+        "timeOnTaskSeconds": {
+          "samples": 0,
+          "mean": null,
+          "median": null
+        }
+      },
+      {
+        "taskId": "L3",
+        "title": "Interpret a document request and status",
+        "attempts": 0,
+        "completedUnassisted": 0,
+        "completionRate": null,
+        "assistedCount": 0,
+        "timeOnTaskSeconds": {
+          "samples": 0,
+          "mean": null,
+          "median": null
+        }
+      },
+      {
+        "taskId": "M1",
+        "title": "Read extracted supplier details",
+        "attempts": 0,
+        "completedUnassisted": 0,
+        "completionRate": null,
+        "assistedCount": 0,
+        "timeOnTaskSeconds": {
+          "samples": 0,
+          "mean": null,
+          "median": null
+        }
+      },
+      {
+        "taskId": "M2",
+        "title": "Identify a mismatch",
+        "attempts": 0,
+        "completedUnassisted": 0,
+        "completionRate": null,
+        "assistedCount": 0,
+        "timeOnTaskSeconds": {
+          "samples": 0,
+          "mean": null,
+          "median": null
+        }
+      },
+      {
+        "taskId": "M3",
+        "title": "Identify an expired document",
+        "attempts": 0,
+        "completedUnassisted": 0,
+        "completionRate": null,
+        "assistedCount": 0,
+        "timeOnTaskSeconds": {
+          "samples": 0,
+          "mean": null,
+          "median": null
+        }
+      },
+      {
+        "taskId": "M4",
+        "title": "Inspect source evidence",
+        "attempts": 0,
+        "completedUnassisted": 0,
+        "completionRate": null,
+        "assistedCount": 0,
+        "timeOnTaskSeconds": {
+          "samples": 0,
+          "mean": null,
+          "median": null
+        }
+      },
+      {
+        "taskId": "M5",
+        "title": "Interpret the advisory explanation",
+        "attempts": 0,
+        "completedUnassisted": 0,
+        "completionRate": null,
+        "assistedCount": 0,
+        "timeOnTaskSeconds": {
+          "samples": 0,
+          "mean": null,
+          "median": null
+        }
+      },
+      {
+        "taskId": "M6",
+        "title": "Ask a supplier-specific question",
+        "attempts": 0,
+        "completedUnassisted": 0,
+        "completionRate": null,
+        "assistedCount": 0,
+        "timeOnTaskSeconds": {
+          "samples": 0,
+          "mean": null,
+          "median": null
+        }
+      },
+      {
+        "taskId": "M7",
+        "title": "Retain control of the final decision",
+        "attempts": 0,
+        "completedUnassisted": 0,
+        "completionRate": null,
+        "assistedCount": 0,
+        "timeOnTaskSeconds": {
+          "samples": 0,
+          "mean": null,
+          "median": null
+        }
+      },
+      {
+        "taskId": "R1",
+        "title": "Maintain a checklist source",
+        "attempts": 0,
+        "completedUnassisted": 0,
+        "completionRate": null,
+        "assistedCount": 0,
+        "timeOnTaskSeconds": {
+          "samples": 0,
+          "mean": null,
+          "median": null
+        }
+      },
+      {
+        "taskId": "R2",
+        "title": "Identify source versions",
+        "attempts": 0,
+        "completedUnassisted": 0,
+        "completionRate": null,
+        "assistedCount": 0,
+        "timeOnTaskSeconds": {
+          "samples": 0,
+          "mean": null,
+          "median": null
+        }
+      },
+      {
+        "taskId": "R3",
+        "title": "Review AI history and traceability",
+        "attempts": 0,
+        "completedUnassisted": 0,
+        "completionRate": null,
+        "assistedCount": 0,
+        "timeOnTaskSeconds": {
+          "samples": 0,
+          "mean": null,
+          "median": null
+        }
+      }
+    ]
+  },
+  "timeOnTask": {
+    "overallMeanSeconds": null,
+    "samples": 0
+  },
+  "collectedFeedback": {
+    "difficulties": [],
+    "confusingTerms": [],
+    "confusingUiElements": [],
+    "suggestions": [],
+    "comments": []
+  },
+  "rejectedSessions": [],
+  "findings": [
+    "The usability test was not conducted. No independent consented participant sessions were available.",
+    "Proposed scenarios, the questionnaire, and completion criteria are protocol materials only.",
+    "No interviews, task scores, times, or participant quotes are reported.",
+    "Developer walkthroughs are not treated as user-testing findings."
+  ]
+}

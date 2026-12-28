@@ -6,7 +6,7 @@ Results compare live verification output with synthetic ground-truth labels. Sim
 
 ## Run metadata
 
-- Generated at: 2026-12-19T16:44:00.548Z
+- Generated at: 2026-12-19T17:31:20.610Z
 - Dataset version: 1.0.0
 - Dataset seed: 20261219
 - Reference date: 2026-12-19
@@ -24,14 +24,14 @@ Results compare live verification output with synthetic ground-truth labels. Sim
 
 - Support: 176
 - TP: 32
-- TN: 66
-- FP: 78
+- TN: 144
+- FP: 0
 - FN: 0
-- Precision: 29.09% (32/110)
+- Precision: 100.00% (32/32)
 - Recall: 100.00% (32/32)
-- F1-score: 45.07%
-- Accuracy: 55.68% (98/176)
-- Exact status accuracy: 51.70% (91/176)
+- F1-score: 100.00%
+- Accuracy: 100.00% (176/176)
+- Exact status accuracy: 100.00% (176/176)
 
 ## Deterministic validation
 
@@ -69,15 +69,15 @@ Results compare live verification output with synthetic ground-truth labels. Sim
 
 - Support: 16
 - TP: 15
-- TN: 0
-- FP: 1
+- TN: 1
+- FP: 0
 - FN: 0
-- Precision: 93.75% (15/16)
+- Precision: 100.00% (15/15)
 - Recall: 100.00% (15/15)
-- F1-score: 96.77%
-- Accuracy: 93.75% (15/16)
-- Exact status accuracy: 0.00% (0/16)
-- Packets with every labelled item matching ground truth: 0/16
+- F1-score: 100.00%
+- Accuracy: 100.00% (16/16)
+- Exact status accuracy: 100.00% (16/16)
+- Packets with every labelled item matching ground truth: 16/16
 - Packets remaining advisory with a required human decision: 16/16
 
 ## Metrics by verification category
@@ -89,9 +89,9 @@ Results compare live verification output with synthetic ground-truth labels. Sim
 | registration_number_consistency | 16 | 3 | 13 | 0 | 0 | 100.00% (3/3) | 100.00% (3/3) | 100.00% | 100.00% (16/16) | 100.00% (16/16) |
 | insurance_expiry_validation | 16 | 6 | 10 | 0 | 0 | 100.00% (6/6) | 100.00% (6/6) | 100.00% | 100.00% (16/16) | 100.00% (16/16) |
 | document_type_mismatch | 16 | 0 | 16 | 0 | 0 | n/a (0/0) | n/a (0/0) | n/a | 100.00% (16/16) | 100.00% (16/16) |
-| checklist_requirement_matching | 96 | 18 | 0 | 78 | 0 | 18.75% (18/96) | 100.00% (18/18) | 31.58% | 18.75% (18/96) | 11.46% (11/96) |
+| checklist_requirement_matching | 96 | 18 | 78 | 0 | 0 | 100.00% (18/18) | 100.00% (18/18) | 100.00% | 100.00% (96/96) | 100.00% (96/96) |
 | missing_and_ambiguous_evidence | 15 | 15 | 0 | 0 | 0 | 100.00% (15/15) | 100.00% (15/15) | 100.00% | 100.00% (15/15) | 100.00% (15/15) |
-| complete_packet | 16 | 15 | 0 | 1 | 0 | 93.75% (15/16) | 100.00% (15/15) | 96.77% | 93.75% (15/16) | 0.00% (0/16) |
+| complete_packet | 16 | 15 | 1 | 0 | 0 | 100.00% (15/15) | 100.00% (15/15) | 100.00% | 100.00% (16/16) | 100.00% (16/16) |
 
 ## Confusion matrices
 
@@ -101,8 +101,8 @@ Rows are ground-truth statuses. Columns are predicted statuses.
 
 | Gold \\ Pred | PASS | FAIL | NEEDS_REVIEW | MISSING | NOT_APPLICABLE |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| PASS | 66 | 0 | 78 | 0 | 0 |
-| FAIL | 0 | 10 | 7 | 0 | 0 |
+| PASS | 144 | 0 | 0 | 0 | 0 |
+| FAIL | 0 | 17 | 0 | 0 | 0 |
 | NEEDS_REVIEW | 0 | 0 | 11 | 0 | 0 |
 | MISSING | 0 | 0 | 0 | 4 | 0 |
 | NOT_APPLICABLE | 0 | 0 | 0 | 0 | 0 |
@@ -121,106 +121,19 @@ Rows are ground-truth statuses. Columns are predicted statuses.
 
 | Gold \\ Pred | PASS | FAIL | NEEDS_REVIEW | MISSING | NOT_APPLICABLE |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| PASS | 0 | 0 | 1 | 0 | 0 |
+| PASS | 1 | 0 | 0 | 0 | 0 |
 | FAIL | 0 | 10 | 0 | 0 | 0 |
 | NEEDS_REVIEW | 0 | 0 | 3 | 0 | 0 |
 | MISSING | 0 | 0 | 0 | 2 | 0 |
 | NOT_APPLICABLE | 0 | 0 | 0 | 0 | 0 |
 
-## False-positive flags (78)
+## False-positive flags (0)
 
-| Scenario | Item | Category | Expected | Predicted | Track |
-| --- | --- | --- | --- | --- | --- |
-| SCN-A01 | chk-reg-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-A01 | chk-name-match | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-A01 | chk-bank-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-A01 | chk-bank-complete | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-A01 | chk-ins-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-A01 | chk-ins-effective | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B01 | chk-reg-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B01 | chk-bank-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B01 | chk-bank-complete | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B01 | chk-ins-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B01 | chk-ins-effective | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B02 | chk-name-match | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B02 | chk-bank-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B02 | chk-bank-complete | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B02 | chk-ins-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B02 | chk-ins-effective | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B03 | chk-reg-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B03 | chk-name-match | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B03 | chk-bank-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B03 | chk-bank-complete | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B03 | chk-ins-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B04 | chk-reg-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B04 | chk-name-match | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-B04 | chk-bank-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-C01 | chk-reg-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-C01 | chk-name-match | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-C01 | chk-bank-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-C01 | chk-bank-complete | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-C01 | chk-ins-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-C02 | chk-name-match | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-C02 | chk-bank-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-C02 | chk-bank-complete | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-C02 | chk-ins-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-C02 | chk-ins-effective | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-C03 | chk-reg-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-C03 | chk-name-match | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-C03 | chk-bank-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-C03 | chk-bank-complete | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-C03 | chk-ins-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D01 | chk-reg-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D01 | chk-bank-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D01 | chk-ins-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D01 | chk-ins-effective | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D02 | chk-name-match | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D02 | chk-bank-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D02 | chk-bank-complete | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D02 | chk-ins-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D02 | chk-ins-effective | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D03 | chk-reg-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D03 | chk-name-match | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D03 | chk-bank-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D03 | chk-ins-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D03 | chk-ins-effective | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D04 | chk-reg-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D04 | chk-name-match | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D04 | chk-bank-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D04 | chk-bank-complete | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D04 | chk-ins-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E01 | chk-reg-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E01 | chk-bank-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E01 | chk-bank-complete | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E01 | chk-ins-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E01 | chk-ins-effective | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E02 | chk-reg-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E02 | chk-name-match | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E02 | chk-bank-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E02 | chk-bank-complete | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E02 | chk-ins-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E03 | chk-name-match | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E03 | chk-bank-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E03 | chk-bank-complete | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E03 | chk-ins-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E03 | chk-ins-effective | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E04 | chk-reg-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E04 | chk-bank-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E04 | chk-bank-complete | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E04 | chk-ins-attached | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E04 | chk-ins-effective | checklist_requirement_matching | PASS | NEEDS_REVIEW | DETERMINISTIC_RULE |
+None.
 
-## Missed inconsistencies (7)
+## Missed inconsistencies (0)
 
-| Scenario | Item | Category | Expected | Predicted | Track |
-| --- | --- | --- | --- | --- | --- |
-| SCN-C01 | chk-ins-effective | checklist_requirement_matching | FAIL | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-C03 | chk-ins-effective | checklist_requirement_matching | FAIL | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D01 | chk-name-match | checklist_requirement_matching | FAIL | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D03 | chk-bank-complete | checklist_requirement_matching | FAIL | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-D04 | chk-ins-effective | checklist_requirement_matching | FAIL | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E01 | chk-name-match | checklist_requirement_matching | FAIL | NEEDS_REVIEW | DETERMINISTIC_RULE |
-| SCN-E02 | chk-ins-effective | checklist_requirement_matching | FAIL | NEEDS_REVIEW | DETERMINISTIC_RULE |
+None.
 
 ## Missing and ambiguous evidence handling (15)
 
@@ -264,5 +177,5 @@ None.
 - Expired dates are scored as deterministic validation results from `rule.document_validity_dates`.
 - Company-name mismatches are scored against the labelled expected status, including FAIL and NEEDS_REVIEW.
 - Simulated alterations in category E are evaluation fixtures. They are not evidence of general fraud detection.
-- Checklist matching uses the live engine output. With the LLM disabled, uploaded checklist items remain NEEDS_REVIEW pending human confirmation.
+- Checklist matching uses the live engine output. With the LLM disabled, checklist items are scored from deterministic extracted evidence and still require a human reviewer decision.
 

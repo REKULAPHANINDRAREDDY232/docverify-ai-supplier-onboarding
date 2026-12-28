@@ -1,0 +1,17 @@
+scenarioId,scenarioCategory,title,expectedPacketStatus,predictedPacketStatus,exactPacketMatch,exactItemMatches,itemCount,binaryOutcome,advisoryOnly,humanDecisionRequired,aiInterpretationCount
+SCN-A01,A-valid,Valid complete supplier packet,PASS,NEEDS_REVIEW,false,5,11,FP,true,true,0
+SCN-B01,B-invalid,Missing company name on registration certificate,NEEDS_REVIEW,NEEDS_REVIEW,false,6,11,TP,true,true,0
+SCN-B02,B-invalid,Missing registration number,MISSING,MISSING,false,6,11,TP,true,true,0
+SCN-B03,B-invalid,Invalid insurance date format,NEEDS_REVIEW,NEEDS_REVIEW,false,6,11,TP,true,true,0
+SCN-B04,B-invalid,Missing required information and missing insurance certificate,MISSING,MISSING,false,8,11,TP,true,true,0
+SCN-C01,C-expired,Expired insurance certificate,FAIL,FAIL,false,5,11,TP,true,true,0
+SCN-C02,C-expired,Expired registration-related document,FAIL,FAIL,false,6,11,TP,true,true,0
+SCN-C03,C-expired,Otherwise valid insurance certificate with expired validity date,FAIL,FAIL,false,5,11,TP,true,true,0
+SCN-D01,D-inconsistent,Different company names across documents,FAIL,FAIL,false,6,11,TP,true,true,0
+SCN-D02,D-inconsistent,Different registration numbers,FAIL,FAIL,false,6,11,TP,true,true,0
+SCN-D03,D-inconsistent,Bank account holder name mismatch,FAIL,FAIL,false,5,11,TP,true,true,0
+SCN-D04,D-inconsistent,Conflicting dates on insurance certificate,FAIL,FAIL,false,5,11,TP,true,true,0
+SCN-E01,E-manipulated,Altered synthetic company name,FAIL,FAIL,false,5,11,TP,true,true,0
+SCN-E02,E-manipulated,Changed synthetic date,FAIL,FAIL,false,5,11,TP,true,true,0
+SCN-E03,E-manipulated,Modified synthetic registration number,FAIL,FAIL,false,6,11,TP,true,true,0
+SCN-E04,E-manipulated,Conflicting synthetic text,NEEDS_REVIEW,NEEDS_REVIEW,false,6,11,TP,true,true,0

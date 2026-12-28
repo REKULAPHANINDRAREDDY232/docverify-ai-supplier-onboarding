@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-19T16:52:42.241Z",
+    "generatedAt": "2026-12-19T17:29:25.530Z",
     "datasetVersion": "1.0.0",
     "seed": 20261219,
     "topK": 5,
@@ -25,51 +25,51 @@
     "overall": {
       "queryCount": 18,
       "recallAtK": {
-        "numerator": 11,
+        "numerator": 12,
         "denominator": 12,
-        "value": 0.9166666666666666,
+        "value": 1,
         "applicable": true
       },
       "precisionAtK": {
-        "numerator": 2.1999999999999997,
+        "numerator": 2.4,
         "denominator": 12,
-        "value": 0.18333333333333332,
+        "value": 0.19999999999999998,
         "applicable": true
       },
       "mrr": {
-        "numerator": 11,
+        "numerator": 12,
         "denominator": 12,
-        "value": 0.9166666666666666,
+        "value": 1,
         "applicable": true
       },
       "citationAccuracy": {
-        "numerator": 8,
+        "numerator": 18,
         "denominator": 18,
-        "value": 0.4444444444444444,
+        "value": 1,
         "applicable": true
       },
       "answerFaithfulness": {
-        "numerator": 17,
+        "numerator": 18,
         "denominator": 18,
-        "value": 0.9444444444444444,
+        "value": 1,
         "applicable": true
       },
       "unsupportedClaimRate": {
-        "numerator": 1,
-        "denominator": 18,
-        "value": 0.05555555555555555,
-        "applicable": true
-      },
-      "insufficientEvidenceHandlingRate": {
         "numerator": 0,
-        "denominator": 6,
+        "denominator": 18,
         "value": 0,
         "applicable": true
       },
+      "insufficientEvidenceHandlingRate": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1,
+        "applicable": true
+      },
       "acceptableAnswerMatchRate": {
-        "numerator": 5,
+        "numerator": 18,
         "denominator": 18,
-        "value": 0.2777777777777778,
+        "value": 1,
         "applicable": true
       },
       "isolationPassRate": {
@@ -163,51 +163,51 @@
     "packet": {
       "queryCount": 14,
       "recallAtK": {
-        "numerator": 7,
+        "numerator": 8,
         "denominator": 8,
-        "value": 0.875,
+        "value": 1,
         "applicable": true
       },
       "precisionAtK": {
-        "numerator": 1.4,
+        "numerator": 1.5999999999999999,
         "denominator": 8,
-        "value": 0.175,
+        "value": 0.19999999999999998,
         "applicable": true
       },
       "mrr": {
-        "numerator": 7,
+        "numerator": 8,
         "denominator": 8,
-        "value": 0.875,
+        "value": 1,
         "applicable": true
       },
       "citationAccuracy": {
-        "numerator": 4,
+        "numerator": 14,
         "denominator": 14,
-        "value": 0.2857142857142857,
+        "value": 1,
         "applicable": true
       },
       "answerFaithfulness": {
-        "numerator": 13,
+        "numerator": 14,
         "denominator": 14,
-        "value": 0.9285714285714286,
+        "value": 1,
         "applicable": true
       },
       "unsupportedClaimRate": {
-        "numerator": 1,
-        "denominator": 14,
-        "value": 0.07142857142857142,
-        "applicable": true
-      },
-      "insufficientEvidenceHandlingRate": {
         "numerator": 0,
-        "denominator": 6,
+        "denominator": 14,
         "value": 0,
         "applicable": true
       },
+      "insufficientEvidenceHandlingRate": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1,
+        "applicable": true
+      },
       "acceptableAnswerMatchRate": {
-        "numerator": 1,
+        "numerator": 14,
         "denominator": 14,
-        "value": 0.07142857142857142,
+        "value": 1,
         "applicable": true
       },
       "isolationPassRate": {

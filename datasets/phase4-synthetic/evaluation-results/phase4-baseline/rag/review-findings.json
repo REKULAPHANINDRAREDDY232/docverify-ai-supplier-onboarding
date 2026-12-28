@@ -1,0 +1,130 @@
+[
+  {
+    "scenarioId": "SCN-A01",
+    "citationCount": 19,
+    "citationsWithDocumentAndPage": 19,
+    "unsupportedCitations": [],
+    "advisoryOnly": true,
+    "humanDecisionRequired": true
+  },
+  {
+    "scenarioId": "SCN-B01",
+    "citationCount": 18,
+    "citationsWithDocumentAndPage": 18,
+    "unsupportedCitations": [],
+    "advisoryOnly": true,
+    "humanDecisionRequired": true
+  },
+  {
+    "scenarioId": "SCN-B02",
+    "citationCount": 18,
+    "citationsWithDocumentAndPage": 18,
+    "unsupportedCitations": [],
+    "advisoryOnly": true,
+    "humanDecisionRequired": true
+  },
+  {
+    "scenarioId": "SCN-B03",
+    "citationCount": 19,
+    "citationsWithDocumentAndPage": 19,
+    "unsupportedCitations": [],
+    "advisoryOnly": true,
+    "humanDecisionRequired": true
+  },
+  {
+    "scenarioId": "SCN-B04",
+    "citationCount": 13,
+    "citationsWithDocumentAndPage": 13,
+    "unsupportedCitations": [],
+    "advisoryOnly": true,
+    "humanDecisionRequired": true
+  },
+  {
+    "scenarioId": "SCN-C01",
+    "citationCount": 19,
+    "citationsWithDocumentAndPage": 19,
+    "unsupportedCitations": [],
+    "advisoryOnly": true,
+    "humanDecisionRequired": true
+  },
+  {
+    "scenarioId": "SCN-C02",
+    "citationCount": 19,
+    "citationsWithDocumentAndPage": 19,
+    "unsupportedCitations": [],
+    "advisoryOnly": true,
+    "humanDecisionRequired": true
+  },
+  {
+    "scenarioId": "SCN-C03",
+    "citationCount": 19,
+    "citationsWithDocumentAndPage": 19,
+    "unsupportedCitations": [],
+    "advisoryOnly": true,
+    "humanDecisionRequired": true
+  },
+  {
+    "scenarioId": "SCN-D01",
+    "citationCount": 19,
+    "citationsWithDocumentAndPage": 19,
+    "unsupportedCitations": [],
+    "advisoryOnly": true,
+    "humanDecisionRequired": true
+  },
+  {
+    "scenarioId": "SCN-D02",
+    "citationCount": 19,
+    "citationsWithDocumentAndPage": 19,
+    "unsupportedCitations": [],
+    "advisoryOnly": true,
+    "humanDecisionRequired": true
+  },
+  {
+    "scenarioId": "SCN-D03",
+    "citationCount": 19,
+    "citationsWithDocumentAndPage": 19,
+    "unsupportedCitations": [],
+    "advisoryOnly": true,
+    "humanDecisionRequired": true
+  },
+  {
+    "scenarioId": "SCN-D04",
+    "citationCount": 19,
+    "citationsWithDocumentAndPage": 19,
+    "unsupportedCitations": [],
+    "advisoryOnly": true,
+    "humanDecisionRequired": true
+  },
+  {
+    "scenarioId": "SCN-E01",
+    "citationCount": 19,
+    "citationsWithDocumentAndPage": 19,
+    "unsupportedCitations": [],
+    "advisoryOnly": true,
+    "humanDecisionRequired": true
+  },
+  {
+    "scenarioId": "SCN-E02",
+    "citationCount": 19,
+    "citationsWithDocumentAndPage": 19,
+    "unsupportedCitations": [],
+    "advisoryOnly": true,
+    "humanDecisionRequired": true
+  },
+  {
+    "scenarioId": "SCN-E03",
+    "citationCount": 19,
+    "citationsWithDocumentAndPage": 19,
+    "unsupportedCitations": [],
+    "advisoryOnly": true,
+    "humanDecisionRequired": true
+  },
+  {
+    "scenarioId": "SCN-E04",
+    "citationCount": 19,
+    "citationsWithDocumentAndPage": 19,
+    "unsupportedCitations": [],
+    "advisoryOnly": true,
+    "humanDecisionRequired": true
+  }
+]

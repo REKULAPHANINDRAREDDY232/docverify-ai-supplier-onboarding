@@ -10,6 +10,7 @@ import {
 import { SemanticRetrievalService } from '../rag/retrievalService';
 import { assertCanReview, getSupplierForAccess } from '../services/accessControl';
 import type { AuthUser } from '../types/auth';
+import { evaluateChecklistItemFallback } from './checklistFallback';
 import {
   runDeterministicVerification,
   type DeterministicDocumentInput,
@@ -194,22 +195,28 @@ export async function buildSupplierVerificationReport(
       };
     }
 
-    // Deterministic fallback when LLM is disabled or unavailable
+    // Deterministic fallback when LLM is disabled or unavailable.
+    // Confirm checklist criteria from extracted fields instead of marking every upload NEEDS_REVIEW.
     const matchingDocs = item.documentTypeCode
       ? input.activeDocuments.filter((d) => d.selectedDocumentTypeCode === item.documentTypeCode)
       : input.activeDocuments;
+    const fallback = evaluateChecklistItemFallback({
+      title: item.title,
+      criteria: item.criteria,
+      documentTypeCode: item.documentTypeCode,
+      profile: input.profile,
+      activeDocuments: input.activeDocuments,
+      findings: deterministicFindings,
+      referenceDate: input.referenceDate,
+    });
 
-    const status: VerificationStatus = matchingDocs.length > 0 ? 'NEEDS_REVIEW' : 'MISSING';
     return {
       checklistItemId: item.id,
       title: item.title,
       criteria: item.criteria,
-      status,
+      status: fallback.status,
       origin: 'DETERMINISTIC_RULE',
-      explanation:
-        matchingDocs.length > 0
-          ? 'Supporting document uploaded; awaiting human reviewer verification against checklist criteria.'
-          : 'No supporting document uploaded for this checklist item.',
+      explanation: fallback.explanation,
       guidanceSources,
       documentSources: matchingDocs.map((d) => ({
         sourceKind: 'SUPPLIER_DOCUMENT',

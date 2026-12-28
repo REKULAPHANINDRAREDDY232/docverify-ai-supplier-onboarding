@@ -1,0 +1,1026 @@
+{
+  "metadata": {
+    "story": "US-05",
+    "generatedAt": "2026-12-19T16:44:00.548Z",
+    "datasetRoot": "/Users/challachinnaobulesh/Desktop/docverify-ai-supplier-onboarding/datasets/phase4-synthetic/generated",
+    "datasetVersion": "1.0.0",
+    "seed": 20261219,
+    "referenceDate": "2026-12-19",
+    "pipeline": {
+      "extraction": "parseDocumentBuffer → identifyDocumentType → extractFieldsFromPages",
+      "verification": "buildSupplierVerificationReport",
+      "llmProvider": "disabled",
+      "llmAssistedEvaluated": false,
+      "ocrEnabled": true
+    },
+    "scenarioCount": 16,
+    "hashVerification": "passed",
+    "disclaimer": "Results compare live verification output with synthetic ground-truth labels. Simulated document alterations are test scenarios, not proof of general fraud-detection capability."
+  },
+  "definitions": {
+    "positiveClass": "A verification issue is a FAIL, MISSING, or NEEDS_REVIEW status. PASS and NOT_APPLICABLE are treated as no-issue outcomes.",
+    "precision": "TP / (TP + FP). A false positive is a predicted issue when ground truth is PASS or NOT_APPLICABLE.",
+    "recall": "TP / (TP + FN). A false negative is a ground-truth issue that was predicted as PASS or NOT_APPLICABLE.",
+    "f1": "2 × (Precision × Recall) / (Precision + Recall).",
+    "accuracy": "(TP + TN) / (TP + TN + FP + FN) for the binary issue decision.",
+    "exactStatusAccuracy": "Share of items whose predicted status exactly equals the ground-truth status, including NEEDS_REVIEW versus FAIL.",
+    "falsePositiveFlag": "Ground truth is PASS or NOT_APPLICABLE, but the system raised FAIL, MISSING, or NEEDS_REVIEW.",
+    "missedInconsistency": "Ground truth is FAIL, but the system did not return FAIL.",
+    "unsupportedConfirmed": "Ground truth is not PASS, but the system returned PASS, treating missing, failed, or ambiguous evidence as confirmed.",
+    "zeroDenominator": "If a denominator is zero, the metric value is null and marked not applicable rather than coerced to 0 or 1."
+  },
+  "metrics": {
+    "byCategory": {
+      "required_document_presence": {
+        "category": "required_document_presence",
+        "support": 16,
+        "exactStatusAccuracy": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1,
+          "applicable": true
+        },
+        "confusion": {
+          "tp": 1,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0
+        },
+        "precision": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1,
+          "applicable": true
+        },
+        "recall": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1,
+          "applicable": true
+        },
+        "f1": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1,
+          "applicable": true
+        },
+        "accuracy": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1,
+          "applicable": true
+        },
+        "statusConfusionMatrix": {
+          "labels": [
+            "PASS",
+            "FAIL",
+            "NEEDS_REVIEW",
+            "MISSING",
+            "NOT_APPLICABLE"
+          ],
+          "counts": {
+            "PASS": {
+              "PASS": 15,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "FAIL": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "NEEDS_REVIEW": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "MISSING": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 1,
+              "NOT_APPLICABLE": 0
+            },
+            "NOT_APPLICABLE": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            }
+          }
+        },
+        "falsePositiveFlags": 0,
+        "missedInconsistencies": 0,
+        "missedIssues": 0,
+        "unsupportedConfirmed": 0
+      },
+      "company_name_consistency": {
+        "category": "company_name_consistency",
+        "support": 16,
+        "exactStatusAccuracy": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1,
+          "applicable": true
+        },
+        "confusion": {
+          "tp": 4,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0
+        },
+        "precision": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1,
+          "applicable": true
+        },
+        "recall": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1,
+          "applicable": true
+        },
+        "f1": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1,
+          "applicable": true
+        },
+        "accuracy": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1,
+          "applicable": true
+        },
+        "statusConfusionMatrix": {
+          "labels": [
+            "PASS",
+            "FAIL",
+            "NEEDS_REVIEW",
+            "MISSING",
+            "NOT_APPLICABLE"
+          ],
+          "counts": {
+            "PASS": {
+              "PASS": 12,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "FAIL": {
+              "PASS": 0,
+              "FAIL": 3,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "NEEDS_REVIEW": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 1,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "MISSING": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "NOT_APPLICABLE": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            }
+          }
+        },
+        "falsePositiveFlags": 0,
+        "missedInconsistencies": 0,
+        "missedIssues": 0,
+        "unsupportedConfirmed": 0
+      },
+      "registration_number_consistency": {
+        "category": "registration_number_consistency",
+        "support": 16,
+        "exactStatusAccuracy": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1,
+          "applicable": true
+        },
+        "confusion": {
+          "tp": 3,
+          "tn": 13,
+          "fp": 0,
+          "fn": 0
+        },
+        "precision": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1,
+          "applicable": true
+        },
+        "recall": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1,
+          "applicable": true
+        },
+        "f1": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1,
+          "applicable": true
+        },
+        "accuracy": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1,
+          "applicable": true
+        },
+        "statusConfusionMatrix": {
+          "labels": [
+            "PASS",
+            "FAIL",
+            "NEEDS_REVIEW",
+            "MISSING",
+            "NOT_APPLICABLE"
+          ],
+          "counts": {
+            "PASS": {
+              "PASS": 13,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "FAIL": {
+              "PASS": 0,
+              "FAIL": 2,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "NEEDS_REVIEW": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "MISSING": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 1,
+              "NOT_APPLICABLE": 0
+            },
+            "NOT_APPLICABLE": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            }
+          }
+        },
+        "falsePositiveFlags": 0,
+        "missedInconsistencies": 0,
+        "missedIssues": 0,
+        "unsupportedConfirmed": 0
+      },
+      "insurance_expiry_validation": {
+        "category": "insurance_expiry_validation",
+        "support": 16,
+        "exactStatusAccuracy": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1,
+          "applicable": true
+        },
+        "confusion": {
+          "tp": 6,
+          "tn": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "precision": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1,
+          "applicable": true
+        },
+        "recall": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1,
+          "applicable": true
+        },
+        "f1": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1,
+          "applicable": true
+        },
+        "accuracy": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1,
+          "applicable": true
+        },
+        "statusConfusionMatrix": {
+          "labels": [
+            "PASS",
+            "FAIL",
+            "NEEDS_REVIEW",
+            "MISSING",
+            "NOT_APPLICABLE"
+          ],
+          "counts": {
+            "PASS": {
+              "PASS": 10,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "FAIL": {
+              "PASS": 0,
+              "FAIL": 5,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "NEEDS_REVIEW": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 1,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "MISSING": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "NOT_APPLICABLE": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            }
+          }
+        },
+        "falsePositiveFlags": 0,
+        "missedInconsistencies": 0,
+        "missedIssues": 0,
+        "unsupportedConfirmed": 0
+      },
+      "document_type_mismatch": {
+        "category": "document_type_mismatch",
+        "support": 16,
+        "exactStatusAccuracy": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1,
+          "applicable": true
+        },
+        "confusion": {
+          "tp": 0,
+          "tn": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "applicable": false
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "applicable": false
+        },
+        "f1": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "applicable": false
+        },
+        "accuracy": {
+          "numerator": 16,
+          "denominator": 16,
+          "value": 1,
+          "applicable": true
+        },
+        "statusConfusionMatrix": {
+          "labels": [
+            "PASS",
+            "FAIL",
+            "NEEDS_REVIEW",
+            "MISSING",
+            "NOT_APPLICABLE"
+          ],
+          "counts": {
+            "PASS": {
+              "PASS": 16,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "FAIL": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "NEEDS_REVIEW": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "MISSING": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "NOT_APPLICABLE": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            }
+          }
+        },
+        "falsePositiveFlags": 0,
+        "missedInconsistencies": 0,
+        "missedIssues": 0,
+        "unsupportedConfirmed": 0
+      },
+      "checklist_requirement_matching": {
+        "category": "checklist_requirement_matching",
+        "support": 96,
+        "exactStatusAccuracy": {
+          "numerator": 11,
+          "denominator": 96,
+          "value": 0.11458333333333333,
+          "applicable": true
+        },
+        "confusion": {
+          "tp": 18,
+          "tn": 0,
+          "fp": 78,
+          "fn": 0
+        },
+        "precision": {
+          "numerator": 18,
+          "denominator": 96,
+          "value": 0.1875,
+          "applicable": true
+        },
+        "recall": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1,
+          "applicable": true
+        },
+        "f1": {
+          "numerator": 0.375,
+          "denominator": 1.1875,
+          "value": 0.3157894736842105,
+          "applicable": true
+        },
+        "accuracy": {
+          "numerator": 18,
+          "denominator": 96,
+          "value": 0.1875,
+          "applicable": true
+        },
+        "statusConfusionMatrix": {
+          "labels": [
+            "PASS",
+            "FAIL",
+            "NEEDS_REVIEW",
+            "MISSING",
+            "NOT_APPLICABLE"
+          ],
+          "counts": {
+            "PASS": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 78,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "FAIL": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 7,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "NEEDS_REVIEW": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 9,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "MISSING": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 2,
+              "NOT_APPLICABLE": 0
+            },
+            "NOT_APPLICABLE": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            }
+          }
+        },
+        "falsePositiveFlags": 78,
+        "missedInconsistencies": 7,
+        "missedIssues": 0,
+        "unsupportedConfirmed": 0
+      },
+      "missing_and_ambiguous_evidence": {
+        "category": "missing_and_ambiguous_evidence",
+        "support": 15,
+        "exactStatusAccuracy": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1,
+          "applicable": true
+        },
+        "confusion": {
+          "tp": 15,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "precision": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1,
+          "applicable": true
+        },
+        "recall": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1,
+          "applicable": true
+        },
+        "f1": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1,
+          "applicable": true
+        },
+        "accuracy": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1,
+          "applicable": true
+        },
+        "statusConfusionMatrix": {
+          "labels": [
+            "PASS",
+            "FAIL",
+            "NEEDS_REVIEW",
+            "MISSING",
+            "NOT_APPLICABLE"
+          ],
+          "counts": {
+            "PASS": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "FAIL": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "NEEDS_REVIEW": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 11,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            },
+            "MISSING": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 4,
+              "NOT_APPLICABLE": 0
+            },
+            "NOT_APPLICABLE": {
+              "PASS": 0,
+              "FAIL": 0,
+              "NEEDS_REVIEW": 0,
+              "MISSING": 0,
+              "NOT_APPLICABLE": 0
+            }
+          }
+        },
+        "falsePositiveFlags": 0,
+        "missedInconsistencies": 0,
+        "missedIssues": 0,
+        "unsupportedConfirmed": 0
+      }
+    },
+    "deterministicFindings": {
+      "category": "deterministic_findings",
+      "support": 80,
+      "exactStatusAccuracy": {
+        "numerator": 80,
+        "denominator": 80,
+        "value": 1,
+        "applicable": true
+      },
+      "confusion": {
+        "tp": 14,
+        "tn": 66,
+        "fp": 0,
+        "fn": 0
+      },
+      "precision": {
+        "numerator": 14,
+        "denominator": 14,
+        "value": 1,
+        "applicable": true
+      },
+      "recall": {
+        "numerator": 14,
+        "denominator": 14,
+        "value": 1,
+        "applicable": true
+      },
+      "f1": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1,
+        "applicable": true
+      },
+      "accuracy": {
+        "numerator": 80,
+        "denominator": 80,
+        "value": 1,
+        "applicable": true
+      },
+      "statusConfusionMatrix": {
+        "labels": [
+          "PASS",
+          "FAIL",
+          "NEEDS_REVIEW",
+          "MISSING",
+          "NOT_APPLICABLE"
+        ],
+        "counts": {
+          "PASS": {
+            "PASS": 66,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 0,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          },
+          "FAIL": {
+            "PASS": 0,
+            "FAIL": 10,
+            "NEEDS_REVIEW": 0,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          },
+          "NEEDS_REVIEW": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 2,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          },
+          "MISSING": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 0,
+            "MISSING": 2,
+            "NOT_APPLICABLE": 0
+          },
+          "NOT_APPLICABLE": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 0,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          }
+        }
+      },
+      "falsePositiveFlags": 0,
+      "missedInconsistencies": 0,
+      "missedIssues": 0,
+      "unsupportedConfirmed": 0
+    },
+    "llmAssistedInterpretations": {
+      "category": "llm_assisted_interpretations",
+      "support": 0,
+      "exactStatusAccuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "applicable": false
+      },
+      "confusion": {
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "applicable": false
+      },
+      "recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "applicable": false
+      },
+      "f1": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "applicable": false
+      },
+      "accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "applicable": false
+      },
+      "statusConfusionMatrix": {
+        "labels": [
+          "PASS",
+          "FAIL",
+          "NEEDS_REVIEW",
+          "MISSING",
+          "NOT_APPLICABLE"
+        ],
+        "counts": {
+          "PASS": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 0,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          },
+          "FAIL": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 0,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          },
+          "NEEDS_REVIEW": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 0,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          },
+          "MISSING": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 0,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          },
+          "NOT_APPLICABLE": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 0,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          }
+        }
+      },
+      "falsePositiveFlags": 0,
+      "missedInconsistencies": 0,
+      "missedIssues": 0,
+      "unsupportedConfirmed": 0
+    },
+    "completePacket": {
+      "category": "complete_packet",
+      "support": 16,
+      "exactStatusAccuracy": {
+        "numerator": 0,
+        "denominator": 16,
+        "value": 0,
+        "applicable": true
+      },
+      "confusion": {
+        "tp": 15,
+        "tn": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "precision": {
+        "numerator": 15,
+        "denominator": 16,
+        "value": 0.9375,
+        "applicable": true
+      },
+      "recall": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1,
+        "applicable": true
+      },
+      "f1": {
+        "numerator": 1.875,
+        "denominator": 1.9375,
+        "value": 0.967741935483871,
+        "applicable": true
+      },
+      "accuracy": {
+        "numerator": 15,
+        "denominator": 16,
+        "value": 0.9375,
+        "applicable": true
+      },
+      "statusConfusionMatrix": {
+        "labels": [
+          "PASS",
+          "FAIL",
+          "NEEDS_REVIEW",
+          "MISSING",
+          "NOT_APPLICABLE"
+        ],
+        "counts": {
+          "PASS": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 1,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          },
+          "FAIL": {
+            "PASS": 0,
+            "FAIL": 10,
+            "NEEDS_REVIEW": 0,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          },
+          "NEEDS_REVIEW": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 3,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          },
+          "MISSING": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 0,
+            "MISSING": 2,
+            "NOT_APPLICABLE": 0
+          },
+          "NOT_APPLICABLE": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 0,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          }
+        }
+      },
+      "falsePositiveFlags": 1,
+      "missedInconsistencies": 0,
+      "missedIssues": 0,
+      "unsupportedConfirmed": 0
+    },
+    "overall": {
+      "category": "overall",
+      "support": 176,
+      "exactStatusAccuracy": {
+        "numerator": 91,
+        "denominator": 176,
+        "value": 0.5170454545454546,
+        "applicable": true
+      },
+      "confusion": {
+        "tp": 32,
+        "tn": 66,
+        "fp": 78,
+        "fn": 0
+      },
+      "precision": {
+        "numerator": 32,
+        "denominator": 110,
+        "value": 0.2909090909090909,
+        "applicable": true
+      },
+      "recall": {
+        "numerator": 32,
+        "denominator": 32,
+        "value": 1,
+        "applicable": true
+      },
+      "f1": {
+        "numerator": 0.5818181818181818,
+        "denominator": 1.290909090909091,
+        "value": 0.45070422535211263,
+        "applicable": true
+      },
+      "accuracy": {
+        "numerator": 98,
+        "denominator": 176,
+        "value": 0.5568181818181818,
+        "applicable": true
+      },
+      "statusConfusionMatrix": {
+        "labels": [
+          "PASS",
+          "FAIL",
+          "NEEDS_REVIEW",
+          "MISSING",
+          "NOT_APPLICABLE"
+        ],
+        "counts": {
+          "PASS": {
+            "PASS": 66,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 78,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          },
+          "FAIL": {
+            "PASS": 0,
+            "FAIL": 10,
+            "NEEDS_REVIEW": 7,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          },
+          "NEEDS_REVIEW": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 11,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          },
+          "MISSING": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 0,
+            "MISSING": 4,
+            "NOT_APPLICABLE": 0
+          },
+          "NOT_APPLICABLE": {
+            "PASS": 0,
+            "FAIL": 0,
+            "NEEDS_REVIEW": 0,
+            "MISSING": 0,
+            "NOT_APPLICABLE": 0
+          }
+        }
+      },
+      "falsePositiveFlags": 78,
+      "missedInconsistencies": 7,
+      "missedIssues": 0,
+      "unsupportedConfirmed": 0
+    }
+  }
+}

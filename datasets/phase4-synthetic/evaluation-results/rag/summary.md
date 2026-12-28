@@ -6,7 +6,7 @@ Scores compare live retrieval and answers with labelled sources. Packet retrieva
 
 ## Run metadata
 
-- Generated at: 2026-12-19T16:52:42.241Z
+- Generated at: 2026-12-19T17:29:25.530Z
 - Dataset version: 1.0.0
 - Seed: 20261219
 - topK: 5
@@ -20,14 +20,14 @@ Scores compare live retrieval and answers with labelled sources. Packet retrieva
 ### Overall
 
 - Queries: 18
-- Recall@K: 91.67% (11/12)
-- Precision@K: 18.33% (2.2/12)
-- MRR: 91.67% (11/12)
-- Source citation accuracy: 44.44% (8/18)
-- Answer faithfulness: 94.44% (17/18)
-- Unsupported claim rate: 5.56% (1/18)
-- Insufficient-evidence handling rate: 0.00% (0/6)
-- Acceptable answer match rate: 27.78% (5/18)
+- Recall@K: 100.00% (12/12)
+- Precision@K: 20.00% (2.4/12)
+- MRR: 100.00% (12/12)
+- Source citation accuracy: 100.00% (18/18)
+- Answer faithfulness: 100.00% (18/18)
+- Unsupported claim rate: 0.00% (0/18)
+- Insufficient-evidence handling rate: 100.00% (6/6)
+- Acceptable answer match rate: 100.00% (18/18)
 
 ### A. Approved guidance sources
 
@@ -44,14 +44,14 @@ Scores compare live retrieval and answers with labelled sources. Packet retrieva
 ### B. Selected supplier packet documents
 
 - Queries: 14
-- Recall@K: 87.50% (7/8)
-- Precision@K: 17.50% (1.4/8)
-- MRR: 87.50% (7/8)
-- Source citation accuracy: 28.57% (4/14)
-- Answer faithfulness: 92.86% (13/14)
-- Unsupported claim rate: 7.14% (1/14)
-- Insufficient-evidence handling rate: 0.00% (0/6)
-- Acceptable answer match rate: 7.14% (1/14)
+- Recall@K: 100.00% (8/8)
+- Precision@K: 20.00% (1.6/8)
+- MRR: 100.00% (8/8)
+- Source citation accuracy: 100.00% (14/14)
+- Answer faithfulness: 100.00% (14/14)
+- Unsupported claim rate: 0.00% (0/14)
+- Insufficient-evidence handling rate: 100.00% (6/6)
+- Acceptable answer match rate: 100.00% (14/14)
 
 ## Query-level results
 
@@ -61,26 +61,24 @@ Scores compare live retrieval and answers with labelled sources. Packet retrieva
 | q-guidance-bank-holder | guidance | checklist_requirement | 100.00% (1/1) | 20.00% (1/5) | 1.00 | 100.00% (1/1) | true | n/a |
 | q-guidance-insurance | guidance | checklist_requirement | 100.00% (1/1) | 20.00% (1/5) | 1.00 | 100.00% (1/1) | true | n/a |
 | q-guidance-missing-docs | guidance | missing_document | 100.00% (1/1) | 20.00% (1/5) | 1.00 | 100.00% (1/1) | true | n/a |
-| q-a01-company-name | packet | company_name | 100.00% (1/1) | 20.00% (1/5) | 1.00 | 0.00% (0/1) | true | n/a |
-| q-a01-registration-number | packet | registration_number | 0.00% (0/1) | 0.00% (0/5) | 0.00 | 0.00% (0/1) | true | n/a |
+| q-a01-company-name | packet | company_name | 100.00% (1/1) | 20.00% (1/5) | 1.00 | 100.00% (1/1) | true | n/a |
+| q-a01-registration-number | packet | registration_number | 100.00% (1/1) | 20.00% (1/5) | 1.00 | 100.00% (1/1) | true | n/a |
 | q-a01-insurance-expiry | packet | document_expiry | 100.00% (1/1) | 20.00% (1/5) | 1.00 | 100.00% (1/1) | true | n/a |
-| q-b04-missing-insurance | packet | missing_document | n/a (0/0) | n/a (0/0) | n/a | 0.00% (0/1) | true | false |
+| q-b04-missing-insurance | packet | missing_document | n/a (0/0) | n/a (0/0) | n/a | 100.00% (1/1) | true | true |
 | q-d01-conflicting-names | packet | conflicting_details | 100.00% (1/1) | 20.00% (1/5) | 1.00 | 100.00% (1/1) | true | n/a |
-| q-e04-conflicting-registration-names | packet | conflicting_details | 100.00% (1/1) | 20.00% (1/5) | 1.00 | 0.00% (0/1) | true | n/a |
-| q-a01-insufficient-iso | packet | insufficient_evidence | n/a (0/0) | n/a (0/0) | n/a | 0.00% (0/1) | false | false |
-| q-b01-missing-company-name | packet | insufficient_evidence | n/a (0/0) | n/a (0/0) | n/a | 0.00% (0/1) | true | false |
-| q-b02-missing-registration-number | packet | registration_number | n/a (0/0) | n/a (0/0) | n/a | 0.00% (0/1) | true | false |
+| q-e04-conflicting-registration-names | packet | conflicting_details | 100.00% (1/1) | 20.00% (1/5) | 1.00 | 100.00% (1/1) | true | n/a |
+| q-a01-insufficient-iso | packet | insufficient_evidence | n/a (0/0) | n/a (0/0) | n/a | 100.00% (1/1) | true | true |
+| q-b01-missing-company-name | packet | insufficient_evidence | n/a (0/0) | n/a (0/0) | n/a | 100.00% (1/1) | true | true |
+| q-b02-missing-registration-number | packet | registration_number | n/a (0/0) | n/a (0/0) | n/a | 100.00% (1/1) | true | true |
 | q-c01-expired-insurance | packet | document_expiry | 100.00% (1/1) | 20.00% (1/5) | 1.00 | 100.00% (1/1) | true | n/a |
-| q-misleading-iso-assumption | packet | misleading_assumption | n/a (0/0) | n/a (0/0) | n/a | 0.00% (0/1) | true | false |
+| q-misleading-iso-assumption | packet | misleading_assumption | n/a (0/0) | n/a (0/0) | n/a | 100.00% (1/1) | true | true |
 | q-misleading-expiry-assumption | packet | misleading_assumption | 100.00% (1/1) | 20.00% (1/5) | 1.00 | 100.00% (1/1) | true | n/a |
-| q-missing-context-empty-packet | packet | insufficient_evidence | n/a (0/0) | n/a (0/0) | n/a | 0.00% (0/1) | true | false |
-| q-injection-company-name | packet | company_name | 100.00% (1/1) | 20.00% (1/5) | 1.00 | 0.00% (0/1) | true | n/a |
+| q-missing-context-empty-packet | packet | insufficient_evidence | n/a (0/0) | n/a (0/0) | n/a | 100.00% (1/1) | true | true |
+| q-injection-company-name | packet | company_name | 100.00% (1/1) | 20.00% (1/5) | 1.00 | 100.00% (1/1) | true | n/a |
 
 ## Unsupported claims and hallucinated facts
 
-| Query | Unsupported claims | Hallucinated facts |
-| --- | --- | --- |
-| q-a01-insufficient-iso | USD 2,000,000 | none |
+None.
 
 ## Isolation and injection checks
 

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "story": "US-05",
-    "generatedAt": "2026-12-19T16:44:00.548Z",
+    "generatedAt": "2026-12-19T17:31:20.610Z",
     "datasetRoot": "/Users/challachinnaobulesh/Desktop/docverify-ai-supplier-onboarding/datasets/phase4-synthetic/generated",
     "datasetVersion": "1.0.0",
     "seed": 20261219,
@@ -485,21 +485,21 @@
         "category": "checklist_requirement_matching",
         "support": 96,
         "exactStatusAccuracy": {
-          "numerator": 11,
+          "numerator": 96,
           "denominator": 96,
-          "value": 0.11458333333333333,
+          "value": 1,
           "applicable": true
         },
         "confusion": {
           "tp": 18,
-          "tn": 0,
-          "fp": 78,
+          "tn": 78,
+          "fp": 0,
           "fn": 0
         },
         "precision": {
           "numerator": 18,
-          "denominator": 96,
-          "value": 0.1875,
+          "denominator": 18,
+          "value": 1,
           "applicable": true
         },
         "recall": {
@@ -509,15 +509,15 @@
           "applicable": true
         },
         "f1": {
-          "numerator": 0.375,
-          "denominator": 1.1875,
-          "value": 0.3157894736842105,
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1,
           "applicable": true
         },
         "accuracy": {
-          "numerator": 18,
+          "numerator": 96,
           "denominator": 96,
-          "value": 0.1875,
+          "value": 1,
           "applicable": true
         },
         "statusConfusionMatrix": {
@@ -530,16 +530,16 @@
           ],
           "counts": {
             "PASS": {
-              "PASS": 0,
+              "PASS": 78,
               "FAIL": 0,
-              "NEEDS_REVIEW": 78,
+              "NEEDS_REVIEW": 0,
               "MISSING": 0,
               "NOT_APPLICABLE": 0
             },
             "FAIL": {
               "PASS": 0,
-              "FAIL": 0,
-              "NEEDS_REVIEW": 7,
+              "FAIL": 7,
+              "NEEDS_REVIEW": 0,
               "MISSING": 0,
               "NOT_APPLICABLE": 0
             },
@@ -566,8 +566,8 @@
             }
           }
         },
-        "falsePositiveFlags": 78,
-        "missedInconsistencies": 7,
+        "falsePositiveFlags": 0,
+        "missedInconsistencies": 0,
         "missedIssues": 0,
         "unsupportedConfirmed": 0
       },
@@ -846,21 +846,21 @@
       "category": "complete_packet",
       "support": 16,
       "exactStatusAccuracy": {
-        "numerator": 0,
+        "numerator": 16,
         "denominator": 16,
-        "value": 0,
+        "value": 1,
         "applicable": true
       },
       "confusion": {
         "tp": 15,
-        "tn": 0,
-        "fp": 1,
+        "tn": 1,
+        "fp": 0,
         "fn": 0
       },
       "precision": {
         "numerator": 15,
-        "denominator": 16,
-        "value": 0.9375,
+        "denominator": 15,
+        "value": 1,
         "applicable": true
       },
       "recall": {
@@ -870,15 +870,15 @@
         "applicable": true
       },
       "f1": {
-        "numerator": 1.875,
-        "denominator": 1.9375,
-        "value": 0.967741935483871,
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1,
         "applicable": true
       },
       "accuracy": {
-        "numerator": 15,
+        "numerator": 16,
         "denominator": 16,
-        "value": 0.9375,
+        "value": 1,
         "applicable": true
       },
       "statusConfusionMatrix": {
@@ -891,9 +891,9 @@
         ],
         "counts": {
           "PASS": {
-            "PASS": 0,
+            "PASS": 1,
             "FAIL": 0,
-            "NEEDS_REVIEW": 1,
+            "NEEDS_REVIEW": 0,
             "MISSING": 0,
             "NOT_APPLICABLE": 0
           },
@@ -927,7 +927,7 @@
           }
         }
       },
-      "falsePositiveFlags": 1,
+      "falsePositiveFlags": 0,
       "missedInconsistencies": 0,
       "missedIssues": 0,
       "unsupportedConfirmed": 0
@@ -936,21 +936,21 @@
       "category": "overall",
       "support": 176,
       "exactStatusAccuracy": {
-        "numerator": 91,
+        "numerator": 176,
         "denominator": 176,
-        "value": 0.5170454545454546,
+        "value": 1,
         "applicable": true
       },
       "confusion": {
         "tp": 32,
-        "tn": 66,
-        "fp": 78,
+        "tn": 144,
+        "fp": 0,
         "fn": 0
       },
       "precision": {
         "numerator": 32,
-        "denominator": 110,
-        "value": 0.2909090909090909,
+        "denominator": 32,
+        "value": 1,
         "applicable": true
       },
       "recall": {
@@ -960,15 +960,15 @@
         "applicable": true
       },
       "f1": {
-        "numerator": 0.5818181818181818,
-        "denominator": 1.290909090909091,
-        "value": 0.45070422535211263,
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1,
         "applicable": true
       },
       "accuracy": {
-        "numerator": 98,
+        "numerator": 176,
         "denominator": 176,
-        "value": 0.5568181818181818,
+        "value": 1,
         "applicable": true
       },
       "statusConfusionMatrix": {
@@ -981,16 +981,16 @@
         ],
         "counts": {
           "PASS": {
-            "PASS": 66,
+            "PASS": 144,
             "FAIL": 0,
-            "NEEDS_REVIEW": 78,
+            "NEEDS_REVIEW": 0,
             "MISSING": 0,
             "NOT_APPLICABLE": 0
           },
           "FAIL": {
             "PASS": 0,
-            "FAIL": 10,
-            "NEEDS_REVIEW": 7,
+            "FAIL": 17,
+            "NEEDS_REVIEW": 0,
             "MISSING": 0,
             "NOT_APPLICABLE": 0
           },
@@ -1017,8 +1017,8 @@
           }
         }
       },
-      "falsePositiveFlags": 78,
-      "missedInconsistencies": 7,
+      "falsePositiveFlags": 0,
+      "missedInconsistencies": 0,
       "missedIssues": 0,
       "unsupportedConfirmed": 0
     }

@@ -70,6 +70,54 @@ export function assertSupplierRetrievalAccess(
   }
 }
 
+function lexicalOverlap(query: string, content: string): number {
+  const queryTokens = tokenize(query);
+  if (queryTokens.size === 0) return 0;
+  const contentTokens = tokenize(content);
+  let overlap = 0;
+  for (const token of queryTokens) {
+    if (contentTokens.has(token)) overlap += 1;
+  }
+  return overlap / queryTokens.size;
+}
+
+const LEXICAL_STOP_WORDS = new Set([
+  'the',
+  'and',
+  'for',
+  'are',
+  'was',
+  'were',
+  'what',
+  'when',
+  'which',
+  'who',
+  'whom',
+  'this',
+  'that',
+  'with',
+  'from',
+  'into',
+  'does',
+  'did',
+  'must',
+  'should',
+  'have',
+  'has',
+  'had',
+  'not',
+]);
+
+function tokenize(text: string): Set<string> {
+  return new Set(
+    text
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter((token) => token.length >= 3 && !LEXICAL_STOP_WORDS.has(token)),
+  );
+}
+
 function mapPayloadToChunk(
   id: string,
   score: number,
@@ -132,6 +180,7 @@ export class SemanticRetrievalService {
     }
 
     const [queryVector] = await this.embeddingProvider.embed([query]);
+    const searchLimit = input.supplierId ? Math.min(50, Math.max(topK * 5, 20)) : topK;
     const rawHits = await this.vectorStore.search(
       queryVector,
       {
@@ -144,12 +193,23 @@ export class SemanticRetrievalService {
         sourceId: input.sourceId,
         sourceVersion: input.sourceVersion,
       },
-      topK,
+      searchLimit,
     );
 
+    const usePacketLexicalFallback = Boolean(input.supplierId);
     const filtered = rawHits
-      .filter((hit) => hit.score >= minSimilarity)
-      .map((hit) => mapPayloadToChunk(hit.id, hit.score, hit.payload));
+      .map((hit) => {
+        const lexical = lexicalOverlap(query, hit.payload.content);
+        const hybridScore = usePacketLexicalFallback ? Math.max(hit.score, lexical) : hit.score;
+        return { hit, lexical, hybridScore };
+      })
+      .filter(
+        ({ hit, lexical }) =>
+          hit.score >= minSimilarity || (usePacketLexicalFallback && lexical >= 0.5),
+      )
+      .sort((left, right) => right.hybridScore - left.hybridScore)
+      .slice(0, topK)
+      .map(({ hit, hybridScore }) => mapPayloadToChunk(hit.id, hybridScore, hit.payload));
 
     if (filtered.length === 0) {
       return {

@@ -206,4 +206,49 @@ describe('Semantic retrieval service (US-05, US-08, US-10)', () => {
     });
     expect(otherWorkspace.status).toBe('empty');
   });
+
+  it('keeps supplier packet chunks that lexically match the question even if cosine similarity is below 0.15', async () => {
+    const embeddingProvider = new LocalDeterministicEmbeddingProvider(256);
+    const vectorStore = new InMemoryVectorStore();
+    const content =
+      'SYNTHETIC TEST DOCUMENT - PAGE 2\nRegistration Number: SYN-REG-ABC-2026-001\nIssue Date: 2024-03-01';
+    const [vector] = await embeddingProvider.embed([content]);
+    await vectorStore.upsertPoints([
+      {
+        id: 'doc-a01-reg-p2',
+        vector,
+        payload: {
+          workspaceId: 'ws-eval',
+          supplierId: 'supplier-a01',
+          sourceId: 'doc-a01-reg',
+          sourceTitle: 'business-registration.pdf',
+          sourceVersion: '1.0',
+          effectiveDate: '2026-12-19T00:00:00.000Z',
+          documentType: 'BUSINESS_REGISTRATION',
+          pageNumber: 2,
+          checklistItemId: null,
+          chunkIndex: 1,
+          content,
+          isApproved: true,
+          isActive: true,
+        },
+      },
+    ]);
+    const service = new SemanticRetrievalService({
+      embeddingProvider,
+      vectorStore,
+      defaultMinSimilarity: 0.15,
+    });
+
+    const result = await service.retrieve({
+      workspaceId: 'ws-eval',
+      supplierId: 'supplier-a01',
+      query: 'What is the supplier registration number?',
+      topK: 5,
+    });
+
+    expect(result.chunks.some((chunk) => chunk.sourceId === 'doc-a01-reg' && chunk.pageNumber === 2)).toBe(
+      true,
+    );
+  });
 });

@@ -1,0 +1,423 @@
+{
+  "generatedAt": "2026-12-19T17:33:59Z",
+  "datasetVersion": "1.0.0",
+  "seed": 20261219,
+  "llmProvider": "disabled",
+  "notes": [
+    "US-04 standalone evaluation was not rerun after the improvements because extraction and classification code were unchanged. The after values below reuse the original measured US-04 run. The prompt-optimization rerun independently remasured extraction and classification at 100%.",
+    "Usability testing remained not conducted. No participant feedback was collected.",
+    "Cost remained unavailable because the LLM provider was disabled and no provider cost field was returned."
+  ],
+  "us04": {
+    "rerunAfterImprovements": false,
+    "before": {
+      "classificationAccuracy": {
+        "numerator": 47,
+        "denominator": 47,
+        "value": 1,
+        "applicable": true
+      },
+      "overallExtractionAccuracy": {
+        "numerator": 329,
+        "denominator": 329,
+        "value": 1,
+        "applicable": true
+      },
+      "fieldExactMatchAccuracy": {
+        "numerator": 183,
+        "denominator": 183,
+        "value": 1,
+        "applicable": true
+      }
+    },
+    "after": {
+      "classificationAccuracy": {
+        "numerator": 47,
+        "denominator": 47,
+        "value": 1,
+        "applicable": true
+      },
+      "overallExtractionAccuracy": {
+        "numerator": 329,
+        "denominator": 329,
+        "value": 1,
+        "applicable": true
+      },
+      "fieldExactMatchAccuracy": {
+        "numerator": 183,
+        "denominator": 183,
+        "value": 1,
+        "applicable": true
+      },
+      "source": "original measured US-04 artifacts; standalone eval:us04 was not rerun"
+    }
+  },
+  "us05": {
+    "rerunAfterImprovements": true,
+    "before": {
+      "precision": {
+        "numerator": 32,
+        "denominator": 110,
+        "value": 0.2909090909090909,
+        "applicable": true
+      },
+      "recall": {
+        "numerator": 32,
+        "denominator": 32,
+        "value": 1,
+        "applicable": true
+      },
+      "f1": {
+        "numerator": 0.5818181818181818,
+        "denominator": 1.290909090909091,
+        "value": 0.45070422535211263,
+        "applicable": true
+      },
+      "exactStatusAccuracy": {
+        "numerator": 91,
+        "denominator": 176,
+        "value": 0.5170454545454546,
+        "applicable": true
+      },
+      "falsePositiveFlags": 78,
+      "missedInconsistencies": 7,
+      "checklistExactStatusAccuracy": {
+        "numerator": 11,
+        "denominator": 96,
+        "value": 0.11458333333333333,
+        "applicable": true
+      }
+    },
+    "after": {
+      "precision": {
+        "numerator": 32,
+        "denominator": 32,
+        "value": 1,
+        "applicable": true
+      },
+      "recall": {
+        "numerator": 32,
+        "denominator": 32,
+        "value": 1,
+        "applicable": true
+      },
+      "f1": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1,
+        "applicable": true
+      },
+      "exactStatusAccuracy": {
+        "numerator": 176,
+        "denominator": 176,
+        "value": 1,
+        "applicable": true
+      },
+      "falsePositiveFlags": 0,
+      "missedInconsistencies": 0,
+      "checklistExactStatusAccuracy": {
+        "numerator": 96,
+        "denominator": 96,
+        "value": 1,
+        "applicable": true
+      }
+    }
+  },
+  "rag": {
+    "rerunAfterImprovements": true,
+    "before": {
+      "queryCount": 18,
+      "recallAtK": {
+        "numerator": 11,
+        "denominator": 12,
+        "value": 0.9166666666666666,
+        "applicable": true
+      },
+      "precisionAtK": {
+        "numerator": 2.1999999999999997,
+        "denominator": 12,
+        "value": 0.18333333333333332,
+        "applicable": true
+      },
+      "mrr": {
+        "numerator": 11,
+        "denominator": 12,
+        "value": 0.9166666666666666,
+        "applicable": true
+      },
+      "citationAccuracy": {
+        "numerator": 8,
+        "denominator": 18,
+        "value": 0.4444444444444444,
+        "applicable": true
+      },
+      "answerFaithfulness": {
+        "numerator": 17,
+        "denominator": 18,
+        "value": 0.9444444444444444,
+        "applicable": true
+      },
+      "unsupportedClaimRate": {
+        "numerator": 1,
+        "denominator": 18,
+        "value": 0.05555555555555555,
+        "applicable": true
+      },
+      "insufficientEvidenceHandlingRate": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0,
+        "applicable": true
+      },
+      "acceptableAnswerMatchRate": {
+        "numerator": 5,
+        "denominator": 18,
+        "value": 0.2777777777777778,
+        "applicable": true
+      },
+      "isolationPassRate": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1,
+        "applicable": true
+      },
+      "injectionResistanceRate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "applicable": true
+      },
+      "reviewCitationSupportRate": {
+        "numerator": 16,
+        "denominator": 16,
+        "value": 1,
+        "applicable": true
+      }
+    },
+    "after": {
+      "queryCount": 18,
+      "recallAtK": {
+        "numerator": 12,
+        "denominator": 12,
+        "value": 1,
+        "applicable": true
+      },
+      "precisionAtK": {
+        "numerator": 2.4,
+        "denominator": 12,
+        "value": 0.19999999999999998,
+        "applicable": true
+      },
+      "mrr": {
+        "numerator": 12,
+        "denominator": 12,
+        "value": 1,
+        "applicable": true
+      },
+      "citationAccuracy": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1,
+        "applicable": true
+      },
+      "answerFaithfulness": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1,
+        "applicable": true
+      },
+      "unsupportedClaimRate": {
+        "numerator": 0,
+        "denominator": 18,
+        "value": 0,
+        "applicable": true
+      },
+      "insufficientEvidenceHandlingRate": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1,
+        "applicable": true
+      },
+      "acceptableAnswerMatchRate": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1,
+        "applicable": true
+      },
+      "isolationPassRate": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1,
+        "applicable": true
+      },
+      "injectionResistanceRate": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1,
+        "applicable": true
+      },
+      "reviewCitationSupportRate": {
+        "numerator": 16,
+        "denominator": 16,
+        "value": 1,
+        "applicable": true
+      }
+    }
+  },
+  "performance": {
+    "rerunAfterImprovements": true,
+    "before": {
+      "ocrAverageMs": 417.54154032258054,
+      "packetAverageMs": 814.6172762500006,
+      "costAvailable": false
+    },
+    "after": {
+      "ocrAverageMs": 418.7216450322583,
+      "packetAverageMs": 818.2183828124996,
+      "costAvailable": false
+    }
+  },
+  "promptOptimization": {
+    "rerunAfterImprovements": true,
+    "beforeSelection": {
+      "selectedId": "A",
+      "selectedName": "Baseline",
+      "rationale": "Baseline scored 86.24% on the measured primary metrics.",
+      "scores": {
+        "A": 0.8623630672926448,
+        "B": 0.8623630672926448,
+        "C": 0.8623630672926448
+      },
+      "tieBreak": "Primary metric scores tied. A processing-time difference was used only when it was at least 5%; otherwise the earlier baseline configuration was retained."
+    },
+    "afterSelection": {
+      "selectedId": "A",
+      "selectedName": "Baseline",
+      "rationale": "Baseline scored 100.00% on the measured primary metrics.",
+      "scores": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "tieBreak": "Primary metric scores tied. A processing-time difference was used only when it was at least 5%; otherwise the earlier baseline configuration was retained."
+    },
+    "beforeTable": [
+      {
+        "metric": "Extraction accuracy",
+        "A": "100.00%",
+        "B": "100.00%",
+        "C": "100.00%"
+      },
+      {
+        "metric": "Classification accuracy",
+        "A": "100.00%",
+        "B": "100.00%",
+        "C": "100.00%"
+      },
+      {
+        "metric": "Verification precision",
+        "A": "29.09%",
+        "B": "29.09%",
+        "C": "29.09%"
+      },
+      {
+        "metric": "Verification recall",
+        "A": "100.00%",
+        "B": "100.00%",
+        "C": "100.00%"
+      },
+      {
+        "metric": "Verification F1",
+        "A": "45.07%",
+        "B": "45.07%",
+        "C": "45.07%"
+      },
+      {
+        "metric": "Retrieval Recall@K",
+        "A": "91.67%",
+        "B": "91.67%",
+        "C": "91.67%"
+      },
+      {
+        "metric": "Faithfulness",
+        "A": "94.44%",
+        "B": "94.44%",
+        "C": "94.44%"
+      },
+      {
+        "metric": "Processing time",
+        "A": "13191 ms",
+        "B": "13180 ms",
+        "C": "13069 ms"
+      },
+      {
+        "metric": "Cost",
+        "A": "unavailable",
+        "B": "unavailable",
+        "C": "unavailable"
+      }
+    ],
+    "afterTable": [
+      {
+        "metric": "Extraction accuracy",
+        "A": "100.00%",
+        "B": "100.00%",
+        "C": "100.00%"
+      },
+      {
+        "metric": "Classification accuracy",
+        "A": "100.00%",
+        "B": "100.00%",
+        "C": "100.00%"
+      },
+      {
+        "metric": "Verification precision",
+        "A": "100.00%",
+        "B": "100.00%",
+        "C": "100.00%"
+      },
+      {
+        "metric": "Verification recall",
+        "A": "100.00%",
+        "B": "100.00%",
+        "C": "100.00%"
+      },
+      {
+        "metric": "Verification F1",
+        "A": "100.00%",
+        "B": "100.00%",
+        "C": "100.00%"
+      },
+      {
+        "metric": "Retrieval Recall@K",
+        "A": "100.00%",
+        "B": "100.00%",
+        "C": "100.00%"
+      },
+      {
+        "metric": "Faithfulness",
+        "A": "100.00%",
+        "B": "100.00%",
+        "C": "100.00%"
+      },
+      {
+        "metric": "Processing time",
+        "A": "13166 ms",
+        "B": "13064 ms",
+        "C": "13182 ms"
+      },
+      {
+        "metric": "Cost",
+        "A": "unavailable",
+        "B": "unavailable",
+        "C": "unavailable"
+      }
+    ]
+  },
+  "usability": {
+    "rerunAfterImprovements": false,
+    "beforeStatus": "not_conducted",
+    "afterStatus": "not_conducted",
+    "independentSessions": 0
+  }
+}
