@@ -646,3 +646,8 @@ docker compose down -v       # stop containers AND wipe DB, Qdrant, and uploads
 | [`docs/ci.md`](docs/ci.md) | Inspecting GitHub Actions runs |
 | [`docs/sprint-documentation.md`](docs/sprint-documentation.md) | Sprint record, PRs, and retrospective |
 | [`docs/setup.md`](docs/setup.md) | Short local setup cheatsheet |
+
+
+## phase 5 
+ video link 
+( https://drive.google.com/file/d/1oEm3j6R3dVMuIyRD-03QALPWh2RhxTvE/view?usp=sharing )
